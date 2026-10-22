@@ -2,11 +2,12 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { AlertTriangle, CheckCircle2, ChevronDown, CreditCard, Download, Mail, MessageCircle, Plus, Search, Smartphone } from "lucide-react";
+import { AlertTriangle, CheckCircle2, ChevronDown, CreditCard, Download, Mail, MessageCircle, Plus, Search, Smartphone, Trash2 } from "lucide-react";
 import Link from "next/link";
 import api from "@/lib/api";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import RecordPaymentModal from "@/components/admin/RecordPaymentModal";
+import DeletePaymentModal from "@/components/admin/DeletePaymentModal";
 
 type Payment = {
   _id: string;
@@ -171,6 +172,7 @@ export default function AdminPaymentsPage() {
   const [showModal, setShowModal] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
+  const [deleteTarget, setDeleteTarget] = useState<Payment | null>(null);
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -278,17 +280,28 @@ export default function AdminPaymentsPage() {
                 <td className="px-4 py-3 text-text-secondary capitalize">{paymentMethodLabel[payment.paymentMethod] || payment.paymentMethod}</td>
                 <td className="px-4 py-3 text-text-muted">{formatDate(payment.paymentDate)}</td>
                 <td className="px-4 py-3">
-                  <SendReceiptMenu
-                    paymentId={payment._id}
-                    onSent={(message) => {
-                      setSuccessMessage(message);
-                      setTimeout(() => setSuccessMessage(""), 5000);
-                    }}
-                    onError={(message) => {
-                      setError(message);
-                      setTimeout(() => setError(""), 5000);
-                    }}
-                  />
+                  <div className="flex items-center gap-2">
+                    <SendReceiptMenu
+                      paymentId={payment._id}
+                      onSent={(message) => {
+                        setSuccessMessage(message);
+                        setTimeout(() => setSuccessMessage(""), 5000);
+                      }}
+                      onError={(message) => {
+                        setError(message);
+                        setTimeout(() => setError(""), 5000);
+                      }}
+                    />
+                    {payment.paymentMethod !== "upi_autopay" && (
+                      <button
+                        onClick={() => setDeleteTarget(payment)}
+                        title="Delete payment"
+                        className="p-1.5 rounded-lg border border-border text-destructive hover:bg-destructive-light"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -296,6 +309,22 @@ export default function AdminPaymentsPage() {
           </table>
         </div>
       </div>
+
+      {deleteTarget && (
+        <DeletePaymentModal
+          paymentId={deleteTarget._id}
+          receiptNumber={deleteTarget.receiptNumber}
+          studentName={deleteTarget.studentId?.fullName || "this student"}
+          amount={deleteTarget.amount}
+          onClose={() => setDeleteTarget(null)}
+          onDeleted={(message) => {
+            setDeleteTarget(null);
+            setSuccessMessage(message);
+            setTimeout(() => setSuccessMessage(""), 5000);
+            fetchPayments();
+          }}
+        />
+      )}
 
       {showModal && (
         <RecordPaymentModal
