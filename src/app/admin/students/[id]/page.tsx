@@ -7,6 +7,9 @@ import { motion } from "framer-motion";
 import {
   AlertCircle,
   ArrowLeft,
+  Ban,
+  Bell,
+  BellOff,
   CalendarClock,
   Check,
   CheckCircle2,
@@ -18,6 +21,7 @@ import {
   Pencil,
   Phone,
   PlayCircle,
+  RotateCcw,
   Smartphone,
   Trash2,
   User,
@@ -31,12 +35,15 @@ import InstallmentPlanModal from "@/components/admin/InstallmentPlanModal";
 import ConfirmDeleteModal from "@/components/admin/ConfirmDeleteModal";
 import PauseAccountModal from "@/components/admin/PauseAccountModal";
 import ResumeAccountModal from "@/components/admin/ResumeAccountModal";
+import CancelAdmissionModal from "@/components/admin/CancelAdmissionModal";
+import StudentCommunications from "@/components/admin/StudentCommunications";
 import type { Student } from "@/types/student";
 
 const statusClass: Record<Student["status"], string> = {
   pending: "bg-warning-light text-warning",
   approved: "bg-success-light text-success",
   rejected: "bg-destructive-light text-destructive",
+  cancelled: "bg-gray-200 text-text-secondary",
 };
 
 export default function AdminStudentDetailPage() {
@@ -50,6 +57,8 @@ export default function AdminStudentDetailPage() {
   const [showDelete, setShowDelete] = useState(false);
   const [showPause, setShowPause] = useState(false);
   const [showResume, setShowResume] = useState(false);
+  const [showCancelAdmission, setShowCancelAdmission] = useState(false);
+  const [isTogglingMute, setIsTogglingMute] = useState(false);
   const [mandate, setMandate] = useState<{ status: string } | null>(null);
   const [isEditingFees, setIsEditingFees] = useState(false);
   const [feesInput, setFeesInput] = useState("");
@@ -87,6 +96,34 @@ export default function AdminStudentDetailPage() {
       await load();
     } catch (err: any) {
       setError(err.response?.data?.message || `Could not ${action} student`);
+    } finally {
+      setIsActing(false);
+    }
+  };
+
+  const toggleMuted = async () => {
+    if (!student) return;
+    setIsTogglingMute(true);
+    setError("");
+    try {
+      await api.patch(`/students/${params.id}/notifications`, { muted: !student.notificationsMuted });
+      await load();
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Could not update Do Not Disturb");
+    } finally {
+      setIsTogglingMute(false);
+    }
+  };
+
+  const reinstate = async () => {
+    if (!window.confirm("Reinstate this admission? Classes resume. Do Not Disturb stays as it is.")) return;
+    setIsActing(true);
+    setError("");
+    try {
+      await api.patch(`/students/${params.id}/reinstate`);
+      await load();
+    } catch (err: any) {
+      setError(err.response?.data?.message || "Could not reinstate admission");
     } finally {
       setIsActing(false);
     }
@@ -139,13 +176,45 @@ export default function AdminStudentDetailPage() {
         <Link href="/admin/students" className="text-sm text-text-secondary font-medium flex items-center gap-1 hover:text-primary">
           <ArrowLeft className="w-4 h-4" /> Back to Students
         </Link>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
           {student.status === "approved" && (
             <button
               onClick={() => setShowInstallments(true)}
               className="px-3 py-1.5 rounded-lg border border-border text-text-secondary text-xs font-semibold flex items-center gap-1 hover:bg-gray-50"
             >
               <CalendarClock className="w-3.5 h-3.5" /> Installments
+            </button>
+          )}
+          <button
+            onClick={toggleMuted}
+            disabled={isTogglingMute}
+            title={student.notificationsMuted ? "Turn notifications back on" : "Stop all emails and WhatsApp messages to this student"}
+            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 disabled:opacity-50 ${
+              student.notificationsMuted
+                ? "bg-gray-800 text-white"
+                : "border border-border text-text-secondary hover:bg-gray-50"
+            }`}
+          >
+            {student.notificationsMuted ? (
+              <><BellOff className="w-3.5 h-3.5" /> DND On</>
+            ) : (
+              <><Bell className="w-3.5 h-3.5" /> DND</>
+            )}
+          </button>
+          {student.status === "cancelled" ? (
+            <button
+              onClick={reinstate}
+              disabled={isActing}
+              className="px-3 py-1.5 rounded-lg bg-success text-white text-xs font-semibold flex items-center gap-1 disabled:opacity-50"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Reinstate
+            </button>
+          ) : (
+            <button
+              onClick={() => setShowCancelAdmission(true)}
+              className="px-3 py-1.5 rounded-lg border border-destructive text-destructive text-xs font-semibold flex items-center gap-1 hover:bg-destructive-light"
+            >
+              <Ban className="w-3.5 h-3.5" /> Cancel Admission
             </button>
           )}
           {student.isPaused ? (
@@ -173,6 +242,28 @@ export default function AdminStudentDetailPage() {
       </div>
 
       {error && <div className="flex items-center gap-2 px-4 py-3 rounded-lg bg-destructive-light text-destructive text-sm"><AlertCircle className="w-4 h-4" /> {error}</div>}
+      {student.status === "cancelled" && (
+        <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-gray-100 text-text-primary text-sm">
+          <Ban className="w-4 h-4 mt-0.5 shrink-0 text-destructive" />
+          <div>
+            <p className="font-semibold">Admission cancelled{student.cancelledAt ? ` on ${formatDate(student.cancelledAt)}` : ""}.</p>
+            {student.cancellationReason && <p className="mt-0.5">Reason: {student.cancellationReason}</p>}
+            <p className="mt-0.5 text-xs text-text-muted">
+              Classes have stopped. All records below are kept unchanged. The reason is internal and isn&apos;t shown to the student.
+            </p>
+          </div>
+        </div>
+      )}
+      {student.notificationsMuted && (
+        <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-gray-100 text-text-secondary text-sm">
+          <BellOff className="w-4 h-4 mt-0.5 shrink-0" />
+          <p>
+            <strong className="text-text-primary">Do Not Disturb is on</strong>
+            {student.notificationsMutedAt ? ` since ${formatDate(student.notificationsMutedAt)}` : ""}. No emails
+            or WhatsApp messages of any kind will be sent to this student until you turn it off.
+          </p>
+        </div>
+      )}
       {student.isPaused && (
         <div className="flex items-start gap-2 px-4 py-3 rounded-lg bg-destructive-light text-destructive text-sm">
           <PauseCircle className="w-4 h-4 mt-0.5 shrink-0" />
@@ -354,6 +445,22 @@ export default function AdminStudentDetailPage() {
           </div>
         </div>
       </div>
+
+      <StudentCommunications key={student.updatedAt} studentId={student._id} />
+
+      {showCancelAdmission && (
+        <CancelAdmissionModal
+          studentId={student._id}
+          studentName={student.fullName}
+          studentEmail={student.email}
+          onClose={() => setShowCancelAdmission(false)}
+          onSuccess={async (warning) => {
+            setShowCancelAdmission(false);
+            setError(warning || "");
+            await load();
+          }}
+        />
+      )}
 
       {showInstallments && (
         <InstallmentPlanModal

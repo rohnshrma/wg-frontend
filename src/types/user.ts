@@ -9,6 +9,7 @@ export interface User {
   isEmailVerified?: boolean;
   lastLogin?: string;
   isPaused?: boolean;
+  isAdmissionCancelled?: boolean;
   pauseReason?: string;
   pauseCategory?: "fee_payment" | "policy_violation" | "other";
 }

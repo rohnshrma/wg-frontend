@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
+  BellOff,
   CalendarClock,
   CheckCircle2,
   LayoutGrid,
@@ -37,12 +38,13 @@ type Student = {
   email: string;
   photoUrl?: string;
   studentContactNumber?: string;
-  status: "pending" | "approved" | "rejected";
+  status: "pending" | "approved" | "rejected" | "cancelled";
   courseId?: CourseSummary;
   createdAt?: string;
   rejectionReason?: string;
   pendingAmount?: number;
   isPaused?: boolean;
+  notificationsMuted?: boolean;
   pauseCategory?: "fee_payment" | "policy_violation" | "other";
 };
 
@@ -50,6 +52,7 @@ const statusClass: Record<Student["status"], string> = {
   pending: "bg-warning-light text-warning",
   approved: "bg-success-light text-success",
   rejected: "bg-destructive-light text-destructive",
+  cancelled: "bg-gray-200 text-text-secondary",
 };
 
 const VIEW_STORAGE_KEY = "admin-students-view";
@@ -239,6 +242,7 @@ export default function AdminStudentsPage() {
             <option value="pending">Pending Approval</option>
             <option value="approved">Approved</option>
             <option value="rejected">Rejected</option>
+            <option value="cancelled">Admission Cancelled</option>
           </select>
           <div className="flex items-center rounded-lg border border-border overflow-hidden shrink-0">
             <button
@@ -305,6 +309,16 @@ export default function AdminStudentsPage() {
                             <PauseCircle className="w-3 h-3" /> Paused
                           </span>
                         )}
+                        {student.notificationsMuted && (
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-text-secondary flex items-center gap-1">
+                            <BellOff className="w-3 h-3" /> DND
+                          </span>
+                        )}
+                        {student.notificationsMuted && (
+                          <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-text-secondary flex items-center gap-1">
+                            <BellOff className="w-3 h-3" /> DND
+                          </span>
+                        )}
                       </div>
                     </td>
                     <td className="px-4 py-3">{actionButtons(student)}</td>
@@ -353,6 +367,16 @@ export default function AdminStudentsPage() {
                   {student.isPaused && (
                     <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-destructive-light text-destructive flex items-center gap-1">
                       <PauseCircle className="w-3 h-3" /> Paused
+                    </span>
+                  )}
+                  {student.notificationsMuted && (
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-text-secondary flex items-center gap-1">
+                      <BellOff className="w-3 h-3" /> DND
+                    </span>
+                  )}
+                  {student.notificationsMuted && (
+                    <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-text-secondary flex items-center gap-1">
+                      <BellOff className="w-3 h-3" /> DND
                     </span>
                   )}
                 </div>

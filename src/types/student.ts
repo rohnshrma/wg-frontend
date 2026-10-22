@@ -16,7 +16,7 @@ export interface Student {
   _id: string;
   userId: string;
   admissionId?: string;
-  status: "pending" | "approved" | "rejected";
+  status: "pending" | "approved" | "rejected" | "cancelled";
 
   fullName: string;
   dateOfBirth: string;
@@ -55,6 +55,11 @@ export interface Student {
   resumedAt?: string;
   resumePaymentMethod?: "upi" | "cash" | "bank_transfer" | "other";
   resumeTransactionId?: string;
+
+  notificationsMuted?: boolean;
+  notificationsMutedAt?: string;
+  cancellationReason?: string;
+  cancelledAt?: string;
 
   createdAt: string;
   updatedAt: string;

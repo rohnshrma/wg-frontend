@@ -7,12 +7,14 @@ import { siteConfig } from "@/config/site";
 interface AccountPausedModalProps {
   reason?: string;
   category?: "fee_payment" | "policy_violation" | "other";
+  // Cancelled admission: same popup, cancellation wording, no reason shown.
+  admissionCancelled?: boolean;
   onClose: () => void;
 }
 
-export default function AccountPausedModal({ reason, category, onClose }: AccountPausedModalProps) {
+export default function AccountPausedModal({ reason, category, admissionCancelled, onClose }: AccountPausedModalProps) {
   const phoneDigits = siteConfig.contact.phone.replace(/\s+/g, "");
-  const isFeePayment = category === "fee_payment";
+  const isFeePayment = !admissionCancelled && category === "fee_payment";
 
   return (
     <div className="fixed inset-0 bg-black/50 z-[100] flex items-center justify-center p-4">
@@ -22,7 +24,7 @@ export default function AccountPausedModal({ reason, category, onClose }: Accoun
             <div className="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center shrink-0">
               <ShieldAlert className="w-5 h-5 text-white" />
             </div>
-            <h3 className="font-bold text-white text-lg">Account Paused</h3>
+            <h3 className="font-bold text-white text-lg">{admissionCancelled ? "Admission Cancelled" : "Account Paused"}</h3>
           </div>
           <button
             type="button"
@@ -35,12 +37,19 @@ export default function AccountPausedModal({ reason, category, onClose }: Accoun
         </div>
 
         <div className="p-6 space-y-4">
-          <p className="text-sm text-text-secondary">
-            Your account has been temporarily paused. <strong className="text-text-primary">Your
-            classes stay paused until this pause is lifted</strong> — it won&apos;t clear on its own.
-          </p>
+          {admissionCancelled ? (
+            <p className="text-sm text-text-secondary">
+              Your admission has been cancelled and <strong className="text-text-primary">your
+              classes have stopped</strong>. Please contact us if you have any questions.
+            </p>
+          ) : (
+            <p className="text-sm text-text-secondary">
+              Your account has been temporarily paused. <strong className="text-text-primary">Your
+              classes stay paused until this pause is lifted</strong> — it won&apos;t clear on its own.
+            </p>
+          )}
 
-          {reason && (
+          {reason && !admissionCancelled && (
             <div className="px-4 py-3 rounded-lg bg-destructive-light text-destructive text-sm">
               <strong>Reason:</strong> {reason}
             </div>

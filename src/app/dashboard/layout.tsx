@@ -44,8 +44,8 @@ export default function DashboardLayout({
   // Re-arm the popup any time the account is (still) paused — e.g. on a
   // fresh login or a page refresh, not just the first mount.
   useEffect(() => {
-    if (user?.isPaused) setShowPausedModal(true);
-  }, [user?.isPaused]);
+    if (user?.isPaused || user?.isAdmissionCancelled) setShowPausedModal(true);
+  }, [user?.isPaused, user?.isAdmissionCancelled]);
 
   // Without this, a scroll gesture anywhere over the open mobile sidebar
   // falls through to the page behind it instead of staying inside the
@@ -176,6 +176,7 @@ export default function DashboardLayout({
         <AccountPausedModal
           reason={user.pauseReason}
           category={user.pauseCategory}
+          admissionCancelled={user.isAdmissionCancelled}
           onClose={() => setShowPausedModal(false)}
         />
       )}
