@@ -135,6 +135,8 @@ export interface Enquiry {
   createdBy: StaffRef | string;
   createdAt: string;
   updatedAt: string;
+  /** WhatsApp chat summary (unread count etc.), when there has been any WhatsApp activity. */
+  whatsapp?: { unread: number; lastMessageAt?: string };
 }
 
 export interface EnquiryStats {

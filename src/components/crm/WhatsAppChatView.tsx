@@ -1,0 +1,680 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import {
+  AlertCircle,
+  ArrowLeft,
+  Ban,
+  Bot,
+  Check,
+  CheckCheck,
+  Clock,
+  FileText,
+  Loader2,
+  MessageCircle,
+  Phone,
+  Search,
+  Send,
+  UserCheck,
+} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { STAGE_LABELS, type StaffRef } from "@/types/crm";
+import {
+  TEMPLATE_PARAM_LABELS,
+  type TemplateChoice,
+  type WhatsAppChatSummary,
+  type WhatsAppMessage,
+  type WhatsAppThread,
+} from "@/types/whatsapp";
+import {
+  apiErrorMessage,
+  fetchWhatsAppInbox,
+  fetchWhatsAppThread,
+  markWhatsAppRead,
+  sendWhatsAppReply,
+  sendWhatsAppTemplate,
+  setWhatsAppTakeover,
+} from "@/lib/whatsapp";
+
+const LIST_POLL_MS = 15000;
+const THREAD_POLL_MS = 8000;
+
+const staffName = (ref: StaffRef | string | null | undefined): string | null =>
+  ref && typeof ref !== "string" ? ref.name || ref.email : null;
+
+const shortTime = (iso?: string): string => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  const now = new Date();
+  if (d.toDateString() === now.toDateString()) {
+    return d.toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", hour12: true });
+  }
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  if (d.toDateString() === yesterday.toDateString()) return "Yesterday";
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+};
+
+const fullTime = (iso: string): string =>
+  new Date(iso).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hour12: true });
+
+const hoursLeft = (iso: string | null): string => {
+  if (!iso) return "";
+  const ms = new Date(iso).getTime() - Date.now();
+  if (ms <= 0) return "";
+  const h = Math.floor(ms / 3_600_000);
+  return h >= 1 ? `${h}h left` : `${Math.max(1, Math.round(ms / 60_000))}m left`;
+};
+
+/** Newest first, no duplicates. */
+const mergeMessages = (a: WhatsAppMessage[], b: WhatsAppMessage[]): WhatsAppMessage[] => {
+  const byId = new Map<string, WhatsAppMessage>();
+  for (const m of [...a, ...b]) byId.set(m._id, m);
+  return [...byId.values()].sort((x, y) => new Date(y.createdAt).getTime() - new Date(x.createdAt).getTime());
+};
+
+const fillTemplate = (body: string, values: string[]): string =>
+  body.replace(/\{\{(\d+)\}\}/g, (_, n) => values[Number(n) - 1] || `{{${n}}}`);
+
+// ------------------------------------------------------------------ list
+
+function ChatList({
+  chats,
+  selectedId,
+  onSelect,
+  search,
+  onSearch,
+  unreadOnly,
+  onUnreadOnly,
+  loading,
+  error,
+}: {
+  chats: WhatsAppChatSummary[];
+  selectedId: string | null;
+  onSelect: (id: string) => void;
+  search: string;
+  onSearch: (v: string) => void;
+  unreadOnly: boolean;
+  onUnreadOnly: (v: boolean) => void;
+  loading: boolean;
+  error: string | null;
+}) {
+  return (
+    <div className="flex flex-col min-h-0 h-full">
+      <div className="p-3 border-b border-border space-y-2 shrink-0">
+        <div className="relative">
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
+          <input
+            type="search"
+            value={search}
+            onChange={(e) => onSearch(e.target.value)}
+            placeholder="Search name or mobile"
+            className="w-full pl-9 pr-3 py-2.5 rounded-lg border border-border text-base sm:text-sm text-text-primary bg-white focus:outline-none focus:ring-2 focus:ring-primary/30"
+          />
+        </div>
+        <div className="flex gap-2 text-xs font-semibold">
+          {[
+            { label: "All", value: false },
+            { label: "Unread", value: true },
+          ].map((tab) => (
+            <button
+              key={tab.label}
+              type="button"
+              onClick={() => onUnreadOnly(tab.value)}
+              className={cn(
+                "px-3 py-1.5 rounded-full border transition-colors",
+                unreadOnly === tab.value
+                  ? "bg-primary text-white border-primary"
+                  : "bg-white text-text-secondary border-border hover:bg-gray-50"
+              )}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="flex-1 overflow-y-auto">
+        {loading && chats.length === 0 && (
+          <div className="flex justify-center py-10 text-text-muted">
+            <Loader2 className="w-5 h-5 animate-spin" />
+          </div>
+        )}
+        {error && <p className="m-3 text-sm text-destructive">{error}</p>}
+        {!loading && !error && chats.length === 0 && (
+          <div className="px-6 py-12 text-center text-sm text-text-muted">
+            <MessageCircle className="w-8 h-8 mx-auto mb-2 opacity-40" />
+            {unreadOnly ? "No unread chats." : "No WhatsApp chats yet."}
+          </div>
+        )}
+        <ul>
+          {chats.map((chat) => {
+            const unread = chat.whatsapp?.unread || 0;
+            return (
+              <li key={chat._id}>
+                <button
+                  type="button"
+                  onClick={() => onSelect(chat._id)}
+                  className={cn(
+                    "w-full text-left px-4 py-3 border-b border-border flex gap-3 items-start transition-colors",
+                    selectedId === chat._id ? "bg-primary/5" : "hover:bg-gray-50"
+                  )}
+                >
+                  <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-bold shrink-0">
+                    {chat.name.charAt(0).toUpperCase()}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className={cn("truncate text-sm", unread ? "font-bold text-text-primary" : "font-semibold text-text-primary")}>
+                        {chat.name}
+                      </span>
+                      <span className={cn("text-xs shrink-0", unread ? "text-emerald-600 font-semibold" : "text-text-muted")}>
+                        {shortTime(chat.whatsapp?.lastMessageAt)}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2 mt-0.5">
+                      <span className={cn("truncate text-xs", unread ? "text-text-primary" : "text-text-muted")}>
+                        {chat.whatsapp?.lastMessageDirection === "outbound" && "You: "}
+                        {chat.whatsapp?.lastMessagePreview || ""}
+                      </span>
+                      {unread > 0 && (
+                        <span
+                          className="min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center shrink-0"
+                          aria-label={`${unread} unread`}
+                        >
+                          {unread > 99 ? "99+" : unread}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex items-center gap-2 mt-1 text-[11px] text-text-muted">
+                      <span className="truncate">{chat.course}</span>
+                      {chat.whatsapp?.humanTakeover?.active && (
+                        <span className="inline-flex items-center gap-0.5 text-sky-700">
+                          <UserCheck className="w-3 h-3" /> You
+                        </span>
+                      )}
+                      {chat.doNotDisturb && <span className="text-destructive font-semibold">DND</span>}
+                    </div>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- bubble
+
+function MessageBubble({ message }: { message: WhatsAppMessage }) {
+  const outbound = message.direction === "outbound";
+  const failed = message.status === "failed" || message.status === "suppressed" || message.deliveryStatus === "failed";
+  const by = staffName(message.sentBy);
+  return (
+    <div className={cn("flex", outbound ? "justify-end" : "justify-start")}>
+      <div
+        className={cn(
+          "max-w-[85%] sm:max-w-[70%] rounded-2xl px-3.5 py-2 text-sm shadow-sm",
+          outbound ? "bg-emerald-50 border border-emerald-100 rounded-br-sm" : "bg-white border border-border rounded-bl-sm",
+          failed && "border-destructive/40 bg-destructive-light"
+        )}
+      >
+        {message.templateName && (
+          <p className="flex items-center gap-1 text-[11px] font-semibold text-emerald-700 mb-0.5">
+            <FileText className="w-3 h-3" /> Template: {message.templateName}
+          </p>
+        )}
+        <p className="whitespace-pre-wrap break-words text-text-primary">
+          {message.templateName ? message.preview.replace(/^\[template [^\]]+\]\s*/, "") : message.preview || `[${message.messageType || "message"}]`}
+        </p>
+        <div className="flex items-center justify-end gap-1.5 mt-1 text-[11px] text-text-muted">
+          {outbound && (by ? <span>{by}</span> : <span className="inline-flex items-center gap-0.5"><Bot className="w-3 h-3" /> Auto</span>)}
+          <span>{fullTime(message.createdAt)}</span>
+          {outbound && !failed && message.deliveryStatus === "read" && <CheckCheck className="w-3.5 h-3.5 text-sky-500" aria-label="Read" />}
+          {outbound && !failed && message.deliveryStatus === "delivered" && <CheckCheck className="w-3.5 h-3.5" aria-label="Delivered" />}
+          {outbound && !failed && (!message.deliveryStatus || message.deliveryStatus === "sent") && <Check className="w-3.5 h-3.5" aria-label="Sent" />}
+        </div>
+        {failed && (
+          <p className="mt-1 flex items-start gap-1 text-[11px] text-destructive">
+            <AlertCircle className="w-3 h-3 mt-0.5 shrink-0" />
+            <span className="break-words">
+              {message.status === "suppressed" ? "Not sent: Do Not Disturb" : `Not delivered${message.error ? `: ${message.error.slice(0, 160)}` : ""}`}
+            </span>
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// -------------------------------------------------------------- composer
+
+function TemplateForm({
+  templates,
+  onSend,
+  sending,
+}: {
+  templates: TemplateChoice[];
+  onSend: (name: string, params: string[]) => Promise<void>;
+  sending: boolean;
+}) {
+  const [name, setName] = useState(templates[0]?.name || "");
+  const template = templates.find((t) => t.name === name) || templates[0];
+  const [values, setValues] = useState<string[]>(template ? template.params.map((p) => p.suggested) : []);
+
+  const choose = (next: string) => {
+    setName(next);
+    const t = templates.find((x) => x.name === next);
+    setValues(t ? t.params.map((p) => p.suggested) : []);
+  };
+
+  if (!template) {
+    return <p className="text-sm text-text-muted">No approved templates yet. Approve them in WhatsApp Manager, then run sync-templates.</p>;
+  }
+  const complete = values.length === template.params.length && values.every((v) => v.trim());
+
+  return (
+    <form
+      className="space-y-2"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (complete) onSend(template.name, values.map((v) => v.trim()));
+      }}
+    >
+      <select
+        value={template.name}
+        onChange={(e) => choose(e.target.value)}
+        className="w-full px-3 py-2.5 rounded-lg border border-border text-base sm:text-sm bg-white text-text-primary"
+        aria-label="Template"
+      >
+        {templates.map((t) => (
+          <option key={t.name} value={t.name}>
+            {t.name}
+          </option>
+        ))}
+      </select>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {template.params.map((p, i) => (
+          <label key={`${template.name}-${p.key}-${i}`} className="block text-xs font-semibold text-text-secondary">
+            {`{{${i + 1}}}`} {TEMPLATE_PARAM_LABELS[p.key]}
+            <input
+              value={values[i] ?? ""}
+              onChange={(e) => setValues((v) => v.map((x, j) => (j === i ? e.target.value : x)))}
+              maxLength={200}
+              className="mt-1 w-full px-3 py-2 rounded-lg border border-border text-base sm:text-sm font-normal text-text-primary"
+            />
+          </label>
+        ))}
+      </div>
+      <p className="text-xs text-text-muted bg-gray-50 rounded-lg p-2.5 whitespace-pre-wrap">{fillTemplate(template.body, values)}</p>
+      <button
+        type="submit"
+        disabled={!complete || sending}
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold disabled:opacity-50"
+      >
+        {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />} Send template
+      </button>
+    </form>
+  );
+}
+
+function Composer({
+  thread,
+  onReply,
+  onTemplate,
+}: {
+  thread: WhatsAppThread;
+  onReply: (text: string) => Promise<boolean>;
+  onTemplate: (name: string, params: string[]) => Promise<boolean>;
+}) {
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const [showTemplates, setShowTemplates] = useState(false);
+  const { window: win } = thread;
+
+  if (win.optedOut) {
+    return (
+      <div className="flex items-center gap-2 text-sm text-destructive bg-destructive-light rounded-lg p-3">
+        <Ban className="w-4 h-4 shrink-0" /> This enquirer opted out (Do Not Disturb). Nothing can be sent to them.
+      </div>
+    );
+  }
+
+  const templateMode = !win.open || showTemplates;
+  return (
+    <div className="space-y-2">
+      {templateMode ? (
+        <>
+          {!win.open && (
+            <p className="flex items-center gap-1.5 text-xs text-amber-700">
+              <Clock className="w-3.5 h-3.5" /> The 24-hour window is closed, so only an approved template can be sent.
+            </p>
+          )}
+          <TemplateForm
+            key={thread.enquiry._id}
+            templates={thread.templates}
+            sending={sending}
+            onSend={async (name, params) => {
+              setSending(true);
+              const ok = await onTemplate(name, params);
+              setSending(false);
+              if (ok) setShowTemplates(false);
+            }}
+          />
+          {win.open && (
+            <button type="button" onClick={() => setShowTemplates(false)} className="text-xs font-semibold text-primary">
+              Back to free text
+            </button>
+          )}
+        </>
+      ) : (
+        <form
+          className="flex items-end gap-2"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!text.trim() || sending) return;
+            setSending(true);
+            const ok = await onReply(text.trim());
+            setSending(false);
+            if (ok) setText("");
+          }}
+        >
+          <textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            rows={2}
+            maxLength={4096}
+            placeholder="Type a reply"
+            aria-label="Reply"
+            className="flex-1 resize-none px-3 py-2.5 rounded-xl border border-border text-base sm:text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+          />
+          <div className="flex flex-col gap-1.5">
+            <button
+              type="submit"
+              disabled={!text.trim() || sending}
+              className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center disabled:opacity-50"
+              aria-label="Send"
+            >
+              {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+            </button>
+          </div>
+        </form>
+      )}
+      {win.open && !showTemplates && (
+        <div className="flex items-center justify-between text-xs text-text-muted">
+          <span className="inline-flex items-center gap-1">
+            <Clock className="w-3.5 h-3.5" /> Window open · {hoursLeft(win.closesAt)}
+          </span>
+          <button type="button" onClick={() => setShowTemplates(true)} className="font-semibold text-primary">
+            Use a template
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- thread
+
+function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBack: () => void; onChanged: () => void }) {
+  const [thread, setThread] = useState<WhatsAppThread | null>(null);
+  const [messages, setMessages] = useState<WhatsAppMessage[]>([]);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+  const [togglingTakeover, setTogglingTakeover] = useState(false);
+  const loadedOlder = useRef(false);
+
+  const refresh = useCallback(async () => {
+    try {
+      const data = await fetchWhatsAppThread(enquiryId);
+      setThread(data);
+      setMessages((prev) => (loadedOlder.current ? mergeMessages(data.messages, prev) : data.messages));
+      if (!loadedOlder.current) setHasMore(data.hasMore);
+      setError(null);
+      if (data.unread > 0) {
+        await markWhatsAppRead(enquiryId);
+        window.dispatchEvent(new Event("whatsapp:read"));
+        onChanged();
+      }
+    } catch (err) {
+      setError(apiErrorMessage(err, "Could not load this chat."));
+    }
+  }, [enquiryId, onChanged]);
+
+  useEffect(() => {
+    // The pane is keyed by enquiry, so switching chats remounts it with fresh state.
+    const first = setTimeout(refresh, 0);
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") refresh();
+    }, THREAD_POLL_MS);
+    return () => {
+      clearTimeout(first);
+      clearInterval(interval);
+    };
+  }, [refresh]);
+
+  const loadOlder = async () => {
+    const oldest = messages[messages.length - 1];
+    if (!oldest) return;
+    setLoadingOlder(true);
+    try {
+      const data = await fetchWhatsAppThread(enquiryId, oldest.createdAt);
+      loadedOlder.current = true;
+      setMessages((prev) => mergeMessages(prev, data.messages));
+      setHasMore(data.hasMore);
+    } catch (err) {
+      setNotice(apiErrorMessage(err, "Could not load older messages."));
+    } finally {
+      setLoadingOlder(false);
+    }
+  };
+
+  const afterSend = async (action: () => Promise<void>, failMsg: string): Promise<boolean> => {
+    setNotice(null);
+    try {
+      await action();
+      await refresh();
+      onChanged();
+      return true;
+    } catch (err) {
+      setNotice(apiErrorMessage(err, failMsg));
+      return false;
+    }
+  };
+
+  const toggleTakeover = async () => {
+    if (!thread) return;
+    setTogglingTakeover(true);
+    try {
+      const humanTakeover = await setWhatsAppTakeover(enquiryId, !thread.humanTakeover.active);
+      setThread({ ...thread, humanTakeover });
+      onChanged();
+    } catch (err) {
+      setNotice(apiErrorMessage(err, "Could not change takeover."));
+    } finally {
+      setTogglingTakeover(false);
+    }
+  };
+
+  if (error && !thread) {
+    return (
+      <div className="p-4">
+        <button type="button" onClick={onBack} className="lg:hidden mb-3 inline-flex items-center gap-1 text-sm text-primary">
+          <ArrowLeft className="w-4 h-4" /> Chats
+        </button>
+        <p className="text-sm text-destructive">{error}</p>
+      </div>
+    );
+  }
+  if (!thread) {
+    return (
+      <div className="flex-1 flex items-center justify-center text-text-muted">
+        <Loader2 className="w-5 h-5 animate-spin" />
+      </div>
+    );
+  }
+
+  const takeover = thread.humanTakeover.active;
+  const takeoverBy = staffName(thread.humanTakeover.by);
+
+  return (
+    <div className="flex flex-col min-h-0 h-full">
+      <div className="px-3 sm:px-4 py-3 border-b border-border flex items-center gap-2 shrink-0">
+        <button type="button" onClick={onBack} className="lg:hidden p-2 -ml-1 rounded-lg hover:bg-gray-100" aria-label="Back to chats">
+          <ArrowLeft className="w-5 h-5" />
+        </button>
+        <div className="flex-1 min-w-0">
+          <p className="font-bold text-text-primary truncate">{thread.enquiry.name}</p>
+          <p className="text-xs text-text-muted truncate">
+            {thread.enquiry.course} · {STAGE_LABELS[thread.enquiry.stage]}
+          </p>
+        </div>
+        <a
+          href={`tel:${thread.enquiry.mobile}`}
+          className="p-2 rounded-lg hover:bg-gray-100 text-text-secondary"
+          aria-label={`Call ${thread.enquiry.mobile}`}
+        >
+          <Phone className="w-5 h-5" />
+        </a>
+      </div>
+
+      <div className="px-3 sm:px-4 py-2 border-b border-border bg-gray-50 flex items-center justify-between gap-3 shrink-0">
+        <div className="min-w-0 text-xs">
+          <p className="font-semibold text-text-primary">Take over from AI</p>
+          <p className="text-text-muted truncate">
+            {takeover
+              ? `${takeoverBy ? `${takeoverBy} is` : "A person is"} handling this chat. Automatic replies are paused.`
+              : "Automatic replies are on for this chat."}
+          </p>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={takeover}
+          aria-label="Take over from AI"
+          disabled={togglingTakeover}
+          onClick={toggleTakeover}
+          className={cn(
+            "relative w-12 h-7 rounded-full transition-colors shrink-0 disabled:opacity-60",
+            takeover ? "bg-sky-600" : "bg-gray-300"
+          )}
+        >
+          <span className={cn("absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow transition-transform", takeover && "translate-x-5")} />
+        </button>
+      </div>
+
+      <div className="px-3 sm:px-4 py-3 border-b border-border shrink-0">
+        {notice && (
+          <p className="mb-2 flex items-start gap-1.5 text-sm text-destructive" role="alert">
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" /> {notice}
+          </p>
+        )}
+        <Composer
+          thread={thread}
+          onReply={(text) => afterSend(() => sendWhatsAppReply(enquiryId, text), "Could not send the message.")}
+          onTemplate={(name, params) => afterSend(() => sendWhatsAppTemplate(enquiryId, name, params), "Could not send the template.")}
+        />
+      </div>
+
+      <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 space-y-2 bg-[#f6f5f1]">
+        {messages.length === 0 && <p className="text-center text-sm text-text-muted py-8">No messages yet.</p>}
+        {messages.map((m) => (
+          <MessageBubble key={m._id} message={m} />
+        ))}
+        {hasMore && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={loadOlder}
+              disabled={loadingOlder}
+              className="text-xs font-semibold text-primary px-3 py-1.5 rounded-full bg-white border border-border"
+            >
+              {loadingOlder ? "Loading…" : "Load older messages"}
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ------------------------------------------------------------------ page
+
+/**
+ * Staff WhatsApp chats: list of enquiries with WhatsApp activity and one
+ * thread at a time. On a phone it shows either the list or the open chat
+ * (`?id=` in the URL, so the phone's back button returns to the list).
+ * Newest messages first, with the reply box above them.
+ */
+export default function WhatsAppChatView() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const selectedId = searchParams.get("id");
+
+  const [chats, setChats] = useState<WhatsAppChatSummary[]>([]);
+  const [search, setSearch] = useState("");
+  const [unreadOnly, setUnreadOnly] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const loadList = useCallback(async () => {
+    try {
+      const data = await fetchWhatsAppInbox({ unreadOnly, search: search.trim() || undefined });
+      setChats(data.chats);
+      setError(null);
+    } catch (err) {
+      setError(apiErrorMessage(err, "Could not load chats."));
+    } finally {
+      setLoading(false);
+    }
+  }, [unreadOnly, search]);
+
+  useEffect(() => {
+    const t = setTimeout(loadList, search ? 300 : 0);
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") loadList();
+    }, LIST_POLL_MS);
+    return () => {
+      clearTimeout(t);
+      clearInterval(interval);
+    };
+  }, [loadList, search]);
+
+  const select = (id: string) => router.push(`${pathname}?id=${id}`);
+  const back = () => router.push(pathname);
+  const selected = selectedId;
+
+  return (
+    <div className="-m-4 lg:m-0 bg-white lg:rounded-2xl lg:border lg:border-border overflow-hidden h-[calc(100svh-4rem)] lg:h-[calc(100svh-7rem)] grid lg:grid-cols-[340px_1fr]">
+      <div className={cn("min-h-0 lg:border-r lg:border-border", selected ? "hidden lg:block" : "block")}>
+        <ChatList
+          chats={chats}
+          selectedId={selected}
+          onSelect={select}
+          search={search}
+          onSearch={setSearch}
+          unreadOnly={unreadOnly}
+          onUnreadOnly={setUnreadOnly}
+          loading={loading}
+          error={error}
+        />
+      </div>
+      <div className={cn("min-h-0 flex flex-col", selected ? "flex" : "hidden lg:flex")}>
+        {selected ? (
+          <ThreadPane key={selected} enquiryId={selected} onBack={back} onChanged={loadList} />
+        ) : (
+          <div className="flex-1 flex flex-col items-center justify-center text-text-muted text-sm gap-2">
+            <MessageCircle className="w-10 h-10 opacity-30" />
+            Pick a chat to read and reply.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

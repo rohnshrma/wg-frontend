@@ -2,7 +2,7 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GraduationCap, Phone, User } from "lucide-react";
+import { GraduationCap, MessageCircle, Phone, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SOURCE_LABELS, type Enquiry } from "@/types/crm";
 
@@ -72,7 +72,15 @@ export default function EnquiryCard({ enquiry, onOpen, isOverlay }: Props) {
         <h4 className="font-semibold text-sm text-text-primary leading-snug line-clamp-2">
           {enquiry.name}
         </h4>
-        <span className="shrink-0 text-[10px] text-text-muted font-medium">
+        <span className="shrink-0 flex items-center gap-1.5 text-[10px] text-text-muted font-medium">
+          {(enquiry.whatsapp?.unread || 0) > 0 && (
+            <span
+              className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-500 text-white font-bold"
+              title="Unread WhatsApp messages"
+            >
+              <MessageCircle className="w-3 h-3" /> {enquiry.whatsapp!.unread}
+            </span>
+          )}
           {relativeTime(enquiry.updatedAt)}
         </span>
       </div>

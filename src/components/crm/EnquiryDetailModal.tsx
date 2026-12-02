@@ -7,12 +7,14 @@ import {
   Clock,
   GraduationCap,
   Mail,
+  MessageCircle,
   Pencil,
   Phone,
   Trash2,
   User,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
   SOURCE_LABELS,
@@ -52,6 +54,8 @@ interface Props {
   onEdit: (enquiry: Enquiry) => void;
   onDelete?: (enquiry: Enquiry) => void;
   canDelete?: boolean;
+  /** Base path of the WhatsApp chat page (admin or counsellor). */
+  chatBasePath?: string;
 }
 
 export default function EnquiryDetailModal({
@@ -60,6 +64,7 @@ export default function EnquiryDetailModal({
   onEdit,
   onDelete,
   canDelete = false,
+  chatBasePath,
 }: Props) {
   return (
     <AnimatePresence>
@@ -94,6 +99,19 @@ export default function EnquiryDetailModal({
                 </span>
               </div>
               <div className="flex items-center gap-1 shrink-0">
+                {chatBasePath && (
+                  <Link
+                    href={`${chatBasePath}?id=${enquiry._id}`}
+                    className="relative p-2 rounded-lg hover:bg-emerald-50 text-emerald-600 transition-colors"
+                    aria-label="Open WhatsApp chat"
+                    title="WhatsApp chat"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    {(enquiry.whatsapp?.unread || 0) > 0 && (
+                      <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
+                    )}
+                  </Link>
+                )}
                 <button
                   type="button"
                   onClick={() => onEdit(enquiry)}

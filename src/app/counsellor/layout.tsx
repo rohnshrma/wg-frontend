@@ -4,19 +4,23 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import NextImage from "next/image";
-import { ChevronRight, KanbanSquare, LayoutDashboard, LogOut, Menu, X } from "lucide-react";
+import { ChevronRight, KanbanSquare, LayoutDashboard, LogOut, Menu, MessageCircle, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
+import { useWhatsAppUnread } from "@/hooks/useWhatsAppUnread";
+import WhatsAppHeaderBadge from "@/components/crm/WhatsAppHeaderBadge";
 
 const sidebarLinks = [
   { label: "Dashboard", href: "/counsellor", icon: LayoutDashboard },
   { label: "Enquiry Pipeline", href: "/counsellor/pipeline", icon: KanbanSquare },
+  { label: "WhatsApp", href: "/counsellor/whatsapp", icon: MessageCircle },
 ];
 
 export default function CounsellorLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const { user, isLoading, logout } = useAuth({ requireAuth: true, requireRole: "counsellor" });
+  const whatsappUnread = useWhatsAppUnread();
 
   // Without this, a scroll gesture anywhere over the open mobile sidebar
   // falls through to the page behind it instead of staying inside the
@@ -87,6 +91,11 @@ export default function CounsellorLayout({ children }: { children: React.ReactNo
               >
                 <link.icon className="w-5 h-5 shrink-0" />
                 {link.label}
+                {link.href === "/counsellor/whatsapp" && whatsappUnread > 0 && (
+                  <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center" aria-label={`${whatsappUnread} unread WhatsApp messages`}>
+                    {whatsappUnread > 99 ? "99+" : whatsappUnread}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -132,6 +141,7 @@ export default function CounsellorLayout({ children }: { children: React.ReactNo
               {sidebarLinks.find((l) => l.href === pathname)?.label || "Counsellor"}
             </h2>
           </div>
+          <WhatsAppHeaderBadge href="/counsellor/whatsapp" count={whatsappUnread} />
           <Link
             href="/"
             className="text-sm text-text-muted hover:text-primary flex items-center gap-1 transition-colors shrink-0"
