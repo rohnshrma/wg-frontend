@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { fetchWhatsAppUnread } from "@/lib/whatsapp";
 
-const POLL_INTERVAL_MS = 20000;
+const POLL_INTERVAL_MS = 30000;
 
 /** Unread WhatsApp messages across the user's chats (admin: all; counsellor: own). */
 export function useWhatsAppUnread(): number {
@@ -20,7 +20,9 @@ export function useWhatsAppUnread(): number {
       }
     };
     load();
-    const interval = setInterval(load, POLL_INTERVAL_MS);
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") load();
+    }, POLL_INTERVAL_MS);
     // Refresh at once when the chat view marks something read.
     window.addEventListener("whatsapp:read", load);
     return () => {

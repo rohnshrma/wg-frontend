@@ -6,7 +6,18 @@ Notable changes to the frontend. Full context and rationale for each entry lives
 
 - **New**: `whatsapp` enquiry source (label "WhatsApp") in `types/crm.ts`. The backend now auto-creates enquiries for people who message the WhatsApp number first; without the label their cards and detail modal would show a blank source.
 - The "add enquiry" form still offers only the four manual sources (`MANUAL_ENQUIRY_SOURCES`): WhatsApp is only ever set automatically. Editing an existing WhatsApp enquiry keeps its source selected instead of silently switching it on save. The pipeline's source filter lists all five.
-- Tests: `crm-whatsapp-source.test.tsx` (3). 53/53. See the backend `ROADMAP.md` "WhatsApp + AI admissions desk — M2".
+- **New: WhatsApp chat view** at `/admin/crm/whatsapp` and `/counsellor/whatsapp` (`components/crm/WhatsAppChatView.tsx`), built mobile-first:
+  - a list of chats with unread badges, search and an Unread filter
+  - one thread at a time on a phone (`?id=`, so the back button returns to the list)
+  - newest messages first, with the reply box above them
+  - free-text replies inside the 24-hour window; a pre-filled template form with a live preview outside it; no composer for DND chats
+  - Meta's sent/delivered/read ticks, and failed sends with their error
+  - template messages shown with their full text
+  - a "Take over from AI" switch
+- Unread badge in the sidebar and top bar (`useWhatsAppUnread`; the sidebar is hidden on phones). The enquiry detail modal has a chat button, and pipeline cards show an unread chip.
+- The page is wrapped in `<Suspense>` because it reads `useSearchParams` (required for a Next 16 production build).
+- Polling: thread 10s, list 20s, badge 30s; paused in background tabs. The backend gives these GETs their own per-session rate limit (the general 100 per 15 minutes per IP locked the whole app within minutes in a browser check).
+- Tests: `whatsapp-chat.test.tsx` (7). 60/60. `next build --webpack` passes with a local backend running, including both new pages.
 
 ## 2026-10-08
 

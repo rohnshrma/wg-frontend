@@ -37,8 +37,8 @@ import {
   setWhatsAppTakeover,
 } from "@/lib/whatsapp";
 
-const LIST_POLL_MS = 15000;
-const THREAD_POLL_MS = 8000;
+const LIST_POLL_MS = 20000;
+const THREAD_POLL_MS = 10000;
 
 const staffName = (ref: StaffRef | string | null | undefined): string | null =>
   ref && typeof ref !== "string" ? ref.name || ref.email : null;
@@ -209,7 +209,15 @@ function ChatList({
 
 // ---------------------------------------------------------------- bubble
 
-function MessageBubble({ message }: { message: WhatsAppMessage }) {
+/** What the enquirer actually saw: the template body with its values filled in. */
+const messageText = (message: WhatsAppMessage, templates: TemplateChoice[]): string => {
+  if (!message.templateName) return message.preview || `[${message.messageType || "message"}]`;
+  const values = message.preview.replace(/^\[template [^\]]+\]\s*/, "");
+  const body = templates.find((t) => t.name === message.templateName)?.body;
+  return body ? fillTemplate(body, values.split(" | ")) : values;
+};
+
+function MessageBubble({ message, templates }: { message: WhatsAppMessage; templates: TemplateChoice[] }) {
   const outbound = message.direction === "outbound";
   const failed = message.status === "failed" || message.status === "suppressed" || message.deliveryStatus === "failed";
   const by = staffName(message.sentBy);
@@ -228,7 +236,7 @@ function MessageBubble({ message }: { message: WhatsAppMessage }) {
           </p>
         )}
         <p className="whitespace-pre-wrap break-words text-text-primary">
-          {message.templateName ? message.preview.replace(/^\[template [^\]]+\]\s*/, "") : message.preview || `[${message.messageType || "message"}]`}
+          {messageText(message, templates)}
         </p>
         <div className="flex items-center justify-end gap-1.5 mt-1 text-[11px] text-text-muted">
           {outbound && (by ? <span>{by}</span> : <span className="inline-flex items-center gap-0.5"><Bot className="w-3 h-3" /> Auto</span>)}
@@ -568,7 +576,10 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
         </button>
       </div>
 
-      <div className="px-3 sm:px-4 py-3 border-b border-border shrink-0">
+      {/* Composer and messages scroll together, so on a short phone screen the
+          template form never squeezes the conversation out of view. */}
+      <div className="flex-1 min-h-0 overflow-y-auto bg-[#f6f5f1]">
+      <div className="px-3 sm:px-4 py-3 border-b border-border bg-white">
         {notice && (
           <p className="mb-2 flex items-start gap-1.5 text-sm text-destructive" role="alert">
             <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" /> {notice}
@@ -581,10 +592,10 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
         />
       </div>
 
-      <div className="flex-1 overflow-y-auto px-3 sm:px-4 py-3 space-y-2 bg-[#f6f5f1]">
+      <div className="px-3 sm:px-4 py-3 space-y-2">
         {messages.length === 0 && <p className="text-center text-sm text-text-muted py-8">No messages yet.</p>}
         {messages.map((m) => (
-          <MessageBubble key={m._id} message={m} />
+          <MessageBubble key={m._id} message={m} templates={thread.templates} />
         ))}
         {hasMore && (
           <div className="flex justify-center pt-2">
@@ -598,6 +609,7 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
             </button>
           </div>
         )}
+      </div>
       </div>
     </div>
   );

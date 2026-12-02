@@ -71,6 +71,15 @@ const thread = (overrides: Partial<WhatsAppThread> = {}): WhatsAppThread => ({
         { key: "enquiry_date", suggested: "2 Dec 2026" },
       ],
     },
+    {
+      name: "enquiry_received_course",
+      body: "Hi {{1}}, your enquiry about {{2}} made on {{3}} via Justdial has been received.",
+      params: [
+        { key: "name", suggested: "Rahul Sharma" },
+        { key: "course", suggested: "Data Analytics" },
+        { key: "enquiry_date", suggested: "2 Dec 2026" },
+      ],
+    },
   ],
   ...overrides,
 });
@@ -106,7 +115,8 @@ describe("WhatsApp chat view", () => {
     await screen.findByText("Take over from AI");
     // "fees?" also appears in the chat list, which comes first in the DOM.
     const newest = screen.getAllByText("fees?").at(-1)!;
-    const middle = screen.getByText("Rahul | Data Analytics | 2 Dec 2026");
+    // A template message shows what the enquirer saw: the body with its values filled in.
+    const middle = screen.getByText("Hi Rahul, your enquiry about Data Analytics made on 2 Dec 2026 via Justdial has been received.");
     const oldest = screen.getByText("Hi");
     const follows = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
     expect(follows(newest, middle)).toBe(true);
