@@ -2,6 +2,12 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## 2026-12-02 — WhatsApp admissions desk, M2
+
+- **New**: `whatsapp` enquiry source (label "WhatsApp") in `types/crm.ts`. The backend now auto-creates enquiries for people who message the WhatsApp number first; without the label their cards and detail modal would show a blank source.
+- The "add enquiry" form still offers only the four manual sources (`MANUAL_ENQUIRY_SOURCES`): WhatsApp is only ever set automatically. Editing an existing WhatsApp enquiry keeps its source selected instead of silently switching it on save. The pipeline's source filter lists all five.
+- Tests: `crm-whatsapp-source.test.tsx` (3). 53/53. See the backend `ROADMAP.md` "WhatsApp + AI admissions desk — M2".
+
 ## 2026-10-08
 
 - **New**: admin UI to pause/resume a student's account, from both `/admin/students` (list + grid) and the student detail page. New `components/admin/PauseAccountModal.tsx` — admin enters a reason, a live-updating email preview (subject + body) is generated from it and is fully editable before sending, confirmed with the admin's password (same `/auth/verify-password` gate `ConfirmDeleteModal` uses). Paused students get a red "Paused" badge plus a banner with the reason on the detail page.
