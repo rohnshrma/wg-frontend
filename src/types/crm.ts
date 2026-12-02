@@ -14,9 +14,20 @@ export const ENQUIRY_SOURCES = [
   "offline_marketing",
   "website",
   "google_maps",
+  // The person messaged our WhatsApp number first (auto-created by the backend).
+  "whatsapp",
 ] as const;
 
 export type EnquirySource = (typeof ENQUIRY_SOURCES)[number];
+
+// What staff can pick when typing an enquiry in by hand. "whatsapp" is only
+// ever set automatically, when someone messages our WhatsApp number first.
+export const MANUAL_ENQUIRY_SOURCES: readonly EnquirySource[] = [
+  "justdial",
+  "offline_marketing",
+  "website",
+  "google_maps",
+];
 
 export const WORKING_STATUSES = ["student", "working", "fresher", "other"] as const;
 export type WorkingStatus = (typeof WORKING_STATUSES)[number];
@@ -82,6 +93,7 @@ export const SOURCE_LABELS: Record<EnquirySource, string> = {
   offline_marketing: "Offline Marketing",
   website: "Website",
   google_maps: "Google Maps",
+  whatsapp: "WhatsApp",
 };
 
 export const WORKING_STATUS_LABELS: Record<WorkingStatus, string> = {

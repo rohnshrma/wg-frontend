@@ -4,11 +4,12 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, X } from "lucide-react";
 import {
-  ENQUIRY_SOURCES,
+  MANUAL_ENQUIRY_SOURCES,
   SOURCE_LABELS,
   WORKING_STATUSES,
   WORKING_STATUS_LABELS,
   type Enquiry,
+  type EnquirySource,
   type StaffUser,
 } from "@/types/crm";
 import { createEnquiry, updateEnquiry, type EnquiryPayload } from "@/lib/crm";
@@ -287,7 +288,13 @@ export default function EnquiryFormModal({
                     className={inputClass("source")}
                   >
                     <option value="">Select source</option>
-                    {ENQUIRY_SOURCES.map((source) => (
+                    {/* Keep an auto-set source (e.g. WhatsApp) selectable when editing, so saving doesn't change it. */}
+                    {[
+                      ...MANUAL_ENQUIRY_SOURCES,
+                      ...(form.source && !MANUAL_ENQUIRY_SOURCES.includes(form.source as EnquirySource)
+                        ? [form.source as EnquirySource]
+                        : []),
+                    ].map((source) => (
                       <option key={source} value={source}>
                         {SOURCE_LABELS[source]}
                       </option>
