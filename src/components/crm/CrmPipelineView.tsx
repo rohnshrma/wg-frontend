@@ -333,6 +333,7 @@ export default function CrmPipelineView({ isAdmin }: Props) {
         }}
         onDelete={handleDelete}
         canDelete={isAdmin}
+        chatBasePath={isAdmin ? "/admin/crm/whatsapp" : "/counsellor/whatsapp"}
       />
 
       {toast && (

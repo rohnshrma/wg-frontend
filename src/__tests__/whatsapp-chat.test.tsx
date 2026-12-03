@@ -1,0 +1,187 @@
+import { describe, it, expect, vi, beforeEach } from "vitest";
+import { render, screen, within, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import api from "@/lib/api";
+import WhatsAppChatView from "@/components/crm/WhatsAppChatView";
+import type { WhatsAppThread } from "@/types/whatsapp";
+
+vi.mock("@/lib/api", () => ({
+  default: { get: vi.fn(), post: vi.fn(), put: vi.fn(), patch: vi.fn(), delete: vi.fn() },
+}));
+
+let currentId: string | null = null;
+const push = vi.fn();
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/admin/crm/whatsapp",
+  useRouter: () => ({ push, replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(currentId ? `id=${currentId}` : ""),
+}));
+
+const mocked = api as unknown as {
+  get: ReturnType<typeof vi.fn>;
+  post: ReturnType<typeof vi.fn>;
+  patch: ReturnType<typeof vi.fn>;
+};
+
+const now = Date.now();
+const iso = (minutesAgo: number) => new Date(now - minutesAgo * 60_000).toISOString();
+
+const inbox = {
+  chats: [
+    {
+      _id: "e1",
+      name: "Rahul Sharma",
+      mobile: "9812345678",
+      course: "Data Analytics",
+      stage: "new_enquiry",
+      source: "justdial",
+      owner: { _id: "u1", email: "a@x.com", name: "Admin" },
+      whatsapp: { unread: 3, lastMessageAt: iso(1), lastMessagePreview: "fees?", lastMessageDirection: "inbound" },
+    },
+  ],
+  unreadTotal: 3,
+  unreadChats: 1,
+};
+
+const thread = (overrides: Partial<WhatsAppThread> = {}): WhatsAppThread => ({
+  enquiry: { _id: "e1", name: "Rahul Sharma", mobile: "9812345678", course: "Data Analytics", stage: "new_enquiry", source: "justdial" },
+  messages: [
+    { _id: "m3", direction: "inbound", preview: "fees?", status: "received", createdAt: iso(1) },
+    {
+      _id: "m2",
+      direction: "outbound",
+      preview: "[template enquiry_received_course] Rahul | Data Analytics | 2 Dec 2026",
+      templateName: "enquiry_received_course",
+      status: "sent",
+      deliveryStatus: "read",
+      createdAt: iso(30),
+    },
+    { _id: "m1", direction: "outbound", preview: "Hi", status: "failed", error: "api_error", createdAt: iso(60) },
+  ],
+  hasMore: false,
+  window: { open: true, closesAt: new Date(now + 5 * 3_600_000).toISOString(), lastInboundAt: iso(1), optedOut: false },
+  unread: 0,
+  humanTakeover: { active: false },
+  templates: [
+    {
+      name: "enquiry_followup",
+      body: "Hi {{1}}, this is a follow-up on your enquiry made on {{2}} via Justdial.",
+      params: [
+        { key: "name", suggested: "Rahul Sharma" },
+        { key: "enquiry_date", suggested: "2 Dec 2026" },
+      ],
+    },
+    {
+      name: "enquiry_received_course",
+      body: "Hi {{1}}, your enquiry about {{2}} made on {{3}} via Justdial has been received.",
+      params: [
+        { key: "name", suggested: "Rahul Sharma" },
+        { key: "course", suggested: "Data Analytics" },
+        { key: "enquiry_date", suggested: "2 Dec 2026" },
+      ],
+    },
+  ],
+  ...overrides,
+});
+
+const routeGet = (t: WhatsAppThread) =>
+  mocked.get.mockImplementation(async (url: string) => {
+    if (url.startsWith("/enquiries/whatsapp-inbox")) return { data: { data: inbox } };
+    if (url.startsWith("/enquiries/e1/whatsapp")) return { data: { data: t } };
+    throw new Error(`unexpected GET ${url}`);
+  });
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  currentId = null;
+  mocked.post.mockResolvedValue({ data: { data: {} } });
+});
+
+describe("WhatsApp chat view", () => {
+  it("lists chats with an unread badge and opens one via ?id=", async () => {
+    routeGet(thread());
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    const row = await screen.findByRole("button", { name: /Rahul Sharma/ });
+    expect(within(row).getByLabelText("3 unread")).toBeInTheDocument();
+    await user.click(row);
+    expect(push).toHaveBeenCalledWith("/admin/crm/whatsapp?id=e1");
+  });
+
+  it("shows the thread newest first, with template, read and failed states", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    render(<WhatsAppChatView />);
+    await screen.findByText("Take over from AI");
+    // "fees?" also appears in the chat list, which comes first in the DOM.
+    const newest = screen.getAllByText("fees?").at(-1)!;
+    // A template message shows what the enquirer saw: the body with its values filled in.
+    const middle = screen.getByText("Hi Rahul, your enquiry about Data Analytics made on 2 Dec 2026 via Justdial has been received.");
+    const oldest = screen.getByText("Hi");
+    const follows = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(follows(newest, middle)).toBe(true);
+    expect(follows(middle, oldest)).toBe(true);
+    expect(screen.getByText(/Template: enquiry_received_course/)).toBeInTheDocument();
+    expect(screen.getByLabelText("Read")).toBeInTheDocument();
+    expect(screen.getByText(/Not delivered: api_error/)).toBeInTheDocument();
+  });
+
+  it("inside the window: a free-text reply is sent", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    await user.type(await screen.findByLabelText("Reply"), "Batch starts Monday");
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() =>
+      expect(mocked.post).toHaveBeenCalledWith("/enquiries/e1/whatsapp/reply", { text: "Batch starts Monday" })
+    );
+  });
+
+  it("window closed: only the template form is offered, prefilled, and it sends the template", async () => {
+    currentId = "e1";
+    routeGet(thread({ window: { open: false, closesAt: iso(60), lastInboundAt: iso(25 * 60), optedOut: false } }));
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    expect(await screen.findByText(/window is closed/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("Reply")).not.toBeInTheDocument();
+    expect(screen.getByText("Hi Rahul Sharma, this is a follow-up on your enquiry made on 2 Dec 2026 via Justdial.")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Send template/ }));
+    await waitFor(() =>
+      expect(mocked.post).toHaveBeenCalledWith("/enquiries/e1/whatsapp/template", {
+        templateName: "enquiry_followup",
+        params: ["Rahul Sharma", "2 Dec 2026"],
+      })
+    );
+  });
+
+  it("an opted-out enquirer gets no composer at all", async () => {
+    currentId = "e1";
+    routeGet(thread({ window: { open: true, closesAt: null, lastInboundAt: iso(1), optedOut: true } }));
+    render(<WhatsAppChatView />);
+    expect(await screen.findByText(/opted out/)).toBeInTheDocument();
+    expect(screen.queryByLabelText("Reply")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Send template/ })).not.toBeInTheDocument();
+  });
+
+  it("the takeover switch calls the API and reflects the new state", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    mocked.patch.mockResolvedValue({ data: { data: { humanTakeover: { active: true, by: { _id: "u1", email: "a@x.com", name: "Admin" } } } } });
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    const toggle = await screen.findByRole("switch", { name: "Take over from AI" });
+    expect(toggle).toHaveAttribute("aria-checked", "false");
+    await user.click(toggle);
+    expect(mocked.patch).toHaveBeenCalledWith("/enquiries/e1/whatsapp/takeover", { active: true });
+    await waitFor(() => expect(toggle).toHaveAttribute("aria-checked", "true"));
+    expect(screen.getByText(/Admin is handling this chat/)).toBeInTheDocument();
+  });
+
+  it("opening a chat with unread messages marks it read", async () => {
+    currentId = "e1";
+    routeGet(thread({ unread: 2 }));
+    render(<WhatsAppChatView />);
+    await waitFor(() => expect(mocked.post).toHaveBeenCalledWith("/enquiries/e1/whatsapp/read"));
+  });
+});

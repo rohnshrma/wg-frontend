@@ -7,14 +7,16 @@ import NextImage from "next/image";
 import {
   LayoutDashboard, Users, UserPlus, BookOpen, CreditCard, MessageSquare,
   Image, PenSquare, Bell, Settings, LogOut, Menu, X, ChevronRight, BarChart3,
-  KanbanSquare, UserCog,
+  KanbanSquare, UserCog, MessageCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { useUnreadNotifications } from "@/hooks/useUnreadNotifications";
+import { useWhatsAppUnread } from "@/hooks/useWhatsAppUnread";
+import WhatsAppHeaderBadge from "@/components/crm/WhatsAppHeaderBadge";
 
 const iconMap: Record<string, any> = {
-  LayoutDashboard, Users, UserPlus, BookOpen, CreditCard, MessageSquare, Image, PenSquare, Bell, Settings, BarChart3, KanbanSquare, UserCog,
+  LayoutDashboard, Users, UserPlus, BookOpen, CreditCard, MessageSquare, Image, PenSquare, Bell, Settings, BarChart3, KanbanSquare, UserCog, MessageCircle,
 };
 
 const sidebarLinks = [
@@ -22,6 +24,7 @@ const sidebarLinks = [
   { label: "Analytics", href: "/admin/analytics", icon: "BarChart3" },
   { label: "CRM", href: "/admin/crm", icon: "LayoutDashboard" },
   { label: "Enquiry Pipeline", href: "/admin/crm/pipeline", icon: "KanbanSquare" },
+  { label: "WhatsApp", href: "/admin/crm/whatsapp", icon: "MessageCircle" },
   { label: "Team Accounts", href: "/admin/crm/users", icon: "UserCog" },
   { label: "Students", href: "/admin/students", icon: "Users" },
   { label: "Leads", href: "/admin/leads", icon: "UserPlus" },
@@ -40,6 +43,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const { user, isLoading, logout } = useAuth({ requireAuth: true, requireRole: "admin" });
   const activeLinkRef = useRef<HTMLAnchorElement | null>(null);
   const unreadCount = useUnreadNotifications();
+  const whatsappUnread = useWhatsAppUnread();
 
   // With 11 links the nav overflows on short viewports, which left the link for
   // the current page clipped in half at the edge of the scroll area. Nudge it
@@ -107,6 +111,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                   )}
                 </span>
                 {link.label}
+                {link.href === "/admin/crm/whatsapp" && whatsappUnread > 0 && (
+                  <span className="ml-auto min-w-5 h-5 px-1.5 rounded-full bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center" aria-label={`${whatsappUnread} unread WhatsApp messages`}>
+                    {whatsappUnread > 99 ? "99+" : whatsappUnread}
+                  </span>
+                )}
               </Link>
             );
           })}
@@ -138,6 +147,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               {sidebarLinks.find((l) => l.href === pathname)?.label || "Admin"}
             </h2>
           </div>
+          <WhatsAppHeaderBadge href="/admin/crm/whatsapp" count={whatsappUnread} />
           <Link href="/" className="text-sm text-text-muted hover:text-primary flex items-center gap-1 transition-colors">
             View Site <ChevronRight className="w-3.5 h-3.5" />
           </Link>

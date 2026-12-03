@@ -1,0 +1,45 @@
+import api from "@/lib/api";
+import type { HumanTakeover, WhatsAppInbox, WhatsAppThread } from "@/types/whatsapp";
+
+export const fetchWhatsAppInbox = async (opts: { unreadOnly?: boolean; search?: string } = {}): Promise<WhatsAppInbox> => {
+  const params = new URLSearchParams();
+  if (opts.unreadOnly) params.set("unread", "1");
+  if (opts.search) params.set("search", opts.search);
+  const res = await api.get(`/enquiries/whatsapp-inbox?${params.toString()}`);
+  return res.data.data;
+};
+
+export const fetchWhatsAppUnread = async (): Promise<{ total: number; chats: number }> => {
+  const res = await api.get("/enquiries/whatsapp-unread");
+  return res.data.data;
+};
+
+export const fetchWhatsAppThread = async (enquiryId: string, before?: string): Promise<WhatsAppThread> => {
+  const params = new URLSearchParams({ limit: "50" });
+  if (before) params.set("before", before);
+  const res = await api.get(`/enquiries/${enquiryId}/whatsapp?${params.toString()}`);
+  return res.data.data;
+};
+
+export const markWhatsAppRead = async (enquiryId: string): Promise<void> => {
+  await api.post(`/enquiries/${enquiryId}/whatsapp/read`);
+};
+
+export const sendWhatsAppReply = async (enquiryId: string, text: string): Promise<void> => {
+  await api.post(`/enquiries/${enquiryId}/whatsapp/reply`, { text });
+};
+
+export const sendWhatsAppTemplate = async (enquiryId: string, templateName: string, params: string[]): Promise<void> => {
+  await api.post(`/enquiries/${enquiryId}/whatsapp/template`, { templateName, params });
+};
+
+export const setWhatsAppTakeover = async (enquiryId: string, active: boolean): Promise<HumanTakeover> => {
+  const res = await api.patch(`/enquiries/${enquiryId}/whatsapp/takeover`, { active });
+  return res.data.data.humanTakeover;
+};
+
+/** The backend's message for a failed request, or a fallback. */
+export const apiErrorMessage = (error: unknown, fallback: string): string => {
+  const e = error as { response?: { data?: { message?: string; errors?: { message: string }[] } } };
+  return e?.response?.data?.errors?.[0]?.message || e?.response?.data?.message || fallback;
+};
