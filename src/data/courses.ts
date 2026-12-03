@@ -204,7 +204,7 @@ export const courseData: Record<string, any> = {
     faqs: [
       { q: "Do I need prior coding experience?", a: "No! This programme starts from absolute zero — from your first line of HTML. Complete beginners are welcome." },
       { q: "What is the batch size?", a: "We keep batches intentionally small (max 15 students) to ensure personalised mentorship and direct instructor access." },
-      { q: "Do you provide job assistance?", a: "Yes: mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
+      { q: "Do you provide job assistance?", a: "Yes, 100% job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
       { q: "Are classes online or offline?", a: "Both! Choose fully online sessions with recorded backups, or attend in-person offline batches at our Gurugram centre." },
       { q: "Will I get a certificate?", a: "Yes, you will receive a course completion certificate along with project portfolio and GitHub profile review." },
     ],
@@ -366,7 +366,7 @@ export const courseData: Record<string, any> = {
     faqs: [
       { q: "Do I need programming experience?", a: "No! We start from Excel basics and gradually introduce Python. Complete beginners are welcome." },
       { q: "What tools will I learn?", a: "Excel, SQL, Python (Pandas, NumPy, Matplotlib, Seaborn, SciPy), Power BI, Tableau, and MongoDB." },
-      { q: "Is job assistance included?", a: "Yes: mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
+      { q: "Is job assistance included?", a: "Yes, 100% job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
       { q: "Can I attend online?", a: "Yes, choose fully online sessions or attend in-person offline batches at our Gurugram centre." },
       { q: "Will I get a certificate?", a: "Yes, you receive a course completion certificate along with your project portfolio." },
     ],
@@ -632,7 +632,7 @@ export const allCourses = [
       "Comprehensive 7-month training from HTML to full-stack deployment. Master React, Node.js, MongoDB, Express, TypeScript, and build 10+ industry-level projects.",
     color: "from-amber-500 to-orange-600",
     tags: ["React", "Node.js", "MongoDB", "Express", "TypeScript", "JavaScript"],
-    highlights: ["7 Months Intensive", "10+ Projects", "Job Assistance"],
+    highlights: ["7 Months Intensive", "10+ Projects", "100% Job Assistance"],
   },
   {
     title: "Data Analytics with Python",
@@ -656,7 +656,7 @@ export const allCourses = [
       "Master Python, Statistics, Machine Learning, Deep Learning, NLP, and deploy AI models. Build 5+ real-world projects.",
     color: "from-violet-500 to-purple-600",
     tags: ["Python", "ML", "Deep Learning", "NLP", "Statistics"],
-    highlights: ["5+ Projects", "Job Assistance", "AI Integrated"],
+    highlights: ["5+ Projects", "100% Job Assistance", "AI Integrated"],
   },
   {
     title: "Artificial Intelligence",
@@ -703,7 +703,7 @@ export const allCourses = [
     description:
       "Master SQL queries, joins, subqueries, window functions, CTEs, and database design. Practice on real databases.",
     color: "from-cyan-500 to-teal-600",
-    tags: ["MySQL", "Queries", "Joins", "Window Functions", "CTEs"],
+    tags: ["SQL Server", "PostgreSQL", "Queries", "Joins", "Window Functions", "CTEs"],
     highlights: ["100+ Practice Problems", "Real Databases", "Interview Prep"],
   },
   {

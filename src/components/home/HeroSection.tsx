@@ -136,7 +136,7 @@ export default function HeroSection() {
 
             {/* Subheading */}
             <p className="text-lg text-white/60 mb-8 max-w-lg leading-relaxed">
-              Practical training with real-world projects, job assistance
+              Practical training with real-world projects, 100% job assistance
               and career guidance.
             </p>
 

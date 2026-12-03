@@ -38,7 +38,7 @@ export const trustStats = [
 ];
 
 export const TRUST_FOOTNOTE =
-  "Job assistance means mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee.";
+  "100% job assistance means mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee.";
 
 // ---------------------------------------------------------------------------
 // Why MERN
@@ -199,7 +199,7 @@ export const differentiators: { title: string; body: string }[] = [
   { title: "You deploy it for real", body: "Every capstone goes live on Vercel or Render, with a database on Atlas and a domain of your own." },
   { title: "AI is part of the work", body: "You use ChatGPT, Claude and Copilot inside real tasks: prompting, reading the output, fixing what is wrong. Not pasting and hoping." },
   { title: "Interview prep is built in", body: "Fundamentals for the DSA round, mock interviews, and a run-through of your projects before the job hunt starts." },
-  { title: "Job assistance", body: "We run mock interviews and help you build your LinkedIn and GitHub profiles." },
+  { title: "100% job assistance", body: "We run mock interviews and help you build your LinkedIn and GitHub profiles." },
 ];
 
 // ---------------------------------------------------------------------------
@@ -271,7 +271,7 @@ export const programme = {
     "Recordings and lifetime access to the material",
     "The Git workflow, and working with AI tools",
     "Interview prep and mock technical rounds",
-    "Job assistance: LinkedIn and GitHub profile help",
+    "100% job assistance: LinkedIn and GitHub profile help",
     "A completion certificate and a GitHub portfolio review",
   ],
   demoNote: "Free demo classes run on Saturdays and Sundays. For a weekday demo, our counsellor will confirm a time.",
@@ -329,7 +329,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Do you provide job assistance?",
-    a: "Yes. We run mock interviews and help you build your LinkedIn and GitHub profiles.",
+    a: "Yes, 100% job assistance: we run mock interviews and help you build your LinkedIn and GitHub profiles.",
   },
   {
     q: "Is a job guaranteed?",

@@ -49,7 +49,7 @@ const advantages = [
   "Practical, project-based learning",
   "AI tools integrated in every course",
   "Small batch sizes (max 15 students)",
-  "Job assistance: LinkedIn and GitHub profile help",
+  "100% job assistance: LinkedIn and GitHub profile help",
   "Flexible morning, afternoon, weekend batches",
   "Online + Offline hybrid mode available",
   "Mock interviews on selected courses",
@@ -83,7 +83,7 @@ export default function AboutContent() {
               </span>
             </h1>
             <p className="text-white/60 text-lg max-w-2xl mx-auto">
-              Founded in 2023 in Sector-14, Gurugram — small batches, real
+              Based in Sector-14, Gurugram — small batches, real
               projects, and AI-integrated courses built to get you hired, not
               just certified.
             </p>
@@ -109,7 +109,7 @@ export default function AboutContent() {
                 <span className="gradient-text">Practical Coding Institute</span>
               </h2>
               <p className="text-text-secondary leading-relaxed mb-4">
-                WebiGeeks was founded in 2023 in Sector-14, Gurugram, with a simple
+                WebiGeeks was started in Sector-14, Gurugram, with a simple
                 mission: make technology education practical, accessible, and
                 career-focused — small batches, real projects, and direct mentor
                 access instead of a lecture hall of a hundred students.

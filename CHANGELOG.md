@@ -4,6 +4,8 @@ Notable changes to the frontend. Full context and rationale for each entry lives
 
 ## 2026-12-03 — Fees and claims off the public site
 
+- **Wording (owner, same day)**: "100% job assistance". Founding year removed from the About page.
+
 - Owner's rule: no fees, EMI, salaries, placement promises, percentages, internship offers or false urgency on public pages. The counsellor confirms fees; every page points to a free demo (Saturday and Sunday all day, weekdays by appointment).
 - Price sections on the Data Analytics ads page and the MERN page became "How to join" and "What's included". `Offer` structured data removed. Stale "Next batch" and "12 seats" text removed.
 - "Placement assistance" is now "job assistance": LinkedIn and GitHub profile help, and mock interviews on selected courses.

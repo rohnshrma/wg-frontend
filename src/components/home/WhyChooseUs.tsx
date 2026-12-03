@@ -39,7 +39,7 @@ const features = [
   },
   {
     icon: Building2,
-    title: "Job Assistance",
+    title: "100% Job Assistance",
     description: "LinkedIn and GitHub profile help, and mock interviews on selected courses.",
     color: "from-violet-500 to-purple-700",
   },
