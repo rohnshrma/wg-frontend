@@ -7,10 +7,13 @@ import {
   ArrowLeft,
   Ban,
   Bot,
+  Camera,
   Check,
   CheckCheck,
   Clock,
   FileText,
+  Image as ImageIcon,
+  Link2,
   Loader2,
   MessageCircle,
   Paperclip,
@@ -18,6 +21,7 @@ import {
   Search,
   Send,
   UserCheck,
+  Video,
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -40,7 +44,7 @@ import {
   setWhatsAppTakeover,
   whatsAppMediaUrl,
 } from "@/lib/whatsapp";
-import { ATTACHMENT_ACCEPT, formatFileSize, prepareAttachment } from "@/lib/whatsappAttachment";
+import { ATTACHMENT_ACCEPT, type AttachmentKind, formatFileSize, normaliseLink, prepareAttachment } from "@/lib/whatsappAttachment";
 
 const LIST_POLL_MS = 20000;
 const THREAD_POLL_MS = 10000;
@@ -391,6 +395,14 @@ function TemplateForm({
   );
 }
 
+const ATTACH_OPTIONS: { key: AttachmentKind | "link"; label: string; icon: typeof FileText; color: string }[] = [
+  { key: "photo", label: "Photo", icon: ImageIcon, color: "bg-violet-500" },
+  { key: "camera", label: "Camera", icon: Camera, color: "bg-rose-500" },
+  { key: "document", label: "PDF / Document", icon: FileText, color: "bg-sky-600" },
+  { key: "video", label: "Video", icon: Video, color: "bg-amber-600" },
+  { key: "link", label: "Link", icon: Link2, color: "bg-emerald-600" },
+];
+
 function Composer({
   thread,
   onReply,
@@ -399,7 +411,7 @@ function Composer({
 }: {
   thread: WhatsAppThread;
   onReply: (text: string) => Promise<boolean>;
-  onAttachment: (file: File, caption: string) => Promise<boolean>;
+  onAttachment: (file: File, caption: string, onProgress: (percent: number) => void) => Promise<boolean>;
   onTemplate: (name: string, params: string[]) => Promise<boolean>;
 }) {
   const [text, setText] = useState("");
@@ -408,10 +420,42 @@ function Composer({
   const [file, setFile] = useState<File | null>(null);
   const [fileError, setFileError] = useState<string | null>(null);
   const [preparing, setPreparing] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [link, setLink] = useState<string | null>(null); // null = link box closed
   const fileInput = useRef<HTMLInputElement>(null);
   const { window: win } = thread;
 
-  const pickFile = async (picked: File | undefined) => {
+  const choose = (key: AttachmentKind | "link") => {
+    setMenuOpen(false);
+    setFileError(null);
+    if (key === "link") {
+      setLink("");
+      return;
+    }
+    const input = fileInput.current;
+    if (!input) return;
+    setLink(null);
+    // Set directly: the picker has to open within this same tap.
+    input.accept = ATTACHMENT_ACCEPT[key];
+    if (key === "camera") input.setAttribute("capture", "environment");
+    else input.removeAttribute("capture");
+    input.click();
+  };
+
+  const addLink = () => {
+    const url = normaliseLink(link || "");
+    if (!url) {
+      setFileError("That doesn't look like a link. Example: https://webigeeks.com");
+      return;
+    }
+    setText((t) => (t.trim() ? `${t.trimEnd()}\n${url}` : url));
+    setLink(null);
+    setFileError(null);
+  };
+
+  const pickFile = useCallback(async (picked: File | undefined) => {
     if (!picked) return;
     setFileError(null);
     setPreparing(true);
@@ -423,7 +467,42 @@ function Composer({
     } finally {
       setPreparing(false);
     }
-  };
+  }, []);
+
+  // Drop a file anywhere on the page while a chat is open. Listening on the
+  // window also stops the browser from leaving the page to open the file.
+  const canDrop = win.open && !win.optedOut && !sending;
+  useEffect(() => {
+    const hasFiles = (e: DragEvent) => !!e.dataTransfer && Array.from(e.dataTransfer.types).includes("Files");
+    const over = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      if (canDrop) setDragging(true);
+      else if (e.dataTransfer) e.dataTransfer.dropEffect = "none";
+    };
+    const leave = (e: DragEvent) => {
+      if (!e.relatedTarget) setDragging(false); // left the window
+    };
+    const drop = (e: DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      setDragging(false);
+      if (!canDrop) return;
+      setShowTemplates(false);
+      setMenuOpen(false);
+      const files = e.dataTransfer?.files;
+      if (files && files.length > 1) setFileError("One file at a time, please.");
+      else pickFile(files?.[0]);
+    };
+    window.addEventListener("dragover", over);
+    window.addEventListener("dragleave", leave);
+    window.addEventListener("drop", drop);
+    return () => {
+      window.removeEventListener("dragover", over);
+      window.removeEventListener("dragleave", leave);
+      window.removeEventListener("drop", drop);
+    };
+  }, [canDrop, pickFile]);
 
   if (win.optedOut) {
     return (
@@ -436,6 +515,14 @@ function Composer({
   const templateMode = !win.open || showTemplates;
   return (
     <div className="space-y-2">
+      {dragging && canDrop && (
+        <div className="fixed inset-0 z-50 p-6 bg-emerald-900/40 pointer-events-none flex">
+          <div className="flex-1 rounded-2xl border-4 border-dashed border-white flex flex-col items-center justify-center gap-2 text-white font-bold text-lg">
+            <Paperclip className="w-10 h-10" />
+            Drop the file to attach it
+          </div>
+        </div>
+      )}
       {templateMode ? (
         <>
           {!win.open && (
@@ -467,7 +554,8 @@ function Composer({
             e.preventDefault();
             if ((!text.trim() && !file) || sending || preparing) return;
             setSending(true);
-            const ok = file ? await onAttachment(file, text.trim()) : await onReply(text.trim());
+            setProgress(0);
+            const ok = file ? await onAttachment(file, text.trim(), setProgress) : await onReply(text.trim());
             setSending(false);
             if (ok) {
               setText("");
@@ -484,8 +572,53 @@ function Composer({
             <div className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-50 text-sm text-text-primary">
               <FileText className="w-4 h-4 shrink-0 text-emerald-700" />
               <span className="flex-1 truncate">{file.name}</span>
-              <span className="text-xs text-text-muted shrink-0">{formatFileSize(file.size)}</span>
+              <span className="text-xs text-text-muted shrink-0">
+                {sending ? (progress < 100 ? `Uploading ${progress}%` : "Sending to WhatsApp…") : formatFileSize(file.size)}
+              </span>
               <button type="button" onClick={() => setFile(null)} disabled={sending} className="p-1 shrink-0" aria-label="Remove file">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+          {menuOpen && (
+            <div id="attach-menu" role="group" aria-label="Attach" className="w-full grid grid-cols-3 sm:grid-cols-5 gap-2 p-3 rounded-xl border border-border bg-white">
+              {ATTACH_OPTIONS.map(({ key, label, icon: Icon, color }) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => choose(key)}
+                  className="flex flex-col items-center gap-1.5 p-2 rounded-lg text-xs font-semibold text-text-primary hover:bg-gray-50"
+                >
+                  <span className={cn("w-11 h-11 rounded-full text-white flex items-center justify-center", color)}>
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
+          {link !== null && (
+            <div className="w-full flex items-center gap-2">
+              <input
+                type="url"
+                inputMode="url"
+                autoFocus
+                value={link}
+                onChange={(e) => setLink(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault(); // add the link, don't send the message
+                    addLink();
+                  }
+                }}
+                placeholder="https://"
+                aria-label="Link address"
+                className="flex-1 min-w-0 px-3 py-2.5 rounded-lg border border-border text-base sm:text-sm text-text-primary"
+              />
+              <button type="button" onClick={addLink} className="px-3 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold shrink-0">
+                Add link
+              </button>
+              <button type="button" onClick={() => setLink(null)} className="p-2 shrink-0" aria-label="Cancel link">
                 <X className="w-4 h-4" />
               </button>
             </div>
@@ -493,7 +626,6 @@ function Composer({
           <input
             ref={fileInput}
             type="file"
-            accept={ATTACHMENT_ACCEPT}
             className="hidden"
             aria-label="Attach a file"
             onChange={(e) => {
@@ -503,11 +635,13 @@ function Composer({
           />
           <button
             type="button"
-            onClick={() => fileInput.current?.click()}
+            onClick={() => setMenuOpen((o) => !o)}
+            aria-expanded={menuOpen}
+            aria-controls="attach-menu"
             disabled={sending || preparing}
             className="w-11 h-11 rounded-full border border-border text-text-secondary flex items-center justify-center shrink-0 disabled:opacity-50"
-            aria-label="Attach a photo or file"
-            title="Photo, PDF or file"
+            aria-label="Attach"
+            title="Photo, PDF, video or link"
           >
             {preparing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Paperclip className="w-5 h-5" />}
           </button>
@@ -709,7 +843,7 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
         <Composer
           thread={thread}
           onReply={(text) => afterSend(() => sendWhatsAppReply(enquiryId, text), "Could not send the message.")}
-          onAttachment={(file, caption) => afterSend(() => sendWhatsAppAttachment(enquiryId, file, caption), "Could not send the file.")}
+          onAttachment={(file, caption, onProgress) => afterSend(() => sendWhatsAppAttachment(enquiryId, file, caption, onProgress), "Could not send the file.")}
           onTemplate={(name, params) => afterSend(() => sendWhatsAppTemplate(enquiryId, name, params), "Could not send the template.")}
         />
       </div>

@@ -4,9 +4,11 @@ Notable changes to the frontend. Full context and rationale for each entry lives
 
 ## 2026-12-03 — WhatsApp chat attachments
 
+- The paperclip opens a menu: Photo, Camera, PDF / Document, Video, Link. Link checks the address and adds it to the message.
 - **New**: paperclip in the WhatsApp reply box: photo (or camera on a phone), PDF, Office file, text or MP4, with an optional caption. Photos that are large or not JPG/PNG are redrawn as a smaller JPG first (`lib/whatsappAttachment.ts`).
 - Photos, voice notes and files show in the chat, and http(s) links are clickable.
-- Tests: 63/63.
+- Drag and drop a file anywhere on an open chat. Limits are now WhatsApp's own (video 16 MB, documents 100 MB), with an upload percentage.
+- Tests: 67/67.
 
 ## 2026-12-02 — WhatsApp admissions desk, M2
 

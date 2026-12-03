@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, within, waitFor } from "@testing-library/react";
+import { createEvent, fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import api from "@/lib/api";
 import WhatsAppChatView from "@/components/crm/WhatsAppChatView";
@@ -207,14 +207,14 @@ describe("WhatsApp chat view", () => {
     await waitFor(() => expect(screen.queryByText("curriculum.pdf")).not.toBeInTheDocument());
   });
 
-  it("refuses a file over 10 MB before uploading", async () => {
+  it("refuses a video over WhatsApp's 16 MB limit before uploading", async () => {
     currentId = "e1";
     routeGet(thread());
     const user = userEvent.setup();
     render(<WhatsAppChatView />);
-    const big = new File([new Uint8Array(10 * 1024 * 1024 + 1)], "big.pdf", { type: "application/pdf" });
+    const big = new File([new Uint8Array(16 * 1024 * 1024 + 1)], "big.mp4", { type: "video/mp4" });
     await user.upload(await screen.findByLabelText("Attach a file"), big);
-    expect(await screen.findByText(/limit is 10 MB/)).toBeInTheDocument();
+    expect(await screen.findByText(/limit is 16 MB/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
   });
 
@@ -234,5 +234,75 @@ describe("WhatsApp chat view", () => {
     expect(screen.getByRole("link", { name: "a.pdf" }).getAttribute("href")).toMatch(/\/media\/p2$/);
     expect(screen.getByRole("link", { name: "https://example.com/x" })).toHaveAttribute("href", "https://example.com/x");
     expect(screen.queryByRole("link", { name: /javascript/ })).not.toBeInTheDocument();
+  });
+
+  it("the paperclip opens a menu; each option opens the right picker", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    const input = (await screen.findByLabelText("Attach a file")) as HTMLInputElement;
+    const click = vi.spyOn(input, "click").mockImplementation(() => {});
+    const pick = async (name: string) => {
+      await user.click(screen.getByRole("button", { name: "Attach" }));
+      await user.click(screen.getByRole("button", { name }));
+      return [input.accept, input.hasAttribute("capture")];
+    };
+    expect(await pick("Camera")).toEqual(["image/*", true]);
+    expect(await pick("Photo")).toEqual(["image/*", false]);
+    expect((await pick("PDF / Document"))[0]).toMatch(/^\.pdf,/);
+    expect(await pick("Video")).toEqual(["video/mp4", false]);
+    expect(click).toHaveBeenCalledTimes(4);
+    expect(screen.queryByRole("button", { name: "Photo" })).not.toBeInTheDocument(); // closes after a choice
+  });
+
+  it("the Link option checks the address and adds it to the message", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    const reply = await screen.findByLabelText("Reply");
+    await user.type(reply, "See this");
+    await user.click(screen.getByRole("button", { name: "Attach" }));
+    await user.click(screen.getByRole("button", { name: "Link" }));
+    await user.type(screen.getByLabelText("Link address"), "javascript:alert(1)");
+    await user.click(screen.getByRole("button", { name: "Add link" }));
+    expect(screen.getByText(/doesn't look like a link/)).toBeInTheDocument();
+    await user.clear(screen.getByLabelText("Link address"));
+    await user.type(screen.getByLabelText("Link address"), "webigeeks.com/courses{Enter}");
+    expect(reply).toHaveValue("See this\nhttps://webigeeks.com/courses");
+    expect(mocked.post).not.toHaveBeenCalled();
+  });
+
+  const dropFiles = (files: File[]) => {
+    const dataTransfer = { types: ["Files"], files };
+    fireEvent.dragOver(window, { dataTransfer });
+    const overlay = !!screen.queryByText(/Drop the file/);
+    const drop = createEvent.drop(window, { dataTransfer });
+    fireEvent(window, drop);
+    return { overlay, prevented: drop.defaultPrevented };
+  };
+  const pdf = new File(["%PDF-1.4"], "dropped.pdf", { type: "application/pdf" });
+
+  it("a dropped file is attached; two at once are refused", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    render(<WhatsAppChatView />);
+    await screen.findByLabelText("Reply");
+    expect(dropFiles([pdf, pdf]).overlay).toBe(true);
+    expect(screen.getByText(/One file at a time/)).toBeInTheDocument();
+    dropFiles([pdf]);
+    expect(await screen.findByText("dropped.pdf")).toBeInTheDocument();
+    expect(screen.queryByText(/Drop the file/)).not.toBeInTheDocument();
+    expect(mocked.post).not.toHaveBeenCalled(); // attached, not sent
+  });
+
+  it("with the window closed, a drop does nothing, but the browser still doesn't open the file", async () => {
+    currentId = "e1";
+    routeGet(thread({ window: { open: false, closesAt: iso(60), lastInboundAt: iso(25 * 60), optedOut: false } }));
+    render(<WhatsAppChatView />);
+    await screen.findByText(/window is closed/);
+    expect(dropFiles([pdf])).toEqual({ overlay: false, prevented: true });
+    expect(screen.queryByText("dropped.pdf")).not.toBeInTheDocument();
   });
 });
