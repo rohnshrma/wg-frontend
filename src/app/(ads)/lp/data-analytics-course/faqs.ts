@@ -11,7 +11,7 @@ export const faqs: { q: string; a: string }[] = [
   { q: "Which is better for me: Data Analytics or Full Stack Development?", a: "Data Analytics suits you if you enjoy working with data and numbers, finding trends, and creating dashboards. Full Stack is better if you enjoy building websites/apps, coding, and backend problem-solving." },
   { q: "How practical are the training sessions?", a: "Very practical. Every major concept is backed by hands-on work: you'll build the dashboard or write the code yourself, with mentor feedback." },
   { q: "What jobs can I get after completing the course?", a: "Roles like Data Analyst, Business Analyst, and Junior Data Scientist. What you get depends on your skills, effort and interviews." },
-  { q: "Is placement guaranteed?", a: "No, and no responsible training programme can promise that. We provide job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles." },
+  { q: "Is placement guaranteed?", a: "No, and no responsible training programme can promise that. We provide 100% job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles." },
   { q: "What's included in the course?", a: "All course materials, projects, mock interviews, LinkedIn and GitHub profile help, and a course certificate. You need your own laptop." },
   { q: "How do I get the fee details?", a: "Our counsellor confirms the fee for your batch and mode. Book a free demo class and they will explain everything." },
   { q: "How much time should I dedicate to the course?", a: "1 hour of live, mentor-led class per day, plus 2-3 hours of self-practice and project work — roughly 15-20 hours/week total. Designed to be manageable alongside a job." },

@@ -72,7 +72,7 @@ const whyChecklist = [
   { title: "Learn Industry-Relevant Tools", body: "Power BI, SQL, Tableau, Python and advanced Excel — the stack modern BI teams actually run on." },
   { title: "Build Real-World Projects", body: "Practical datasets and business scenarios you can confidently walk an interviewer through." },
   { title: "Develop Job-Ready Skills", body: "Clean data, find insights, build visualizations, and communicate findings clearly — not just theory." },
-  { title: "Get Career Support", body: "Job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles." },
+  { title: "Get Career Support", body: "100% job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles." },
 ];
 
 const modules = [
@@ -142,7 +142,7 @@ const differentiators = [
   { title: "Personal Mentorship", body: "Direct access to your trainer — ask questions, get feedback, work through problems 1-on-1. You're not just a name on a screen." },
   { title: "Small Batches", body: "Max 15 students per batch, so your mentor has time to understand your strengths and where you're struggling." },
   { title: "AI-Integrated Curriculum", body: "Learn to work with ChatGPT, Claude and GitHub Copilot inside real tasks — not as a separate add-on topic." },
-  { title: "Job Assistance", body: "Mock interviews, plus help building your LinkedIn and GitHub profiles." },
+  { title: "100% Job Assistance", body: "Mock interviews, plus help building your LinkedIn and GitHub profiles." },
   { title: "AI-Ready Skills", body: "Finish with practical AI and data skills, and projects you can walk an interviewer through." },
 ];
 
@@ -330,7 +330,7 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
             </p>
 
             <ul className="space-y-3 mb-8">
-              {["Personal mentorship. Real projects.", "Job assistance.", "Learn from industry experts in Gurgaon or online."].map((t) => (
+              {["Personal mentorship. Real projects.", "100% job assistance.", "Learn from industry experts in Gurgaon or online."].map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-white/80 text-sm">
                   <IconCheck className="w-4 h-4 text-accent shrink-0 mt-0.5" /> {t}
                 </li>

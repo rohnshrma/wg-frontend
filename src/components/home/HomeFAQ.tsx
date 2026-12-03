@@ -20,7 +20,7 @@ const homeFaqs = [
   {
     question: "Do you provide job assistance after the course?",
     answer:
-      "Yes. We help with your LinkedIn and GitHub profiles, and run mock interviews on selected courses. It is assistance, not a job guarantee.",
+      "Yes, 100% job assistance: we help with your LinkedIn and GitHub profiles, and run mock interviews on selected courses. It is assistance, not a job guarantee.",
   },
   {
     question: "How big are the batches?",

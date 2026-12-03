@@ -38,7 +38,7 @@ export const locationPages: LocationPageContent[] = [
       "A physical campus in Sector-14 — not just a login link — for students who want in-person mentorship without giving up the option to join online on a busy week.",
       "Batches capped at 15 students, so questions get answered directly instead of queued in a chat window.",
       "The same 16-module, project-heavy curriculum covered on our full MERN Stack course page — HTML through deployment — taught by the same instructors online or in person.",
-      "Job assistance for both classroom and online students: mock interviews, plus help with your LinkedIn and GitHub profiles.",
+      "100% job assistance for both classroom and online students: mock interviews, plus help with your LinkedIn and GitHub profiles.",
     ],
     localFaqs: [
       {
@@ -96,7 +96,7 @@ export const locationPages: LocationPageContent[] = [
       "Starts from Excel, not Python — built for people whose background is business, finance, or operations, not computer science, and who need the full analytics stack, not just one tool.",
       "Covers Power BI and Tableau inside the same programme, so you graduate able to actually build the dashboards analytics roles are hired to produce, not just describe them.",
       "Offline at our Sector-14 campus or fully online, with the same instructors and real business case studies (retail, finance, healthcare, e-commerce) either way.",
-      "Job assistance on top of the technical training: mock interviews, plus help with your LinkedIn and GitHub profiles.",
+      "100% job assistance on top of the technical training: mock interviews, plus help with your LinkedIn and GitHub profiles.",
     ],
     localFaqs: [
       {
