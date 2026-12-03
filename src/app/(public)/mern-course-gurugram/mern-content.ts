@@ -28,18 +28,17 @@ export const hero = {
   ],
 };
 
-// Marked with * and reconciled by the footnote below. Indicative figures,
-// not audited metrics.
+// Facts about the programme only. No headcounts, ratings or placement figures.
 export const trustStats = [
-  { value: "300+", label: "Students Trained" },
-  { value: "4.8★", label: "Student Rating" },
+  { value: "7", label: "Months" },
+  { value: "16", label: "Modules" },
   { value: "15", label: "Max Batch Size" },
-  { value: "10+", label: "Live Projects" },
-  { value: "100%", label: "Placement Assistance" },
+  { value: "4", label: "Major Projects" },
+  { value: "3", label: "Learning Modes" },
 ];
 
 export const TRUST_FOOTNOTE =
-  "*These numbers are indicative. Your counsellor confirms batch size, project count and what support covers before you enrol. Placement assistance means we work the job search with you. It is not a job guarantee.";
+  "Job assistance means mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee.";
 
 // ---------------------------------------------------------------------------
 // Why MERN
@@ -200,7 +199,7 @@ export const differentiators: { title: string; body: string }[] = [
   { title: "You deploy it for real", body: "Every capstone goes live on Vercel or Render, with a database on Atlas and a domain of your own." },
   { title: "AI is part of the work", body: "You use ChatGPT, Claude and Copilot inside real tasks: prompting, reading the output, fixing what is wrong. Not pasting and hoping." },
   { title: "Interview prep is built in", body: "Fundamentals for the DSA round, mock interviews, and a run-through of your projects before the job hunt starts." },
-  { title: "Placement support", body: "We help with your resume and LinkedIn, run mock interviews, and introduce you to companies that hire from us." },
+  { title: "Job assistance", body: "We run mock interviews and help you build your LinkedIn and GitHub profiles." },
 ];
 
 // ---------------------------------------------------------------------------
@@ -223,7 +222,7 @@ export const canBuild = [
 ];
 
 export const CAREER_FOOTNOTE =
-  "For full-stack roles in India, freshers commonly start somewhere between ₹4 and ₹12 LPA*. It moves with your background, your city and how the interviews go. We cannot promise a number.";
+  "These are the roles the course prepares you for. What you get depends on your background, your effort and how the interviews go.";
 
 // ---------------------------------------------------------------------------
 // Learning modes
@@ -260,24 +259,22 @@ export const learningModes: {
 ];
 
 // ---------------------------------------------------------------------------
-// Pricing — ₹30,000 list fee (courseData.fees) with the current offer price.
+// What's included. Fees are never shown publicly: the counsellor confirms them.
 // ---------------------------------------------------------------------------
 
-export const pricing = {
-  listPrice: "₹30,000",
-  offerPrice: "₹19,999",
+export const programme = {
   duration: "7 months, 16 modules",
   includes: [
     "All 16 modules, from your first HTML tag to a deployed app",
-    "Ten or more projects, each reviewed with a mentor",
+    "Four major projects plus smaller ones, reviewed with a mentor",
     "Live classes, on campus or online",
     "Recordings and lifetime access to the material",
     "The Git workflow, and working with AI tools",
     "Interview prep and mock technical rounds",
-    "Placement support: resume, LinkedIn, introductions",
+    "Job assistance: LinkedIn and GitHub profile help",
     "A completion certificate and a GitHub portfolio review",
   ],
-  emiNote: "You can pay in instalments. Ask your counsellor what the current plan looks like.",
+  demoNote: "Free demo classes run on Saturdays and Sundays. For a weekday demo, our counsellor will confirm a time.",
 };
 
 // ---------------------------------------------------------------------------
@@ -304,7 +301,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "Will I build real projects?",
-    a: "Yes, ten or more. The bigger ones are an e-commerce platform, a food-ordering app, a job portal and a student management system. Smaller pieces sit alongside them. A mentor reviews each project before it goes public.",
+    a: "Yes. The four big ones are an e-commerce platform, a food-ordering app, a job portal and a student management system. Smaller pieces sit alongside them. A mentor reviews each project before it goes public.",
   },
   {
     q: "Will I learn React and Node.js properly?",
@@ -331,15 +328,15 @@ export const faqs: { q: string; a: string }[] = [
     a: "Seven months, sixteen modules. Plan for about an hour of live class a day, plus two to three hours of practice and project work. Roughly 15 to 20 hours a week. It is meant to fit around a job or college.",
   },
   {
-    q: "Do you provide placement assistance?",
-    a: "Yes. We help with your resume and LinkedIn, run mock interviews, review your GitHub, and introduce you to companies that hire from us.",
+    q: "Do you provide job assistance?",
+    a: "Yes. We run mock interviews and help you build your LinkedIn and GitHub profiles.",
   },
   {
-    q: "Is placement guaranteed?",
+    q: "Is a job guaranteed?",
     a: "No. No honest training programme can promise you a job, so we do not. What we do is work the job search with you and prepare you for the interviews. That is real support, not a promise.",
   },
   {
-    q: "Can I pay the fee in instalments?",
-    a: "Yes. Instalment options are available. Ask your counsellor for the current plan when you book a demo.",
+    q: "How do I get the fee details?",
+    a: "Our counsellor confirms the fee for your batch and mode. Book a free demo and they will explain everything.",
   },
 ];

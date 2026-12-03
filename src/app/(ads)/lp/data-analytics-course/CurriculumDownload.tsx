@@ -288,7 +288,7 @@ export default function CurriculumDownload({ buttonClassName }: { buttonClassNam
                     {isSubmitting && <IconSpinner className="w-4 h-4 animate-spin" />}
                     {isSubmitting ? "Submitting..." : "Download Curriculum"}
                   </button>
-                  <p className="text-[11px] text-text-muted text-center">Your details are 100% secure.</p>
+                  <p className="text-[11px] text-text-muted text-center">Your details are kept private.</p>
                 </form>
               )}
             </motion.div>

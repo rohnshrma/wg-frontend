@@ -289,7 +289,8 @@ describe("WhatsApp chat view", () => {
     routeGet(thread());
     render(<WhatsAppChatView />);
     await screen.findByLabelText("Reply");
-    expect(dropFiles([pdf, pdf]).overlay).toBe(true);
+    // The window listeners attach just after the first paint.
+    await waitFor(() => expect(dropFiles([pdf, pdf]).overlay).toBe(true));
     expect(screen.getByText(/One file at a time/)).toBeInTheDocument();
     dropFiles([pdf]);
     expect(await screen.findByText("dropped.pdf")).toBeInTheDocument();
@@ -302,7 +303,7 @@ describe("WhatsApp chat view", () => {
     routeGet(thread({ window: { open: false, closesAt: iso(60), lastInboundAt: iso(25 * 60), optedOut: false } }));
     render(<WhatsAppChatView />);
     await screen.findByText(/window is closed/);
-    expect(dropFiles([pdf])).toEqual({ overlay: false, prevented: true });
+    await waitFor(() => expect(dropFiles([pdf])).toEqual({ overlay: false, prevented: true }));
     expect(screen.queryByText("dropped.pdf")).not.toBeInTheDocument();
   });
 });

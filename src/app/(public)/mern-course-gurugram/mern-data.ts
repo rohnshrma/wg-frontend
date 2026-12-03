@@ -15,7 +15,6 @@ type RawProject = { title: string; desc: string };
 const MERN = courseData["mern-stack-development"] as {
   description: string;
   duration: string;
-  fees: number;
   technologies: string[];
   curriculum: RawModule[];
   projects: RawProject[];
@@ -35,7 +34,6 @@ export const mernMeta = {
   description: MERN.description,
   duration: MERN.duration,
   moduleCount: MODULE_NUMS.length ? Math.max(...MODULE_NUMS) : MERN.curriculum.length,
-  fees: MERN.fees,
 };
 
 // One-line role for each technology in courseData.technologies, mirroring the

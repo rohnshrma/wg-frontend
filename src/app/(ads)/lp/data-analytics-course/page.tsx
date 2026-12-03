@@ -83,17 +83,6 @@ function structuredData() {
           name: "WebiGeeks",
           url: "https://webigeeks.com",
         },
-        offers: {
-          "@type": "Offer",
-          // The promotional price the page itself advertises. If the banner
-          // price changes, change it here too — mismatched offer data is a
-          // structured-data violation, not a cosmetic one.
-          price: "19999",
-          priceCurrency: "INR",
-          category: "Paid",
-          availability: "https://schema.org/InStock",
-          url: CANONICAL_URL,
-        },
         hasCourseInstance: {
           "@type": "CourseInstance",
           courseMode: ["Onsite", "Online"],

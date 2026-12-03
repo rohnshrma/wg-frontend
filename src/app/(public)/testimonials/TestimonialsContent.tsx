@@ -86,7 +86,6 @@ export default function TestimonialsContent({ testimonials }: { testimonials: Te
                     <div className="flex items-center gap-2">
                       <div className="text-right">
                         <p className="text-xs text-text-muted">{t.courseName}</p>
-                        {t.salaryPackage && <p className="text-sm font-bold text-success">{t.salaryPackage}</p>}
                       </div>
                       {t.source === "google" && (
                         <div

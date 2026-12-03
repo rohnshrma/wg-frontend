@@ -121,7 +121,7 @@ export default function InquiryPopup() {
                         Free Career Counseling
                       </h3>
                       <p className="text-white/70 text-sm">
-                        Get expert guidance — 100% Free
+                        Get free guidance
                       </p>
                     </div>
                   </div>

@@ -57,7 +57,7 @@ export default function CoursesContent({ courses }: { courses: Course[] }) {
               </span>
             </h1>
             <p className="text-white/60 text-lg max-w-xl mx-auto">
-              AI-integrated, 100% practical training designed to make you
+              AI-integrated, practical training designed to make you
               industry-ready.
             </p>
           </motion.div>
@@ -167,12 +167,12 @@ export default function CoursesContent({ courses }: { courses: Course[] }) {
                       {course.shortDescription}
                     </p>
 
-                    {/* Fee on enquiry + CTA */}
+                    {/* Demo + CTA */}
                     <div className="flex items-center justify-between pt-4 border-t border-border">
                       <div>
-                        <p className="text-xs text-text-muted">Course Fee</p>
+                        <p className="text-xs text-text-muted">Start with a</p>
                         <p className="text-sm font-semibold text-text-primary">
-                          On Enquiry
+                          Free Demo Class
                         </p>
                       </div>
                       <Link

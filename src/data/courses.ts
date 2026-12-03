@@ -5,7 +5,6 @@ export const courseData: Record<string, any> = {
     duration: "7 Months",
     mode: "Online & Offline",
     level: "Beginner to Advanced",
-    fees: 30000,
     color: "from-amber-500 to-orange-600",
     description:
       "The WebiGeeks Full Stack / MERN Stack Development programme is a comprehensive, 7-month training designed to transform complete beginners and career-switchers into confident, job-ready developers. Every module is meticulously crafted to mirror real industry workflows — from writing your first line of HTML to deploying full-stack applications on the cloud.",
@@ -18,7 +17,6 @@ export const courseData: Record<string, any> = {
       { label: "Duration", value: "7 Months" },
       { label: "Modules", value: "15+" },
       { label: "Live Projects", value: "10+" },
-      { label: "Placement Support", value: "100%" },
     ],
     curriculum: [
       {
@@ -198,7 +196,7 @@ export const courseData: Record<string, any> = {
       { title: "To-Do App", desc: "Full CRUD with MongoDB, React frontend + Node backend" },
     ],
     careers: [
-      "Full Stack Developer — ₹4–12 LPA",
+      "Full Stack Developer",
       "MERN Stack Developer",
       "Frontend Developer (React.js)",
       "Backend Developer (Node.js)",
@@ -206,8 +204,7 @@ export const courseData: Record<string, any> = {
     faqs: [
       { q: "Do I need prior coding experience?", a: "No! This programme starts from absolute zero — from your first line of HTML. Complete beginners are welcome." },
       { q: "What is the batch size?", a: "We keep batches intentionally small (max 15 students) to ensure personalised mentorship and direct instructor access." },
-      { q: "Is placement support guaranteed?", a: "Yes, we provide 100% placement assistance including resume building, mock interviews, LinkedIn optimisation, and direct referrals to hiring partners." },
-      { q: "Can I pay in installments?", a: "Yes, we offer flexible EMI/installment options. Contact us for details." },
+      { q: "Do you provide job assistance?", a: "Yes: mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
       { q: "Are classes online or offline?", a: "Both! Choose fully online sessions with recorded backups, or attend in-person offline batches at our Gurugram centre." },
       { q: "Will I get a certificate?", a: "Yes, you will receive a course completion certificate along with project portfolio and GitHub profile review." },
     ],
@@ -219,7 +216,6 @@ export const courseData: Record<string, any> = {
     duration: "6–7 Months",
     mode: "Online & Offline",
     level: "Beginner to Advanced",
-    fees: 25000,
     color: "from-sky-500 to-blue-600",
     description:
       "The WebiGeeks Data Analytics with Python programme is structured as a comprehensive, industry-aligned curriculum. Every module builds upon the previous, taking you from spreadsheet fundamentals to advanced visualisation and NoSQL databases — everything a modern data analyst needs to be job-ready.",
@@ -231,7 +227,6 @@ export const courseData: Record<string, any> = {
       { label: "Duration", value: "6–7 Months" },
       { label: "Modules", value: "10+" },
       { label: "Real Projects", value: "5+" },
-      { label: "Placement Support", value: "100%" },
     ],
     curriculum: [
       {
@@ -371,7 +366,7 @@ export const courseData: Record<string, any> = {
     faqs: [
       { q: "Do I need programming experience?", a: "No! We start from Excel basics and gradually introduce Python. Complete beginners are welcome." },
       { q: "What tools will I learn?", a: "Excel, SQL, Python (Pandas, NumPy, Matplotlib, Seaborn, SciPy), Power BI, Tableau, and MongoDB." },
-      { q: "Is placement support included?", a: "Yes — résumé building, mock interviews, LinkedIn optimisation, and direct connections to our industry hiring network." },
+      { q: "Is job assistance included?", a: "Yes: mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
       { q: "Can I attend online?", a: "Yes, choose fully online sessions or attend in-person offline batches at our Gurugram centre." },
       { q: "Will I get a certificate?", a: "Yes, you receive a course completion certificate along with your project portfolio." },
     ],
@@ -383,7 +378,6 @@ export const courseData: Record<string, any> = {
     duration: "2–3 Months",
     mode: "Online & Offline",
     level: "Beginner to Advanced",
-    fees: 15000,
     color: "from-blue-500 to-indigo-600",
     description:
       "A comprehensive Python programme covering everything from setup and fundamentals to advanced OOP, decorators, generators, and web development with Flask/Django. Master Python with hands-on projects and build a professional portfolio.",
@@ -563,7 +557,6 @@ export const courseData: Record<string, any> = {
     duration: "4 Months",
     mode: "Hybrid",
     level: "Intermediate",
-    fees: 35000,
     color: "from-violet-500 to-purple-600",
     description:
       "Become a Data Scientist with our comprehensive, project-based Data Science course. Master Python, Statistics, Machine Learning, Deep Learning, NLP, and learn to deploy production-ready AI models.",
@@ -586,9 +579,8 @@ export const courseData: Record<string, any> = {
     careers: ["Data Scientist", "ML Engineer", "Data Analyst", "AI Researcher", "Business Analyst"],
     faqs: [
       { q: "Do I need prior programming experience?", a: "Basic programming knowledge is helpful but not mandatory. We start from Python basics." },
-      { q: "Is this course suitable for freshers?", a: "Yes! Many of our freshers have landed jobs at top MNCs after completing this course." },
-      { q: "What is the placement support?", a: "We provide resume building, mock interviews, job referrals, and interview preparation support." },
-      { q: "Can I pay in installments?", a: "Yes, we offer flexible EMI options. Contact us for details." },
+      { q: "Is this course suitable for freshers?", a: "Yes, freshers can join." },
+      { q: "What is the job assistance?", a: "Mock interviews, plus help with your LinkedIn and GitHub profiles. It is not a job guarantee." },
     ],
   },
 
@@ -598,7 +590,6 @@ export const courseData: Record<string, any> = {
     duration: "5 Months",
     mode: "Hybrid",
     level: "Advanced",
-    fees: 45000,
     color: "from-emerald-500 to-teal-600",
     description:
       "Deep dive into Neural Networks, Computer Vision, NLP, Reinforcement Learning, and Generative AI applications.",
@@ -637,12 +628,11 @@ export const allCourses = [
     duration: "7 Months",
     mode: "Online & Offline",
     level: "Beginner",
-    fees: 30000,
     description:
       "Comprehensive 7-month training from HTML to full-stack deployment. Master React, Node.js, MongoDB, Express, TypeScript, and build 10+ industry-level projects.",
     color: "from-amber-500 to-orange-600",
     tags: ["React", "Node.js", "MongoDB", "Express", "TypeScript", "JavaScript"],
-    highlights: ["7 Months Intensive", "10+ Projects", "100% Placement Support"],
+    highlights: ["7 Months Intensive", "10+ Projects", "Job Assistance"],
   },
   {
     title: "Data Analytics with Python",
@@ -650,7 +640,6 @@ export const allCourses = [
     duration: "6–7 Months",
     mode: "Online & Offline",
     level: "Beginner",
-    fees: 25000,
     description:
       "From Excel fundamentals to Power BI, Tableau, SQL, Python, Pandas, and MongoDB. Complete data analyst training with real-world projects.",
     color: "from-sky-500 to-blue-600",
@@ -663,12 +652,11 @@ export const allCourses = [
     duration: "4 Months",
     mode: "Hybrid",
     level: "Intermediate",
-    fees: 35000,
     description:
       "Master Python, Statistics, Machine Learning, Deep Learning, NLP, and deploy AI models. Build 5+ real-world projects.",
     color: "from-violet-500 to-purple-600",
     tags: ["Python", "ML", "Deep Learning", "NLP", "Statistics"],
-    highlights: ["5+ Projects", "Placement Assist", "AI Integrated"],
+    highlights: ["5+ Projects", "Job Assistance", "AI Integrated"],
   },
   {
     title: "Artificial Intelligence",
@@ -676,7 +664,6 @@ export const allCourses = [
     duration: "5 Months",
     mode: "Hybrid",
     level: "Advanced",
-    fees: 45000,
     description:
       "Deep dive into Neural Networks, Computer Vision, NLP, Reinforcement Learning, and Generative AI applications.",
     color: "from-emerald-500 to-teal-600",
@@ -689,7 +676,6 @@ export const allCourses = [
     duration: "2–3 Months",
     mode: "Online & Offline",
     level: "Beginner",
-    fees: 15000,
     description:
       "From setup to advanced OOP, decorators, generators, Flask & Django. 3 milestone projects and professional portfolio.",
     color: "from-blue-500 to-indigo-600",
@@ -702,7 +688,6 @@ export const allCourses = [
     duration: "2 Months",
     mode: "Online & Offline",
     level: "Beginner",
-    fees: 12000,
     description:
       "Create stunning interactive dashboards and reports. Master DAX, data modeling, and business intelligence.",
     color: "from-yellow-500 to-amber-600",
@@ -715,7 +700,6 @@ export const allCourses = [
     duration: "6 Weeks",
     mode: "Online & Offline",
     level: "Beginner",
-    fees: 8000,
     description:
       "Master SQL queries, joins, subqueries, window functions, CTEs, and database design. Practice on real databases.",
     color: "from-cyan-500 to-teal-600",
@@ -728,7 +712,6 @@ export const allCourses = [
     duration: "3 Months",
     mode: "Offline",
     level: "Beginner",
-    fees: 20000,
     description:
       "Learn Java from scratch — OOP, Collections, Multithreading, JDBC, and introduction to Spring Boot.",
     color: "from-red-500 to-rose-600",
@@ -741,7 +724,6 @@ export const allCourses = [
     duration: "2 Months",
     mode: "Offline",
     level: "Beginner",
-    fees: 10000,
     description:
       "Solid foundation in C and C++ — pointers, memory management, STL, and data structures basics.",
     color: "from-slate-500 to-gray-700",
@@ -754,7 +736,6 @@ export const allCourses = [
     duration: "4 Weeks",
     mode: "Online",
     level: "Beginner",
-    fees: 5000,
     description:
       "Master Excel for business — advanced formulas, pivot tables, macros, VBA, and data analysis.",
     color: "from-green-500 to-emerald-600",

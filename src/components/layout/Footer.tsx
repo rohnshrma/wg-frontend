@@ -94,7 +94,7 @@ export default function Footer({
               </div>
             </Link>
             <p className="text-white/50 text-sm leading-relaxed mb-6">
-              AI-integrated, 100% practical coding courses from our Sector-14,
+              AI-integrated, practical coding courses from our Sector-14,
               Gurugram campus, training students across MERN, Python, Data
               Analytics, and more.
             </p>

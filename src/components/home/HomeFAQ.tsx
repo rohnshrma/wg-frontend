@@ -18,9 +18,9 @@ const homeFaqs = [
       "Our campus is in Sector-14, Gurugram, close to the Sikanderpur and HUDA City Centre metro stations — easy to reach whether you're commuting from within Gurugram or elsewhere in the NCR.",
   },
   {
-    question: "Do you provide placement assistance after the course?",
+    question: "Do you provide job assistance after the course?",
     answer:
-      "Yes, on every course: resume building, mock interviews, LinkedIn optimisation, and direct referrals through our hiring network, not just a certificate at the end.",
+      "Yes. We help with your LinkedIn and GitHub profiles, and run mock interviews on selected courses. It is assistance, not a job guarantee.",
   },
   {
     question: "How big are the batches?",

@@ -227,7 +227,7 @@ export default function HeroDemoForm() {
             </button>
 
             <p className="mt-3 text-[11px] text-text-muted text-center">
-              Your details are 100% secure. We&apos;ll call within 2 hours.
+              Your details are kept private. We&apos;ll call within 2 hours.
             </p>
           </motion.form>
         )}

@@ -152,16 +152,15 @@ export default function CourseDetailContent({
               </motion.div>
             </div>
 
-            {/* Price Card */}
+            {/* Demo card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 }}
               className="bg-white rounded-2xl p-6 text-text-primary shadow-2xl"
             >
-              <p className="text-sm text-text-muted mb-1">Course Fees</p>
-              <p className="text-2xl font-extrabold mb-1">On Enquiry</p>
-              <p className="text-xs text-success font-medium mb-5">EMI options available &middot; Talk to us for pricing</p>
+              <p className="text-2xl font-extrabold mb-1">Book a Free Demo</p>
+              <p className="text-xs text-text-muted mb-5">Saturdays and Sundays &middot; Weekdays by appointment</p>
 
               {isSubmitted ? (
                 <div className="text-center py-4">
@@ -188,7 +187,7 @@ export default function CourseDetailContent({
                     </p>
                   )}
                   <button type="submit" disabled={isSubmitting} className="w-full py-3 rounded-xl gradient-accent text-white font-bold text-sm shadow-md hover:shadow-glow-accent transition-all disabled:opacity-50 flex items-center justify-center gap-2">
-                    {isSubmitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <><Send className="w-4 h-4" />Enroll Now</>}
+                    {isSubmitting ? <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <><Send className="w-4 h-4" />Book Free Demo</>}
                   </button>
                 </form>
               )}
@@ -362,7 +361,7 @@ export default function CourseDetailContent({
           <h2 className="text-2xl font-extrabold text-text-primary mb-3">
             Ready to Start {course.title}?
           </h2>
-          <p className="text-text-secondary mb-6">Limited seats available. Enroll now!</p>
+          <p className="text-text-secondary mb-6">Start with a free demo class.</p>
           <Link href="/contact" className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl gradient-accent text-white font-bold shadow-lg hover:shadow-glow-accent transition-shadow">
             Enroll Now <ArrowRight className="w-5 h-5" />
           </Link>

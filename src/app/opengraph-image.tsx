@@ -59,12 +59,12 @@ export default async function Image() {
             Coding Institute in Gurugram
           </div>
           <div style={{ fontSize: 28, color: "rgba(255,255,255,0.82)", maxWidth: 820 }}>
-            MERN Stack · Python · Data Analytics · Power BI — offline &amp; online, 100% placement assistance
+            MERN Stack · Python · Data Analytics · Power BI — offline &amp; online, job assistance
           </div>
         </div>
 
         <div style={{ display: "flex", gap: 12 }}>
-          {["Sector-14, Gurugram", "100% Practical Training", "Placement Assistance"].map((label) => (
+          {["Sector-14, Gurugram", "Practical Training", "Job Assistance"].map((label) => (
             <div
               key={label}
               style={{

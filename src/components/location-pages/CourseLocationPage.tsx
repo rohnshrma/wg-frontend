@@ -191,7 +191,7 @@ export default async function CourseLocationPage({ content }: { content: Locatio
       <section className="py-14 bg-primary-50 text-center">
         <div className="container-custom">
           <h2 className="text-2xl font-extrabold text-text-primary mb-3">{content.h1} — Book a Free Demo</h2>
-          <p className="text-text-secondary mb-6">Limited seats per batch.</p>
+          <p className="text-text-secondary mb-6">Start with a free demo class, on a Saturday or Sunday.</p>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl gradient-accent text-white font-bold shadow-lg hover:shadow-glow-accent transition-shadow"

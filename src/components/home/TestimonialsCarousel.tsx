@@ -98,12 +98,6 @@ export default function TestimonialsCarousel({ testimonials }: Props) {
                   </div>
                 </div>
                 <div className="flex items-center gap-3 shrink-0">
-                  {current.salaryPackage && (
-                    <div className="hidden sm:block text-right">
-                      <p className="text-xs text-text-muted">Package</p>
-                      <p className="text-lg font-bold text-success">{current.salaryPackage}</p>
-                    </div>
-                  )}
                   {current.source === "google" && (
                     <div
                       className="w-9 h-9 rounded-full bg-white shadow-sm border border-border flex items-center justify-center"

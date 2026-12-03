@@ -136,8 +136,8 @@ export default function HeroSection() {
 
             {/* Subheading */}
             <p className="text-lg text-white/60 mb-8 max-w-lg leading-relaxed">
-              100% practical training with real-world projects, internship
-              assistance, and dedicated career guidance.
+              Practical training with real-world projects, job assistance
+              and career guidance.
             </p>
 
             {/* Tech badges */}
@@ -176,8 +176,8 @@ export default function HeroSection() {
             {/* Trust indicators */}
             <div className="flex items-center gap-6 mt-10 pt-8 border-t border-white/10">
               {[
-                { value: "100+", label: "Batches Completed" },
-                { value: "4.8", label: "Student Rating" },
+                { value: "Sat & Sun", label: "Free Demo Classes" },
+                { value: "15", label: "Max Batch Size" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="text-2xl font-bold text-white">{stat.value}</p>

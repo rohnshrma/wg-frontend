@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "WebiGeeks",
   tagline: "Your AI Skill Partner",
   description:
-    "Become industry-ready with AI-integrated courses in Data Science, Data Analytics, MERN Stack, Python, Power BI, and more. 100% practical training with placement assistance.",
+    "AI-integrated courses in Data Science, Data Analytics, MERN Stack, Python, Power BI, and more. Practical training with job assistance, classroom or online.",
   url: "https://webigeeks.com",
   ogImage: "/images/og-image.jpg",
 

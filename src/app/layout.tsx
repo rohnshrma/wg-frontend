@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s | WebiGeeks Gurugram",
   },
   description:
-    "AI-integrated coding classes in Sector-14, Gurugram — MERN, Python, Data Analytics & Power BI. Offline and online batches, 100% placement assistance.",
+    "AI-integrated coding classes in Sector-14, Gurugram — MERN, Python, Data Analytics & Power BI. Offline and online batches, job assistance.",
   keywords: [
     "coding institute Gurgaon",
     "MERN course Gurugram",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     siteName: "WebiGeeks — Coding Institute in Gurugram",
     title: "WebiGeeks — Coding Institute in Gurugram",
     description:
-      "100% practical MERN, Python & Data Analytics training in Sector-14, Gurugram. Offline and online batches, with real placement assistance.",
+      "Practical MERN, Python & Data Analytics training in Sector-14, Gurugram. Offline and online batches, with job assistance.",
     // No `images` array here — the app/opengraph-image.tsx file convention
     // (next/og) auto-generates and wires this up; setting it manually here
     // too would create a conflicting/duplicate og:image tag.

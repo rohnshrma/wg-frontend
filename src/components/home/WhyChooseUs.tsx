@@ -21,7 +21,7 @@ const features = [
   },
   {
     icon: Code2,
-    title: "100% Practical Training",
+    title: "Practical Training",
     description: "Hands-on projects and real-world scenarios — no theory-only lectures.",
     color: "from-secondary to-secondary-dark",
   },
@@ -34,13 +34,13 @@ const features = [
   {
     icon: Briefcase,
     title: "Industry Projects",
-    description: "Work on live projects that build your portfolio and impress employers.",
+    description: "Work on real projects that build your portfolio.",
     color: "from-success to-emerald-600",
   },
   {
     icon: Building2,
-    title: "Internship Assistance",
-    description: "Resume building, mock interviews, and direct introductions through our hiring network.",
+    title: "Job Assistance",
+    description: "LinkedIn and GitHub profile help, and mock interviews on selected courses.",
     color: "from-violet-500 to-purple-700",
   },
   {

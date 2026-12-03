@@ -2,6 +2,16 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## 2026-12-03 — Fees and claims off the public site
+
+- Owner's rule: no fees, EMI, salaries, placement promises, percentages, internship offers or false urgency on public pages. The counsellor confirms fees; every page points to a free demo (Saturday and Sunday all day, weekdays by appointment).
+- Price sections on the Data Analytics ads page and the MERN page became "How to join" and "What's included". `Offer` structured data removed. Stale "Next batch" and "12 seats" text removed.
+- "Placement assistance" is now "job assistance": LinkedIn and GitHub profile help, and mock interviews on selected courses.
+- Location pages updated: every course online and classroom, Excel 2 months, Spring Boot and Flask/Django only in the full-stack versions.
+- New curriculum PDFs for Data Analytics and MERN, without fees or claims.
+- Salary packages removed from testimonials, in the page and in its source.
+- `no-fees-no-claims.test.ts` fails if any of this comes back. 68/68.
+
 ## 2026-12-03 — WhatsApp chat attachments
 
 - The paperclip opens a menu: Photo, Camera, PDF / Document, Video, Link. Link checks the address and adds it to the message.

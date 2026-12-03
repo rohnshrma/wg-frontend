@@ -23,11 +23,11 @@ describe("TestimonialsContent", () => {
     expect(screen.getByText(/success stories coming soon/i)).toBeInTheDocument();
   });
 
-  it("renders real testimonial data when present", () => {
+  it("renders real testimonial data, but never a salary package", () => {
     render(<TestimonialsContent testimonials={[makeTestimonial()]} />);
     expect(screen.getByText("Priya Sharma")).toBeInTheDocument();
     expect(screen.getByText(/data analyst at tcs/i)).toBeInTheDocument();
-    expect(screen.getByText("6.5 LPA")).toBeInTheDocument();
+    expect(screen.queryByText(/LPA/)).not.toBeInTheDocument();
     expect(screen.queryByText(/success stories coming soon/i)).not.toBeInTheDocument();
   });
 
