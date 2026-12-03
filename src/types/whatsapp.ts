@@ -47,6 +47,8 @@ export interface WhatsAppMessage {
   error?: string;
   createdAt: string;
   sentBy?: StaffRef | null;
+  /** A photo or file; fetched through the backend (whatsAppMediaUrl). */
+  media?: { mimeType: string; filename?: string; caption?: string };
 }
 
 export type TemplateParamKey = "name" | "course" | "enquiry_date" | "mobile" | "received";

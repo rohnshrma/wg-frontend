@@ -2,6 +2,12 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## 2026-12-03 — WhatsApp chat attachments
+
+- **New**: paperclip in the WhatsApp reply box: photo (or camera on a phone), PDF, Office file, text or MP4, with an optional caption. Photos that are large or not JPG/PNG are redrawn as a smaller JPG first (`lib/whatsappAttachment.ts`).
+- Photos, voice notes and files show in the chat, and http(s) links are clickable.
+- Tests: 63/63.
+
 ## 2026-12-02 — WhatsApp admissions desk, M2
 
 - **New**: `whatsapp` enquiry source (label "WhatsApp") in `types/crm.ts`. The backend now auto-creates enquiries for people who message the WhatsApp number first; without the label their cards and detail modal would show a blank source.

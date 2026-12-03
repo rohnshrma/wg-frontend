@@ -184,4 +184,55 @@ describe("WhatsApp chat view", () => {
     render(<WhatsAppChatView />);
     await waitFor(() => expect(mocked.post).toHaveBeenCalledWith("/enquiries/e1/whatsapp/read"));
   });
+
+  it("attaches a file with a caption, and can remove it first", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    const input = await screen.findByLabelText("Attach a file");
+    const pdf = new File(["%PDF-1.4"], "curriculum.pdf", { type: "application/pdf" });
+    await user.upload(input, pdf);
+    await user.click(await screen.findByRole("button", { name: "Remove file" }));
+    expect(screen.queryByText("curriculum.pdf")).not.toBeInTheDocument();
+
+    await user.upload(input, pdf);
+    await screen.findByText("curriculum.pdf");
+    await user.type(screen.getByLabelText("Reply"), "Full syllabus");
+    await user.click(screen.getByRole("button", { name: "Send" }));
+    await waitFor(() => expect(mocked.post).toHaveBeenCalledWith("/enquiries/e1/whatsapp/attachment", expect.any(FormData), expect.anything()));
+    const form = mocked.post.mock.calls.find(([url]) => url.endsWith("/attachment"))![1] as FormData;
+    expect((form.get("file") as File).name).toBe("curriculum.pdf");
+    expect(form.get("caption")).toBe("Full syllabus");
+    await waitFor(() => expect(screen.queryByText("curriculum.pdf")).not.toBeInTheDocument());
+  });
+
+  it("refuses a file over 10 MB before uploading", async () => {
+    currentId = "e1";
+    routeGet(thread());
+    const user = userEvent.setup();
+    render(<WhatsAppChatView />);
+    const big = new File([new Uint8Array(10 * 1024 * 1024 + 1)], "big.pdf", { type: "application/pdf" });
+    await user.upload(await screen.findByLabelText("Attach a file"), big);
+    expect(await screen.findByText(/limit is 10 MB/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+  });
+
+  it("shows photos, files and clickable links, and never links other schemes", async () => {
+    currentId = "e1";
+    routeGet(
+      thread({
+        messages: [
+          { _id: "p1", direction: "inbound", preview: "[image] marksheet", status: "received", createdAt: iso(1), media: { mimeType: "image/jpeg", caption: "marksheet" } },
+          { _id: "p2", direction: "outbound", preview: "[document] a.pdf", status: "sent", createdAt: iso(2), media: { mimeType: "application/pdf", filename: "a.pdf" } },
+          { _id: "p3", direction: "inbound", preview: "see https://example.com/x. or javascript:alert(1)", status: "received", createdAt: iso(3) },
+        ],
+      })
+    );
+    render(<WhatsAppChatView />);
+    expect((await screen.findByAltText("marksheet")).getAttribute("src")).toMatch(/\/enquiries\/e1\/whatsapp\/media\/p1$/);
+    expect(screen.getByRole("link", { name: "a.pdf" }).getAttribute("href")).toMatch(/\/media\/p2$/);
+    expect(screen.getByRole("link", { name: "https://example.com/x" })).toHaveAttribute("href", "https://example.com/x");
+    expect(screen.queryByRole("link", { name: /javascript/ })).not.toBeInTheDocument();
+  });
 });
