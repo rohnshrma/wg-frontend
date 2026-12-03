@@ -1,8 +1,27 @@
 const MB = 1024 * 1024;
 const MAX_EDGE = 2048;
 
-/** What the file picker offers; the backend makes the real decision. */
-export const ATTACHMENT_ACCEPT = "image/*,video/mp4,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt";
+/** What each menu option's file picker offers; the backend makes the real decision. */
+export const ATTACHMENT_ACCEPT = {
+  photo: "image/*",
+  camera: "image/*",
+  document: ".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt",
+  video: "video/mp4",
+} as const;
+
+export type AttachmentKind = keyof typeof ATTACHMENT_ACCEPT;
+
+/** A clean http(s) address, adding https:// if it was left out; null if it isn't one. */
+export const normaliseLink = (value: string): string | null => {
+  const text = value.trim();
+  if (!text || /\s/.test(text)) return null;
+  try {
+    const url = new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? text : `https://${text}`);
+    return /^https?:$/.test(url.protocol) && url.hostname.includes(".") ? url.href : null;
+  } catch {
+    return null;
+  }
+};
 
 export const formatFileSize = (bytes: number): string =>
   bytes >= MB ? `${(bytes / MB).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
@@ -14,7 +33,10 @@ export const formatFileSize = (bytes: number): string =>
  */
 export const prepareAttachment = async (file: File): Promise<File> => {
   if (!file.type.startsWith("image/")) {
-    if (file.size > 10 * MB) throw new Error("Too large: the limit is 10 MB.");
+    // WhatsApp's own limits for business accounts.
+    const video = file.type.startsWith("video/");
+    const maxMb = video ? 16 : 100;
+    if (file.size > maxMb * MB) throw new Error(`Too large: WhatsApp's limit is ${maxMb} MB for ${video ? "videos" : "documents"}.`);
     return file;
   }
   const native = file.type === "image/jpeg" || file.type === "image/png";

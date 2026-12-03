@@ -30,13 +30,19 @@ export const sendWhatsAppReply = async (enquiryId: string, text: string): Promis
   await api.post(`/enquiries/${enquiryId}/whatsapp/reply`, { text });
 };
 
-export const sendWhatsAppAttachment = async (enquiryId: string, file: File, caption: string): Promise<void> => {
+export const sendWhatsAppAttachment = async (
+  enquiryId: string,
+  file: File,
+  caption: string,
+  onProgress?: (percent: number) => void
+): Promise<void> => {
   const form = new FormData();
   if (caption) form.append("caption", caption);
   form.append("file", file);
   await api.post(`/enquiries/${enquiryId}/whatsapp/attachment`, form, {
     headers: { "Content-Type": "multipart/form-data" },
-    timeout: 120000, // a 10 MB file on mobile data
+    timeout: 600000, // up to 100 MB, on mobile data
+    onUploadProgress: (e) => e.total && onProgress?.(Math.round((e.loaded / e.total) * 100)),
   });
 };
 
