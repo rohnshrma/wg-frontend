@@ -62,8 +62,8 @@ const CONTACT = {
 const dialable = (phone: string) => phone.replace(/[^\d+]/g, "");
 
 const trustStats = [
-  { value: "300+", label: "Students Trained" },
-  { value: "4.8★", label: "Student Rating" },
+  { value: "10", label: "Modules" },
+  { value: "3", label: "Learning Modes" },
   { value: "15", label: "Max Batch Size" },
   { value: "6-7 Mo", label: "Program Duration" },
 ];
@@ -72,7 +72,7 @@ const whyChecklist = [
   { title: "Learn Industry-Relevant Tools", body: "Power BI, SQL, Tableau, Python and advanced Excel — the stack modern BI teams actually run on." },
   { title: "Build Real-World Projects", body: "Practical datasets and business scenarios you can confidently walk an interviewer through." },
   { title: "Develop Job-Ready Skills", body: "Clean data, find insights, build visualizations, and communicate findings clearly — not just theory." },
-  { title: "Get Career Support", body: "Resume building, interview prep, LinkedIn optimisation and placement assistance beyond the classroom." },
+  { title: "Get Career Support", body: "Job assistance: mock interviews, plus help with your LinkedIn and GitHub profiles." },
 ];
 
 const modules = [
@@ -142,18 +142,15 @@ const differentiators = [
   { title: "Personal Mentorship", body: "Direct access to your trainer — ask questions, get feedback, work through problems 1-on-1. You're not just a name on a screen." },
   { title: "Small Batches", body: "Max 15 students per batch, so your mentor has time to understand your strengths and where you're struggling." },
   { title: "AI-Integrated Curriculum", body: "Learn to work with ChatGPT, Claude and GitHub Copilot inside real tasks — not as a separate add-on topic." },
-  { title: "Placement Assistance", body: "Resume building, mock interviews, LinkedIn optimisation, and direct introductions within our hiring network." },
-  { title: "AI-Ready Career Outcomes", body: "Graduate with practical AI + data skills employers are actively hiring for — our students typically move into ₹3.5–10 LPA data analyst roles, backed by real mentorship and placement support, not empty guarantees." },
+  { title: "Job Assistance", body: "Mock interviews, plus help building your LinkedIn and GitHub profiles." },
+  { title: "AI-Ready Skills", body: "Finish with practical AI and data skills, and projects you can walk an interviewer through." },
 ];
 
-// Surfaced from the FAQ into the pricing chapter itself. A single price card
-// alone in a full-width section reads as an unfinished layout, and the payment
-// terms are exactly the objection a visitor has at that moment — so the thing
-// that fills the space is also the thing that earns the conversion.
-const paymentPlans = [
-  { title: "Pay in full", body: "A 5% bonus discount, plus a free advanced module." },
-  { title: "Monthly EMI", body: "₹3,333/month × 6 months. No interest, no hidden charges." },
-  { title: "50 / 50 split", body: "Half up front, the rest after your first month." },
+// How someone joins. Fees are never shown publicly: the counsellor confirms them.
+const joiningSteps = [
+  { title: "Book a free demo class", body: "Saturdays and Sundays, all day. For a weekday demo, our counsellor will confirm a time with you." },
+  { title: "Meet the trainer", body: "See how we teach, ask your questions, and check that the course fits you. There is no obligation to join." },
+  { title: "Talk to the counsellor", body: "Get the batch timings and fee details for the mode you choose, classroom or online." },
 ];
 
 const modes = [
@@ -333,7 +330,7 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
             </p>
 
             <ul className="space-y-3 mb-8">
-              {["Personal mentorship. Real projects.", "Placement assistance.", "Learn from industry experts in Gurgaon or online."].map((t) => (
+              {["Personal mentorship. Real projects.", "Job assistance.", "Learn from industry experts in Gurgaon or online."].map((t) => (
                 <li key={t} className="flex items-start gap-2.5 text-white/80 text-sm">
                   <IconCheck className="w-4 h-4 text-accent shrink-0 mt-0.5" /> {t}
                 </li>
@@ -352,9 +349,8 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
 
             <div className="flex flex-wrap gap-x-6 gap-y-1.5 mt-7 text-xs text-white/50">
               <span className="inline-flex items-center gap-1.5">
-                <IconSparkle className="w-3.5 h-3.5 text-accent" /> Next batch: 1 September 2026
+                <IconSparkle className="w-3.5 h-3.5 text-accent" /> Free demo classes every Saturday and Sunday
               </span>
-              <span>Only 12 seats remaining</span>
               <span>Free 1-on-1 career counseling included</span>
             </div>
           </div>
@@ -414,7 +410,7 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
             <Eyebrow index={1} label="The opportunity" />
             <h2 className="heading-section text-text-primary mb-3">Why you need this course</h2>
             <p className="text-primary font-semibold text-lg mb-5">
-              Data Analytics skills = ₹3.5–10 LPA salary range in India
+              Learn to turn raw data into decisions
             </p>
             <p className="text-text-secondary leading-relaxed mb-2">
               Every business generates data — sales, customers, marketing, finance, operations, websites, apps. But
@@ -652,14 +648,14 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
         </div>
       </section>
 
-      {/* ---------------- 06 · The investment ---------------- */}
+      {/* ---------------- 06 · Getting started ---------------- */}
       <section className="section-padding overflow-hidden">
         <div className="container-custom max-w-5xl">
           <ChapterHeader
             index={6}
-            label="The investment"
-            title="Course fees & payment options"
-            subtitle="One price, three ways to pay it — and everything below included."
+            label="Getting started"
+            title="How to join"
+            subtitle="Start with a free demo class, then decide."
             motif={<PaymentSchedule flip />}
             flip
           />
@@ -673,12 +669,12 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
               viewport={viewport}
               variants={fadeUp()}
             >
-              <h3 className="font-bold text-text-primary mb-1">Three ways to pay</h3>
+              <h3 className="font-bold text-text-primary mb-1">Three simple steps</h3>
               <p className="text-sm text-text-secondary mb-6">
-                Every option gives you the same course access — pick whichever fits your cash flow.
+                See the teaching first. Everything else comes after.
               </p>
               <div className="divide-y divide-border">
-                {paymentPlans.map((p, i) => (
+                {joiningSteps.map((p, i) => (
                   <div key={p.title} className="flex items-start gap-5 py-5">
                     <span className="text-lg font-extrabold text-primary/25 tabular-nums w-7 shrink-0">
                       {num(i + 1)}
@@ -690,9 +686,6 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
                   </div>
                 ))}
               </div>
-              <p className="text-xs text-text-muted mt-5">
-                Not included: optional certifications, and your own laptop.
-              </p>
             </motion.div>
 
             <motion.div
@@ -702,24 +695,21 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
               variants={fadeUp(0.1)}
               className={`w-full lg:w-[350px] max-w-sm mx-auto p-8 relative ${SURFACE} ring-1 ring-primary/15`}
             >
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-accent text-white text-[11px] font-bold flex items-center gap-1.5 whitespace-nowrap shadow-glow-accent">
-                <IconSparkle className="w-3 h-3" /> LIMITED TIME PRICE
-              </span>
-              <div className="text-center mt-3 mb-1.5">
-                <span className="text-lg text-text-muted line-through mr-2">₹29,999</span>
-                <span className="text-4xl font-extrabold text-text-primary tracking-tight">₹19,999</span>
-              </div>
+              <p className="text-2xl font-extrabold text-text-primary tracking-tight text-center mb-1.5">What&apos;s included</p>
               <p className="text-xs text-text-muted text-center mb-6">Complete 6–7 month program · 10 modules</p>
               <ul className="space-y-2.5 mb-6">
-                {["Complete Data Analytics Curriculum", "10+ Industry-Relevant Projects", "Internship Included", "Placement Assistance", "Course Certificate"].map((f) => (
+                {["Complete Data Analytics Curriculum", "Portfolio Projects", "Mock Interviews", "LinkedIn & GitHub Profile Help", "Course Certificate"].map((f) => (
                   <li key={f} className="text-sm text-text-secondary flex items-start gap-2">
                     <IconCheckMini className="w-4 h-4 text-primary shrink-0 mt-0.5" /> {f}
                   </li>
                 ))}
               </ul>
-              <p className="text-sm text-text-secondary text-center pt-5 border-t border-border">
-                EMI from ₹3,333/month · no interest
-              </p>
+              <a
+                href="#demo-form"
+                className="block text-center px-6 py-3 rounded-full gradient-accent text-white font-bold"
+              >
+                Book a Free Demo
+              </a>
             </motion.div>
           </div>
         </div>
@@ -758,8 +748,7 @@ export default function DataAnalyticsContent({ stories }: { stories: Story[] }) 
           <h2 className="text-3xl sm:text-4xl font-extrabold mb-4 tracking-tight">
             Ready to take the next step in your Data Analytics career?
           </h2>
-          <p className="text-white/70 mb-2">Limited time price — ₹19,999 instead of ₹29,999</p>
-          <p className="text-white/50 text-sm mb-9">Next batch: 1 September 2026 · Only 12 seats available</p>
+          <p className="text-white/70 mb-9">Free demo classes on Saturdays and Sundays. Weekday demos by appointment.</p>
           <div className="flex flex-wrap justify-center gap-4">
             <a
               href="#demo-form"

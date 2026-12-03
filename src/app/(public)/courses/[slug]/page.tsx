@@ -22,7 +22,7 @@ export async function generateMetadata({
     title: course.metaTitle || `${course.title} Course`,
     description:
       course.metaDescription ||
-      `Learn ${course.title} with 100% practical, AI-integrated training at WebiGeeks. Industry projects, placement assistance, and flexible timings.`,
+      `Learn ${course.title} with practical, AI-integrated training at WebiGeeks. Real projects, job assistance, and flexible timings.`,
     path: `/courses/${course.slug}`,
   });
 }

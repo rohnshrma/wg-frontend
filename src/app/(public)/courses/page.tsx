@@ -6,7 +6,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Courses",
   description:
-    "Explore AI-integrated courses in Data Science, Data Analytics, MERN Stack, Python, Power BI, SQL, Java, and more. 100% practical training with placement assistance.",
+    "Explore AI-integrated courses in Data Science, Data Analytics, MERN Stack, Python, Power BI, SQL, Java, and more. Practical training with job assistance, classroom or online.",
   path: "/courses",
 });
 

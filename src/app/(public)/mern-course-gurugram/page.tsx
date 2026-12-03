@@ -40,7 +40,7 @@ import {
   faqs,
   hero,
   learningModes,
-  pricing,
+  programme,
   TRUST_FOOTNOTE,
   trustStats,
   whyMern,
@@ -90,13 +90,6 @@ const courseSchema = {
       name: "WebiGeeks, Sector-14, Gurugram",
       address: siteConfig.contact.address,
     },
-  },
-  offers: {
-    "@type": "Offer",
-    price: "19999",
-    priceCurrency: "INR",
-    category: "Paid",
-    url: `${siteConfig.url}${content.path}`,
   },
 };
 
@@ -575,26 +568,22 @@ export default async function MernCourseGurugramPage() {
         </div>
       </section>
 
-      {/* ========================= PRICING ========================= */}
+      {/* ========================= WHAT'S INCLUDED ========================= */}
       <section className="section-padding">
         <div className="container-custom">
           <SectionHeading
             center
-            eyebrow="Fees"
-            title="One fee. The whole programme."
+            eyebrow="What's included"
+            title="The whole programme, in one place."
           />
           <Reveal className="mx-auto max-w-md rounded-2xl border-2 border-primary bg-white p-6 shadow-xl sm:p-7">
             <p className="text-xs font-bold uppercase tracking-wide text-primary">
               MERN Stack Development
             </p>
-            <div className="mt-2 flex items-end gap-2.5">
-              <span className="text-lg text-text-muted line-through">{pricing.listPrice}</span>
-              <span className="text-4xl font-extrabold text-text-primary">{pricing.offerPrice}</span>
-            </div>
-            <p className="mt-1 text-xs text-text-muted">{pricing.duration}</p>
+            <p className="mt-2 text-2xl font-extrabold text-text-primary">{programme.duration}</p>
 
             <ul className="mt-5 space-y-2">
-              {pricing.includes.map((f) => (
+              {programme.includes.map((f) => (
                 <li key={f} className="flex items-start gap-2 text-sm text-text-secondary">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                   {f}
@@ -603,14 +592,14 @@ export default async function MernCourseGurugramPage() {
             </ul>
 
             <p className="mt-4 rounded-lg bg-primary-50/70 px-3 py-2.5 text-[13px] text-text-primary">
-              {pricing.emiNote}
+              {programme.demoNote}
             </p>
 
             <a
               href="#demo-form"
               className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3.5 font-bold text-white shadow-lg shadow-primary/25 transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]"
             >
-              Talk to a counsellor <ArrowRight className="h-4 w-4" />
+              Book a free demo <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href={`tel:${siteConfig.contact.phone}`}

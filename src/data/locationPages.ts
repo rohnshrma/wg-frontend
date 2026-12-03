@@ -5,7 +5,7 @@
 // other the way the old hardcoded Footer course list did.
 //
 // Each entry's `whyChooseUs` and `localFaqs` are written from that course's
-// real facts (mode/duration/fee/level, pulled from the production API) —
+// real facts (mode/duration/level, pulled from the production API) —
 // not the same four bullets with the course name swapped. The shared
 // address/directions/metro-access FAQ lives once in the rendering
 // component instead of being repeated here per course, since that's a
@@ -38,7 +38,7 @@ export const locationPages: LocationPageContent[] = [
       "A physical campus in Sector-14 — not just a login link — for students who want in-person mentorship without giving up the option to join online on a busy week.",
       "Batches capped at 15 students, so questions get answered directly instead of queued in a chat window.",
       "The same 16-module, project-heavy curriculum covered on our full MERN Stack course page — HTML through deployment — taught by the same instructors online or in person.",
-      "100% placement assistance: resume building, mock interviews, LinkedIn optimisation, and direct referrals, run from the Gurugram campus for both online and offline students.",
+      "Job assistance for both classroom and online students: mock interviews, plus help with your LinkedIn and GitHub profiles.",
     ],
     localFaqs: [
       {
@@ -58,13 +58,13 @@ export const locationPages: LocationPageContent[] = [
     path: "/python-course-gurugram",
     metaTitle: "Python Course in Gurugram | Beginner to Advanced Training",
     metaDescription:
-      "Python course at our Sector-14, Gurugram campus — offline or online, 2-3 months, OOP to Flask/Django, 3 milestone projects. Near Sikanderpur & HUDA City Centre metro.",
+      "Python course at our Sector-14, Gurugram campus — offline or online, 2-3 months, basics to OOP, web scraping and automation. Near Sikanderpur & HUDA City Centre metro.",
     breadcrumbLabel: "Python Course in Gurugram",
     h1: "Python Course in Gurugram",
     heroPitch:
-      "A 2-3 month Python programme built for absolute beginners and career switchers — from your first line of code to OOP, decorators, and web apps with Flask/Django. Offline at our Sector-14 campus or fully online.",
+      "A 2-3 month Python programme built for absolute beginners and career switchers — from your first line of code to OOP, decorators, web scraping and automation. Offline at our Sector-14 campus or fully online.",
     whyChooseUs: [
-      "The shortest, lowest-cost course in our catalogue — built as the entry point for people who've never written code, not a shortened version of a harder course.",
+      "Built as the entry point for people who've never written code, not a shortened version of a harder course.",
       "Three milestone projects along the way (a logic app, an OOP application, and a final capstone), so you have real, working code to show before the course even ends.",
       "Batches capped at 15 students, offline at our Sector-14 campus for Gurugram-based students, or fully online with recorded backups.",
       "A natural next step into MERN Stack, Data Analytics, or Data Science once you're comfortable — many Python graduates continue with us rather than starting over elsewhere.",
@@ -96,7 +96,7 @@ export const locationPages: LocationPageContent[] = [
       "Starts from Excel, not Python — built for people whose background is business, finance, or operations, not computer science, and who need the full analytics stack, not just one tool.",
       "Covers Power BI and Tableau inside the same programme, so you graduate able to actually build the dashboards analytics roles are hired to produce, not just describe them.",
       "Offline at our Sector-14 campus or fully online, with the same instructors and real business case studies (retail, finance, healthcare, e-commerce) either way.",
-      "100% placement assistance on top of the technical training — resume building, mock interviews, and direct referrals from our Gurugram-based hiring network.",
+      "Job assistance on top of the technical training: mock interviews, plus help with your LinkedIn and GitHub profiles.",
     ],
     localFaqs: [
       {
@@ -209,7 +209,7 @@ export const locationPages: LocationPageContent[] = [
     heroPitch:
       "A focused 6-week SQL course at our Sector-14 campus — from SELECT statements through window functions and CTEs — built for a fast, specific outcome: real SQL fluency for interviews and on-the-job work, not a semester-long detour.",
     whyChooseUs: [
-      "Our shortest and lowest-cost course, by design — the fastest way to get one concrete, interview-tested skill rather than a multi-month commitment.",
+      "Short by design — the fastest way to get one concrete, interview-tested skill rather than a multi-month commitment.",
       "Goes past basic SELECT/WHERE into the material that actually differentiates candidates in interviews: window functions (ROW_NUMBER, RANK, LAG/LEAD) and recursive CTEs.",
       "100+ practice problems on real databases, not just slides — the kind of repetition that makes syntax stick before an interview, not just during the class.",
       "Offline at our Sector-14 campus or fully online — a 6-week course fits around a job search or a current job either way.",
@@ -230,16 +230,16 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "java-programming",
     path: "/java-course-gurugram",
-    metaTitle: "Java Course in Gurugram | OOP to Spring Boot",
+    metaTitle: "Java Course in Gurugram | Core to Advanced",
     metaDescription:
-      "Offline Java programming course at our Sector-14, Gurugram campus — OOP, Collections, JDBC, intro to Spring Boot. 3 months, interview-ready curriculum.",
+      "Java programming course at our Sector-14, Gurugram campus or online — OOP, Collections, JDBC and Swing, with two projects. 3 months.",
     breadcrumbLabel: "Java Course in Gurugram",
     h1: "Java Course in Gurugram",
     heroPitch:
-      "A 3-month, offline-only Java programme at our Sector-14 campus — OOP fundamentals through Collections, multithreading, JDBC, and an introduction to Spring Boot, taught entirely in person.",
+      "A 3-month Java programme at our Sector-14 campus or live online — OOP fundamentals through Collections, exception and file handling, JDBC and desktop apps with Swing.",
     whyChooseUs: [
-      "Offline-only — Java at WebiGeeks is taught exclusively at the Sector-14 campus, so if you're searching for Java training in Gurugram specifically, this course requires showing up, not an online course with a Gurugram landing page attached.",
-      "Covers both console applications and an intro to Spring Boot, so the course bridges core Java fundamentals into the framework most enterprise Java roles actually use.",
+      "Classroom at our Sector-14 campus or live online — the same curriculum either way.",
+      "Ends with two complete projects, a Student Management System and a Banking System. Want Spring Boot too? Ask about Java Full Stack.",
       "Interview-ready curriculum — Collections, multithreading, and JDBC are exactly the areas Java interviews probe, not a generic syntax tour.",
       "Small in-person batches mean direct instructor time on the parts of Java (memory model, concurrency) that are hard to self-teach from documentation alone.",
     ],
@@ -247,12 +247,12 @@ export const locationPages: LocationPageContent[] = [
       {
         question: "Is the Java course available online, or only at the Gurugram campus?",
         answer:
-          "Offline only, at our Sector-14 campus. Unlike most of our other courses, we don't currently run this one online — so this page is specifically for students who can attend in person in Gurugram.",
+          "Both. You can attend in person at our Sector-14 campus or join live online.",
       },
       {
-        question: "Does this course cover Spring Boot in depth?",
+        question: "Does this course cover Spring Boot?",
         answer:
-          "It's an introduction to Spring Boot after building a solid core-Java foundation (OOP, Collections, JDBC) — enough to understand how enterprise Java applications are structured, positioned as a strong starting point rather than a deep-dive Spring specialisation.",
+          "Spring Boot is part of Java Full Stack. This course gives you the core and advanced Java foundation it needs.",
       },
     ],
   },
@@ -261,14 +261,14 @@ export const locationPages: LocationPageContent[] = [
     path: "/c-cpp-course-gurugram",
     metaTitle: "C / C++ Course in Gurugram | DSA Foundations",
     metaDescription:
-      "Offline C/C++ programming classes at our Sector-14, Gurugram campus — pointers, memory management, STL, DSA basics. 2 months, competitive-coding ready.",
+      "C/C++ programming classes at our Sector-14, Gurugram campus or online — pointers, memory management, OOP and STL. 2 months.",
     breadcrumbLabel: "C / C++ Course in Gurugram",
     h1: "C / C++ Course in Gurugram",
     heroPitch:
-      "A 2-month, offline-only C/C++ course at our Sector-14 campus focused on the fundamentals — pointers, memory management, and the STL — that everything else in software engineering, from DSA interviews to systems programming, is built on.",
+      "A 2-month C/C++ course at our Sector-14 campus or live online, focused on the fundamentals — pointers, memory management, OOP and the STL — that everything else in software engineering is built on.",
     whyChooseUs: [
-      "Offline-only at the Sector-14 campus — built for in-person learning of concepts (pointers, manual memory management) that are notoriously hard to absorb from a video alone.",
-      "Our lowest-cost course after MS Excel and SQL, built as an accessible entry point for engineering students who want DSA-ready fundamentals before tackling interview prep.",
+      "Classroom or live online, with your doubts cleared as you go — pointers and manual memory management are hard to absorb from a video alone.",
+      "An accessible entry point for engineering students who want strong fundamentals before tackling interview prep.",
       "STL coverage alongside core C/C++ — the standard library knowledge that's assumed, not taught, in most competitive-programming and DSA courses elsewhere.",
       "A genuine foundation course — most of our Gurugram students take this before or alongside a DSA/interview-prep track, not as a standalone career course.",
     ],
@@ -290,22 +290,22 @@ export const locationPages: LocationPageContent[] = [
     path: "/ms-excel-course-gurugram",
     metaTitle: "MS Excel Course in Gurugram | Business Analysis",
     metaDescription:
-      "Online MS Excel training for Gurugram professionals — advanced formulas, PivotTables, macros, VBA for business and data roles. 4 weeks.",
+      "MS Excel training in Gurugram or online — formulas, PivotTables, Power Query, DAX and dashboards, basic to advanced. 2 months.",
     breadcrumbLabel: "MS Excel Course in Gurugram",
     h1: "MS Excel Course for Gurugram Professionals",
     heroPitch:
-      "A focused, 4-week, fully online Excel course for Gurugram working professionals who need real business-analysis skills — advanced formulas, PivotTables, and VBA — without a campus visit or a long time commitment.",
+      "A 2-month Excel course, basic to advanced, at our Sector-14 campus or live online — formulas, PivotTables, Power Query, DAX and business dashboards.",
     whyChooseUs: [
-      "Fully online by design — this is the one course in our catalogue built entirely around working professionals who need a fast, flexible skill upgrade, not a campus visit.",
-      "Our lowest-cost, shortest course — 4 weeks, ₹5,000 — because the goal is one specific, immediately-usable skill set, not a career change.",
-      "Goes past basic formulas into PivotTables, macros, and VBA — the Excel skills that actually get noticed in business and data-adjacent roles, not just spreadsheet formatting.",
+      "Classroom or live online, so working professionals can choose what fits their week.",
+      "Starts from the basics and goes all the way to Power Query, data modelling and DAX.",
+      "Goes past basic formulas into PivotTables, Power Query and dashboards — the Excel skills that get noticed in business and data roles.",
       "Real business templates and scenarios, not generic practice files, since most students are applying this directly to a current job.",
     ],
     localFaqs: [
       {
         question: "Is there an offline batch at the Gurugram campus for Excel?",
         answer:
-          "No — MS Excel is currently an online-only course, which is why this page is framed around Gurugram professionals learning remotely rather than campus visits, unlike most of our other courses.",
+          "Yes. You can attend at our Sector-14 campus or join live online.",
       },
       {
         question: "Is this enough to move into a data analyst role, or should I take Data Analytics instead?",

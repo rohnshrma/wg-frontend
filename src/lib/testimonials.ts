@@ -9,7 +9,9 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   });
   if (!res.ok) return [];
   const json = await res.json();
-  return json.data ?? [];
+  // Salary packages are never shown publicly, so they don't go into the page
+  // source either.
+  return (json.data ?? []).map((t: Testimonial) => ({ ...t, salaryPackage: undefined }));
 }
 
 // No backend filter endpoint exists for this yet, so filter client-side by

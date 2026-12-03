@@ -46,13 +46,13 @@ const values = [
 
 const advantages = [
   "Hands-on mentorship from an experienced instructor",
-  "100% practical, project-based learning",
+  "Practical, project-based learning",
   "AI tools integrated in every course",
   "Small batch sizes (max 15 students)",
-  "Dedicated placement assistance team",
+  "Job assistance: LinkedIn and GitHub profile help",
   "Flexible morning, afternoon, weekend batches",
   "Online + Offline hybrid mode available",
-  "Resume building & mock interview sessions",
+  "Mock interviews on selected courses",
 ];
 
 export default function AboutContent() {
@@ -106,7 +106,7 @@ export default function AboutContent() {
               </span>
               <h2 className="heading-section text-text-primary mb-6">
                 From a Small Classroom to a{" "}
-                <span className="gradient-text">Real Placement Network</span>
+                <span className="gradient-text">Practical Coding Institute</span>
               </h2>
               <p className="text-text-secondary leading-relaxed mb-4">
                 WebiGeeks was founded in 2023 in Sector-14, Gurugram, with a simple

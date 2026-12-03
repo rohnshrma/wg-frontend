@@ -75,7 +75,7 @@ export default function Navbar() {
           </div>
           <div className="flex items-center gap-2">
             <Sparkles className="w-3.5 h-3.5 text-accent" />
-            <span>Admissions Open — Limited Seats Available!</span>
+            <span>Admissions Open — Book a Free Demo</span>
           </div>
         </div>
       </div>

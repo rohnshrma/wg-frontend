@@ -91,7 +91,7 @@ export default function ExitIntentPopup() {
                     career counseling session before you go!
                   </p>
                   <div className="mt-4 px-4 py-2 rounded-full bg-white/10 text-xs font-semibold">
-                    ⏰ Limited Time Offer
+                    Free, no obligation
                   </div>
                 </div>
 
