@@ -13,10 +13,12 @@ import {
   FileText,
   Loader2,
   MessageCircle,
+  Paperclip,
   Phone,
   Search,
   Send,
   UserCheck,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { STAGE_LABELS, type StaffRef } from "@/types/crm";
@@ -32,10 +34,13 @@ import {
   fetchWhatsAppInbox,
   fetchWhatsAppThread,
   markWhatsAppRead,
+  sendWhatsAppAttachment,
   sendWhatsAppReply,
   sendWhatsAppTemplate,
   setWhatsAppTakeover,
+  whatsAppMediaUrl,
 } from "@/lib/whatsapp";
+import { ATTACHMENT_ACCEPT, formatFileSize, prepareAttachment } from "@/lib/whatsappAttachment";
 
 const LIST_POLL_MS = 20000;
 const THREAD_POLL_MS = 10000;
@@ -217,7 +222,61 @@ const messageText = (message: WhatsAppMessage, templates: TemplateChoice[]): str
   return body ? fillTemplate(body, values.split(" | ")) : values;
 };
 
-function MessageBubble({ message, templates }: { message: WhatsAppMessage; templates: TemplateChoice[] }) {
+/** Message text with http(s) links made clickable. */
+function LinkedText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(https?:\/\/[^\s<>"]+)/i).map((part, i) => {
+        if (i % 2 === 0) return part;
+        const url = part.replace(/[.,!?;:)]+$/, "");
+        return (
+          <span key={i}>
+            <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline break-all">
+              {url}
+            </a>
+            {part.slice(url.length)}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+function MediaAttachment({ message, enquiryId }: { message: WhatsAppMessage; enquiryId: string }) {
+  const [broken, setBroken] = useState(false);
+  const media = message.media;
+  if (!media) return null;
+  const url = whatsAppMediaUrl(enquiryId, message._id);
+  if (/^image\/(jpeg|png|webp|gif)$/.test(media.mimeType) && !broken) {
+    return (
+      <a href={url} target="_blank" rel="noopener noreferrer" className="block mb-1">
+        {/* Private, logged-in route: next/image's optimizer can't fetch it. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={url}
+          alt={media.caption || "Photo"}
+          loading="lazy"
+          onError={() => setBroken(true)}
+          className="rounded-lg max-h-64 min-h-16 w-auto max-w-full object-contain"
+        />
+      </a>
+    );
+  }
+  if (media.mimeType.startsWith("audio/")) return <audio controls preload="none" src={url} className="max-w-full mb-1" />;
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2 mb-1 px-3 py-2 rounded-lg bg-black/5 text-primary font-semibold break-all"
+    >
+      <FileText className="w-4 h-4 shrink-0" />
+      {broken ? "Photo not available" : media.filename || (media.mimeType.startsWith("video/") ? "Video" : "File")}
+    </a>
+  );
+}
+
+function MessageBubble({ message, templates, enquiryId }: { message: WhatsAppMessage; templates: TemplateChoice[]; enquiryId: string }) {
   const outbound = message.direction === "outbound";
   const failed = message.status === "failed" || message.status === "suppressed" || message.deliveryStatus === "failed";
   const by = staffName(message.sentBy);
@@ -235,9 +294,12 @@ function MessageBubble({ message, templates }: { message: WhatsAppMessage; templ
             <FileText className="w-3 h-3" /> Template: {message.templateName}
           </p>
         )}
-        <p className="whitespace-pre-wrap break-words text-text-primary">
-          {messageText(message, templates)}
-        </p>
+        <MediaAttachment message={message} enquiryId={enquiryId} />
+        {(!message.media || message.media.caption) && (
+          <p className="whitespace-pre-wrap break-words text-text-primary">
+            <LinkedText text={message.media ? message.media.caption || "" : messageText(message, templates)} />
+          </p>
+        )}
         <div className="flex items-center justify-end gap-1.5 mt-1 text-[11px] text-text-muted">
           {outbound && (by ? <span>{by}</span> : <span className="inline-flex items-center gap-0.5"><Bot className="w-3 h-3" /> Auto</span>)}
           <span>{fullTime(message.createdAt)}</span>
@@ -332,16 +394,36 @@ function TemplateForm({
 function Composer({
   thread,
   onReply,
+  onAttachment,
   onTemplate,
 }: {
   thread: WhatsAppThread;
   onReply: (text: string) => Promise<boolean>;
+  onAttachment: (file: File, caption: string) => Promise<boolean>;
   onTemplate: (name: string, params: string[]) => Promise<boolean>;
 }) {
   const [text, setText] = useState("");
   const [sending, setSending] = useState(false);
   const [showTemplates, setShowTemplates] = useState(false);
+  const [file, setFile] = useState<File | null>(null);
+  const [fileError, setFileError] = useState<string | null>(null);
+  const [preparing, setPreparing] = useState(false);
+  const fileInput = useRef<HTMLInputElement>(null);
   const { window: win } = thread;
+
+  const pickFile = async (picked: File | undefined) => {
+    if (!picked) return;
+    setFileError(null);
+    setPreparing(true);
+    try {
+      setFile(await prepareAttachment(picked));
+    } catch (err) {
+      setFile(null);
+      setFileError(err instanceof Error ? err.message : "Could not use this file.");
+    } finally {
+      setPreparing(false);
+    }
+  };
 
   if (win.optedOut) {
     return (
@@ -380,29 +462,68 @@ function Composer({
         </>
       ) : (
         <form
-          className="flex items-end gap-2"
+          className="flex flex-wrap items-end gap-2"
           onSubmit={async (e) => {
             e.preventDefault();
-            if (!text.trim() || sending) return;
+            if ((!text.trim() && !file) || sending || preparing) return;
             setSending(true);
-            const ok = await onReply(text.trim());
+            const ok = file ? await onAttachment(file, text.trim()) : await onReply(text.trim());
             setSending(false);
-            if (ok) setText("");
+            if (ok) {
+              setText("");
+              setFile(null);
+            }
           }}
         >
+          {fileError && (
+            <p className="w-full text-sm text-destructive" role="alert">
+              {fileError}
+            </p>
+          )}
+          {file && (
+            <div className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-emerald-50 text-sm text-text-primary">
+              <FileText className="w-4 h-4 shrink-0 text-emerald-700" />
+              <span className="flex-1 truncate">{file.name}</span>
+              <span className="text-xs text-text-muted shrink-0">{formatFileSize(file.size)}</span>
+              <button type="button" onClick={() => setFile(null)} disabled={sending} className="p-1 shrink-0" aria-label="Remove file">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+          <input
+            ref={fileInput}
+            type="file"
+            accept={ATTACHMENT_ACCEPT}
+            className="hidden"
+            aria-label="Attach a file"
+            onChange={(e) => {
+              pickFile(e.target.files?.[0]);
+              e.target.value = ""; // so the same file can be picked again
+            }}
+          />
+          <button
+            type="button"
+            onClick={() => fileInput.current?.click()}
+            disabled={sending || preparing}
+            className="w-11 h-11 rounded-full border border-border text-text-secondary flex items-center justify-center shrink-0 disabled:opacity-50"
+            aria-label="Attach a photo or file"
+            title="Photo, PDF or file"
+          >
+            {preparing ? <Loader2 className="w-4 h-4 animate-spin" /> : <Paperclip className="w-5 h-5" />}
+          </button>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
             rows={2}
-            maxLength={4096}
-            placeholder="Type a reply"
+            maxLength={file ? 1024 : 4096}
+            placeholder={file ? "Add a caption (optional)" : "Type a reply"}
             aria-label="Reply"
-            className="flex-1 resize-none px-3 py-2.5 rounded-xl border border-border text-base sm:text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+            className="flex-1 min-w-0 resize-none px-3 py-2.5 rounded-xl border border-border text-base sm:text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
           />
           <div className="flex flex-col gap-1.5">
             <button
               type="submit"
-              disabled={!text.trim() || sending}
+              disabled={(!text.trim() && !file) || sending || preparing}
               className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center disabled:opacity-50"
               aria-label="Send"
             >
@@ -588,6 +709,7 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
         <Composer
           thread={thread}
           onReply={(text) => afterSend(() => sendWhatsAppReply(enquiryId, text), "Could not send the message.")}
+          onAttachment={(file, caption) => afterSend(() => sendWhatsAppAttachment(enquiryId, file, caption), "Could not send the file.")}
           onTemplate={(name, params) => afterSend(() => sendWhatsAppTemplate(enquiryId, name, params), "Could not send the template.")}
         />
       </div>
@@ -595,7 +717,7 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
       <div className="px-3 sm:px-4 py-3 space-y-2">
         {messages.length === 0 && <p className="text-center text-sm text-text-muted py-8">No messages yet.</p>}
         {messages.map((m) => (
-          <MessageBubble key={m._id} message={m} templates={thread.templates} />
+          <MessageBubble key={m._id} message={m} templates={thread.templates} enquiryId={enquiryId} />
         ))}
         {hasMore && (
           <div className="flex justify-center pt-2">

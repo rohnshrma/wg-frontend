@@ -1,4 +1,5 @@
 import api from "@/lib/api";
+import { API_BASE_URL } from "@/lib/apiBaseUrl";
 import type { HumanTakeover, WhatsAppInbox, WhatsAppThread } from "@/types/whatsapp";
 
 export const fetchWhatsAppInbox = async (opts: { unreadOnly?: boolean; search?: string } = {}): Promise<WhatsAppInbox> => {
@@ -28,6 +29,19 @@ export const markWhatsAppRead = async (enquiryId: string): Promise<void> => {
 export const sendWhatsAppReply = async (enquiryId: string, text: string): Promise<void> => {
   await api.post(`/enquiries/${enquiryId}/whatsapp/reply`, { text });
 };
+
+export const sendWhatsAppAttachment = async (enquiryId: string, file: File, caption: string): Promise<void> => {
+  const form = new FormData();
+  if (caption) form.append("caption", caption);
+  form.append("file", file);
+  await api.post(`/enquiries/${enquiryId}/whatsapp/attachment`, form, {
+    headers: { "Content-Type": "multipart/form-data" },
+    timeout: 120000, // a 10 MB file on mobile data
+  });
+};
+
+export const whatsAppMediaUrl = (enquiryId: string, messageId: string): string =>
+  `${API_BASE_URL}/enquiries/${enquiryId}/whatsapp/media/${messageId}`;
 
 export const sendWhatsAppTemplate = async (enquiryId: string, templateName: string, params: string[]): Promise<void> => {
   await api.post(`/enquiries/${enquiryId}/whatsapp/template`, { templateName, params });
