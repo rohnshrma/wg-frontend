@@ -81,6 +81,8 @@ export interface WhatsAppThread {
   window: WhatsAppWindow;
   unread: number;
   humanTakeover: HumanTakeover;
+  /** Set when the AI handed this chat to a person; it stays quiet until handed back. */
+  ai?: { paused: boolean; reason?: string };
   templates: TemplateChoice[];
 }
 

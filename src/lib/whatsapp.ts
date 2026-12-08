@@ -58,7 +58,13 @@ export const setWhatsAppTakeover = async (enquiryId: string, active: boolean): P
   return res.data.data.humanTakeover;
 };
 
+/** Lets the AI assistant reply again after it handed a chat to a person. */
+export const handBackToAi = async (enquiryId: string): Promise<void> => {
+  await api.patch(`/ai/handback/${enquiryId}`);
+};
+
 /** The backend's message for a failed request, or a fallback. */
+
 export const apiErrorMessage = (error: unknown, fallback: string): string => {
   const e = error as { response?: { data?: { message?: string; errors?: { message: string }[] } } };
   return e?.response?.data?.errors?.[0]?.message || e?.response?.data?.message || fallback;

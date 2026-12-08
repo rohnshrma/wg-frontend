@@ -6,7 +6,7 @@ import Link from "next/link";
 import NextImage from "next/image";
 import {
   LayoutDashboard, Users, UserPlus, BookOpen, CreditCard, MessageSquare,
-  Image, PenSquare, Bell, Settings, LogOut, Menu, X, ChevronRight, BarChart3,
+  Image, PenSquare, Bell, Settings, LogOut, Menu, X, ChevronRight, BarChart3, Bot,
   KanbanSquare, UserCog, MessageCircle,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -16,7 +16,7 @@ import { useWhatsAppUnread } from "@/hooks/useWhatsAppUnread";
 import WhatsAppHeaderBadge from "@/components/crm/WhatsAppHeaderBadge";
 
 const iconMap: Record<string, any> = {
-  LayoutDashboard, Users, UserPlus, BookOpen, CreditCard, MessageSquare, Image, PenSquare, Bell, Settings, BarChart3, KanbanSquare, UserCog, MessageCircle,
+  LayoutDashboard, Users, UserPlus, BookOpen, CreditCard, MessageSquare, Image, PenSquare, Bell, Settings, BarChart3, KanbanSquare, UserCog, MessageCircle, Bot,
 };
 
 const sidebarLinks = [
@@ -25,6 +25,7 @@ const sidebarLinks = [
   { label: "CRM", href: "/admin/crm", icon: "LayoutDashboard" },
   { label: "Enquiry Pipeline", href: "/admin/crm/pipeline", icon: "KanbanSquare" },
   { label: "WhatsApp", href: "/admin/crm/whatsapp", icon: "MessageCircle" },
+  { label: "AI Desk", href: "/admin/ai", icon: "Bot" },
   { label: "Team Accounts", href: "/admin/crm/users", icon: "UserCog" },
   { label: "Students", href: "/admin/students", icon: "Users" },
   { label: "Leads", href: "/admin/leads", icon: "UserPlus" },

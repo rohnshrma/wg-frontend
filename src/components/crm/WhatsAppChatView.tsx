@@ -37,6 +37,7 @@ import {
   apiErrorMessage,
   fetchWhatsAppInbox,
   fetchWhatsAppThread,
+  handBackToAi,
   markWhatsAppRead,
   sendWhatsAppAttachment,
   sendWhatsAppReply,
@@ -750,6 +751,17 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
     }
   };
 
+  const handBack = async () => {
+    if (!thread) return;
+    try {
+      await handBackToAi(enquiryId);
+      setThread({ ...thread, ai: { paused: false } });
+      onChanged();
+    } catch (err) {
+      setNotice(apiErrorMessage(err, "Could not hand the chat back to the AI."));
+    }
+  };
+
   const toggleTakeover = async () => {
     if (!thread) return;
     setTogglingTakeover(true);
@@ -830,6 +842,18 @@ function ThreadPane({ enquiryId, onBack, onChanged }: { enquiryId: string; onBac
           <span className={cn("absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-white shadow transition-transform", takeover && "translate-x-5")} />
         </button>
       </div>
+
+      {thread.ai?.paused && (
+        <div className="px-3 sm:px-4 py-2 border-b border-amber-200 bg-amber-50 flex items-center justify-between gap-3 shrink-0" role="status">
+          <p className="min-w-0 text-xs text-amber-900">
+            <span className="font-semibold">The AI handed this chat to you.</span>
+            {thread.ai.reason ? ` Reason: ${thread.ai.reason}` : ""}
+          </p>
+          <button type="button" onClick={handBack} className="shrink-0 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-semibold hover:bg-amber-700">
+            Hand back to AI
+          </button>
+        </div>
+      )}
 
       {/* Composer and messages scroll together, so on a short phone screen the
           template form never squeezes the conversation out of view. */}
