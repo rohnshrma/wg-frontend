@@ -2,6 +2,15 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## 2026-12-08 — AI Desk and response analytics (M4)
+
+Not merged yet: PR #6 (`feat/m4-ai-admin`), after backend PRs #7 and #8.
+
+- **New**: `/admin/ai` ("AI Desk" in the sidebar): AI on/off switch, monthly ₹ limit with a spend bar, FAQ answers (add and delete), free demo slots in India time with who booked.
+- **New**: in the WhatsApp chat, an amber banner when the AI handed the chat to a person, with the reason and a "Hand back to AI" button (admins and the owning counsellor).
+- **New**: "Response & WhatsApp" section on `/admin/analytics`: median first-reply time by source (red over 1 minute), reply rates, demos, admissions, AI cost against the limit, messages by Meta category, 7/30/90-day picker.
+- Tests: 4 new. 72/72.
+
 ## 2026-12-03 — Fees and claims off the public site
 
 - **Wording (owner, same day)**: "100% job assistance". Founding year removed from the About page.

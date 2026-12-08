@@ -9,6 +9,7 @@ import {
 import { TrendingUp, Users, IndianRupee, AlertCircle, Percent } from "lucide-react";
 import api from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
+import ResponseWhatsAppSection from "@/components/admin/ResponseWhatsAppSection";
 
 const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -340,6 +341,8 @@ export default function AdminAnalyticsPage() {
           </ResponsiveContainer>
         </ChartCard>
       </div>
+
+      <ResponseWhatsAppSection />
     </motion.div>
   );
 }
