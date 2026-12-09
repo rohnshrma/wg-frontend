@@ -2,9 +2,17 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
-## Unreleased (2026-12-09) — website WhatsApp goes to the desk
+## Unreleased (2026-12-09) — phone notifications for new WhatsApp messages
 
-Pending PR #7 (`fix/website-whatsapp-to-desk`, `4d4fe15`), open, waiting for Rohan's OK to merge.
+Pending PR #8 (`feat/push-notifications`, `b135282`), open. Needs backend PR #9 merged first.
+
+- **New**: "Get notified of new messages" in the WhatsApp inbox header. After allowing notifications, staff get a phone or browser alert for every new message or reply; tapping it opens that chat. "Send a test" and "Turn off" buttons.
+- **New**: the CRM desk can be added to the Home screen. iPhone needs this for notifications (iOS 16.4 or later); the button explains it, and explains what to do if notifications are blocked.
+- Tests: 5 new. 84/84.
+
+## 2026-12-09 — website WhatsApp goes to the desk
+
+Merged and live 2026-12-09 (PR #7, `fix/website-whatsapp-to-desk`, `main` `94bb5bc`).
 
 - **Changed**: every WhatsApp button on the site now opens the CRM desk number (WhatsApp Cloud API) instead of a personal number, so website chats reach the desk. Call buttons are unchanged.
 - **New**: a "Continue on WhatsApp" button on the thank-you screen of all 10 public forms. It opens WhatsApp to the desk with a pre-typed message; once the lead sends it, staff can reply freely for 24 hours.
