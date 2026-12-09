@@ -46,6 +46,7 @@ import {
   whatsAppMediaUrl,
 } from "@/lib/whatsapp";
 import { ATTACHMENT_ACCEPT, type AttachmentKind, formatFileSize, normaliseLink, prepareAttachment } from "@/lib/whatsappAttachment";
+import PushNotificationsToggle from "./PushNotificationsToggle";
 
 const LIST_POLL_MS = 20000;
 const THREAD_POLL_MS = 10000;
@@ -113,6 +114,7 @@ function ChatList({
   return (
     <div className="flex flex-col min-h-0 h-full">
       <div className="p-3 border-b border-border space-y-2 shrink-0">
+        <PushNotificationsToggle />
         <div className="relative">
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
           <input
