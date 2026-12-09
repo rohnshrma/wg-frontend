@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { motion } from "framer-motion";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
 import {
@@ -230,6 +231,7 @@ export default function HeroSection() {
                       We&apos;ve received your inquiry. Our team will contact
                       you shortly.
                     </p>
+                    <ContinueOnWhatsApp className="mx-auto max-w-xs" action="sent an enquiry" />
                   </motion.div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-4">

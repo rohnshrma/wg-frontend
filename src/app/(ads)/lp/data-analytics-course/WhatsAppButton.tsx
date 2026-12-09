@@ -1,5 +1,6 @@
-const WHATSAPP_URL =
-  "https://wa.me/918766367815?text=Hi%2C%20I%20want%20details%20about%20the%20Data%20Analytics%20course";
+import { whatsappLink } from "@/config/site";
+
+const WHATSAPP_URL = whatsappLink("Hi, I want details about the Data Analytics course");
 
 // Fixed bottom-right, offset well above StickyCta's bottom-center pill on
 // mobile (the pill's own height + safe-area padding eats ~90-100px there,

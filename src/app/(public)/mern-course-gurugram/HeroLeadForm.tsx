@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { ArrowRight, CheckCircle2, Loader2, Download } from "lucide-react";
 import { EMAIL_REGEX, MOBILE_REGEX, downloadCurriculum, submitLead } from "./submitLead";
 
@@ -83,6 +84,7 @@ export default function HeroLeadForm() {
         >
           <Download className="h-3.5 w-3.5" /> Download the curriculum again
         </button>
+        <ContinueOnWhatsApp name={form.name} course="the MERN Stack course" action="asked for the curriculum" />
       </div>
     );
   }

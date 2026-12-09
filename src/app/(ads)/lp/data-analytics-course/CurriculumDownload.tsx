@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { IconDownload, IconSpinner, IconClose, IconCheck } from "./AppleIcons";
 import { EMAIL_REGEX, MOBILE_REGEX, downloadCurriculum, submitLead } from "./submitLead";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 
 const EASE_SNAPPY = [0.23, 1, 0.32, 1] as const;
 const INPUT_BASE =
@@ -204,6 +205,12 @@ export default function CurriculumDownload({ buttonClassName }: { buttonClassNam
                       Click here
                     </button>
                   </p>
+                  <ContinueOnWhatsApp
+                    name={form.name}
+                    course="the Data Analytics course"
+                    action="downloaded the curriculum"
+                    className="mb-4"
+                  />
                   <button
                     type="button"
                     onClick={close}

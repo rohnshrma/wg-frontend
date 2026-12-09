@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone, X, Send, User, Mail, CheckCircle2 } from "lucide-react";
@@ -120,6 +121,7 @@ export default function StickyCallbackCTA() {
                       <p className="text-text-secondary text-sm">
                         Our team will call you shortly.
                       </p>
+                      <ContinueOnWhatsApp action="asked for a callback" />
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-3">

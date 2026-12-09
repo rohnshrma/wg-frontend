@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
 import { motion } from "framer-motion";
 import {
@@ -168,6 +169,7 @@ export default function ContactContent() {
                   <CheckCircle2 className="w-16 h-16 text-success mx-auto mb-4" />
                   <h3 className="text-xl font-bold text-text-primary mb-2">Message Sent! 🎉</h3>
                   <p className="text-text-secondary">Our team will contact you shortly.</p>
+                  <ContinueOnWhatsApp className="mx-auto max-w-xs" action="sent you a message" />
                   <button
                     onClick={() => setIsSubmitted(false)}
                     className="mt-4 text-primary font-semibold text-sm hover:underline"

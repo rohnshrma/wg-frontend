@@ -10,7 +10,9 @@ export const siteConfig = {
     phone: "+91 8766367815",
     phone2: "+91 9871257943",
     email: "webigeeksofficial@gmail.com",
-    whatsapp: "+918766367815",
+    // The WhatsApp Cloud API number, so chats land in the CRM's WhatsApp desk.
+    // (8766367815 is a personal number: calls only.)
+    whatsapp: "+917827607815",
     address:
       "M-18, Ground Floor, Old DLF Colony, Sector-14, Gurugram, Haryana",
     mapUrl: "https://maps.app.goo.gl/h2T6wqvd4njcGM2K7",
@@ -49,3 +51,7 @@ export const siteConfig = {
 } as const;
 
 export type SiteConfig = typeof siteConfig;
+
+/** wa.me link to the WhatsApp desk number, optionally with a pre-filled message. */
+export const whatsappLink = (text?: string): string =>
+  `https://wa.me/${siteConfig.contact.whatsapp.replace(/[^0-9]/g, "")}${text ? `?text=${encodeURIComponent(text)}` : ""}`;

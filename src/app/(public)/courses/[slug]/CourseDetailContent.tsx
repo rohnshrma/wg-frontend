@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
@@ -166,6 +167,7 @@ export default function CourseDetailContent({
                 <div className="text-center py-4">
                   <CheckCircle2 className="w-10 h-10 text-success mx-auto mb-2" />
                   <p className="font-bold text-sm">We&apos;ll contact you shortly!</p>
+                  <ContinueOnWhatsApp name={formData.name} course={course.title} action="sent an enquiry" />
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3">
