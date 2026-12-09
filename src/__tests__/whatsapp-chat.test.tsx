@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { createEvent, fireEvent, render, screen, within, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import api from "@/lib/api";
-import WhatsAppChatView from "@/components/crm/WhatsAppChatView";
+import WhatsAppChatView, { templatesForSource } from "@/components/crm/WhatsAppChatView";
 import type { WhatsAppThread } from "@/types/whatsapp";
 
 vi.mock("@/lib/api", () => ({
@@ -305,5 +305,34 @@ describe("WhatsApp chat view", () => {
     await screen.findByText(/window is closed/);
     await waitFor(() => expect(dropFiles([pdf])).toEqual({ overlay: false, prevented: true }));
     expect(screen.queryByText("dropped.pdf")).not.toBeInTheDocument();
+  });
+});
+
+describe("website enquiries in the chat view", () => {
+  const website = (body: string, name: string) => ({ name, body, params: [] });
+  const all = [
+    website("Hi {{1}}, your enquiry made on {{2}} via Justdial has been received.", "enquiry_received"),
+    website("Hi {{1}}, this is a follow-up on your enquiry made on {{2}} via Justdial.", "enquiry_followup"),
+    website("Hi {{1}}, your enquiry made on {{2}} via our website has been received.", "website_enquiry_generic"),
+  ];
+
+  it("a website lead is never offered a template that says 'via Justdial'", () => {
+    expect(templatesForSource(all, "website").map((t) => t.name)).toEqual(["website_enquiry_generic"]);
+  });
+
+  it("a Justdial lead is not offered the website template", () => {
+    expect(templatesForSource(all, "justdial").map((t) => t.name)).toEqual(["enquiry_received", "enquiry_followup"]);
+  });
+
+  it("if nothing fits, every template is still offered", () => {
+    expect(templatesForSource(all.slice(0, 2), "website")).toHaveLength(2);
+  });
+
+  it("no WhatsApp message from them yet: says we are waiting for their reply, not that the window closed", async () => {
+    currentId = "e1";
+    routeGet(thread({ window: { open: false, closesAt: null, lastInboundAt: null, optedOut: false } }));
+    render(<WhatsAppChatView />);
+    expect(await screen.findByText(/Waiting for Rahul to message you on WhatsApp/)).toBeInTheDocument();
+    expect(screen.queryByText(/window is closed/)).not.toBeInTheDocument();
   });
 });

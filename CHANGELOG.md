@@ -2,9 +2,19 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## Unreleased (2026-12-09) — website WhatsApp goes to the desk
+
+Pending PR #7 (`fix/website-whatsapp-to-desk`, `4d4fe15`), open, waiting for Rohan's OK to merge.
+
+- **Changed**: every WhatsApp button on the site now opens the CRM desk number (WhatsApp Cloud API) instead of a personal number, so website chats reach the desk. Call buttons are unchanged.
+- **New**: a "Continue on WhatsApp" button on the thank-you screen of all 10 public forms. It opens WhatsApp to the desk with a pre-typed message; once the lead sends it, staff can reply freely for 24 hours.
+- **Changed**: the chat view says "Waiting for <first name> to message you on WhatsApp…" when the lead has never written, and "window is closed" only when their last message is over 24 hours old.
+- **Fix**: the template form only offers templates that fit the lead's source. Website leads no longer get the "via Justdial" templates.
+- Tests: 7 new (`continue-on-whatsapp.test.tsx` 3, `whatsapp-chat.test.tsx` 4). Full suite passes.
+
 ## 2026-12-08 — AI Desk and response analytics (M4)
 
-Not merged yet: PR #6 (`feat/m4-ai-admin`), after backend PRs #7 and #8.
+Merged 2026-12-08 (PR #6, `303ce0c`).
 
 - **New**: `/admin/ai` ("AI Desk" in the sidebar): AI on/off switch, monthly ₹ limit with a spend bar, FAQ answers (add and delete), free demo slots in India time with who booked.
 - **New**: in the WhatsApp chat, an amber banner when the AI handed the chat to a person, with the reason and a "Hand back to AI" button (admins and the owning counsellor).

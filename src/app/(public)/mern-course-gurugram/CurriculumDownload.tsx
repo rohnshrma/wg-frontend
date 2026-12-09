@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Download, Loader2, X, CheckCircle2 } from "lucide-react";
 import { EMAIL_REGEX, MOBILE_REGEX, downloadCurriculum, submitLead } from "./submitLead";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 
 // Lead-gated syllabus download — the same pattern as the webigeeks.in Data
 // Analytics landing page (src/app/(ads)/lp/data-analytics-course/
@@ -129,6 +130,12 @@ export default function CurriculumDownload({
                     Click here
                   </button>
                 </p>
+                <ContinueOnWhatsApp
+                  name={form.name}
+                  course="the MERN Stack course"
+                  action="downloaded the curriculum"
+                  className="mb-4"
+                />
                 <button
                   type="button"
                   onClick={close}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { IconArrowRight, IconCheck, IconSpinner } from "./AppleIcons";
 import { EMAIL_REGEX, MOBILE_REGEX, downloadCurriculum, submitLead } from "./submitLead";
@@ -104,6 +105,7 @@ export default function HeroDemoForm() {
                 Click here
               </button>
             </p>
+            <ContinueOnWhatsApp name={form.name} course="the Data Analytics course" action="booked a demo" />
           </motion.div>
         ) : (
           <motion.form

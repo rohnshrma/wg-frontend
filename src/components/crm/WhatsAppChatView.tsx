@@ -327,6 +327,23 @@ function MessageBubble({ message, templates, enquiryId }: { message: WhatsAppMes
 
 // -------------------------------------------------------------- composer
 
+const firstName = (name: string) => (name || "").trim().split(/\s+/)[0] || "them";
+
+/**
+ * Only offer templates whose wording fits where the enquiry came from: three
+ * of the approved templates say "via Justdial", which is wrong for a website
+ * lead. Justdial leads don't get the website template. If filtering would
+ * leave nothing, show everything rather than an empty form.
+ */
+export const templatesForSource = (templates: TemplateChoice[], source?: string): TemplateChoice[] => {
+  const mentionsJustdial = (t: TemplateChoice) => /via justdial/i.test(t.body);
+  const fitting =
+    source === "justdial"
+      ? templates.filter((t) => !/via our website/i.test(t.body))
+      : templates.filter((t) => !mentionsJustdial(t));
+  return fitting.length ? fitting : templates;
+};
+
 function TemplateForm({
   templates,
   onSend,
@@ -527,13 +544,21 @@ function Composer({
       {templateMode ? (
         <>
           {!win.open && (
-            <p className="flex items-center gap-1.5 text-xs text-amber-700">
-              <Clock className="w-3.5 h-3.5" /> The 24-hour window is closed, so only an approved template can be sent.
+            <p className="flex items-start gap-1.5 text-xs text-amber-700">
+              <Clock className="w-3.5 h-3.5 mt-px shrink-0" />
+              {win.lastInboundAt ? (
+                <span>Their last WhatsApp message was over 24 hours ago, so the window is closed. Send a template; once they reply you can chat freely again.</span>
+              ) : (
+                <span>
+                  Waiting for {firstName(thread.enquiry.name)} to message you on WhatsApp. A form on the website doesn&apos;t count, so
+                  until they reply or tap &ldquo;Get details&rdquo; only approved templates can be sent. Then you can chat freely for 24 hours.
+                </span>
+              )}
             </p>
           )}
           <TemplateForm
             key={thread.enquiry._id}
-            templates={thread.templates}
+            templates={templatesForSource(thread.templates, thread.enquiry.source)}
             sending={sending}
             onSend={async (name, params) => {
               setSending(true);

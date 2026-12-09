@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   X,
@@ -138,6 +139,7 @@ export default function InquiryPopup() {
                       <p className="text-text-secondary text-sm">
                         Our team will call you within 30 minutes.
                       </p>
+                      <ContinueOnWhatsApp name={formData.name} course={formData.courseInterested} action="sent an enquiry" />
                     </div>
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-3">

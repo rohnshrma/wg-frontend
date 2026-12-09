@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
+import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Gift, ArrowRight, Phone, User } from "lucide-react";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
@@ -106,6 +107,7 @@ export default function ExitIntentPopup() {
                       <p className="text-sm text-text-secondary">
                         We&apos;ll call you shortly for your free session.
                       </p>
+                      <ContinueOnWhatsApp name={formData.name} action="asked for a free session" />
                     </div>
                   ) : (
                     <>

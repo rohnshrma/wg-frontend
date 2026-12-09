@@ -10,7 +10,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { siteConfig, whatsappLink } from "@/config/site";
 import { getLocationPageContent } from "@/data/locationPages";
 import { pageMetadata } from "@/lib/seo";
 import { faqPageSchema } from "@/lib/schema";
@@ -47,8 +47,7 @@ import {
 } from "./mern-content";
 
 const content = getLocationPageContent("mern-stack-development")!;
-const WHATSAPP_URL =
-  "https://wa.me/918766367815?text=Hi%2C%20I%20want%20details%20about%20the%20MERN%20Stack%20course";
+const WHATSAPP_URL = whatsappLink("Hi, I want details about the MERN Stack course");
 
 const baseMeta = pageMetadata({
   title: content.metaTitle,
