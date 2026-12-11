@@ -2,9 +2,18 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
-## Unreleased (2026-12-09) — phone notifications for new WhatsApp messages
+## Unreleased (2026-12-11) — WhatsApp chats from numbers not in the CRM
 
-Pending PR #8 (`feat/push-notifications`, `b135282`), open. Needs backend PR #9 merged first.
+Pending PR #9 (`fix/whatsapp-unlinked-chats`, `ed596fc`), open. Needs backend PR #10 merged first.
+
+- **New**: "Not in the CRM" list under the WhatsApp inbox, for chats from numbers that aren't enquiries yet.
+- **New**: opening one shows the messages, WhatsApp's reason when a message couldn't be shown, a call button, and a reply box (within 24 hours of their last message).
+- **Fixed**: notifications for these chats open the chat directly.
+- Tests: 5 new. 89/89.
+
+## 2026-12-09 — phone notifications for new WhatsApp messages
+
+Merged and live 2026-12-09 (PR #8, `feat/push-notifications`, `main` `caa7d99`).
 
 - **New**: "Get notified of new messages" in the WhatsApp inbox header. After allowing notifications, staff get a phone or browser alert for every new message or reply; tapping it opens that chat. "Send a test" and "Turn off" buttons.
 - **New**: the CRM desk can be added to the Home screen. iPhone needs this for notifications (iOS 16.4 or later); the button explains it, and explains what to do if notifications are blocked.
