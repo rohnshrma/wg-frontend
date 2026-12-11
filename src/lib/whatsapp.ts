@@ -69,3 +69,47 @@ export const apiErrorMessage = (error: unknown, fallback: string): string => {
   const e = error as { response?: { data?: { message?: string; errors?: { message: string }[] } } };
   return e?.response?.data?.errors?.[0]?.message || e?.response?.data?.message || fallback;
 };
+
+// ---- chats from numbers with no enquiry (admins only) ----
+
+export interface UnlinkedChat {
+  waId: string;
+  profileName: string | null;
+  count: number;
+  lastAt: string;
+  lastPreview: string;
+  windowOpen: boolean;
+  optedOut: boolean;
+}
+
+export interface UnlinkedMessage {
+  _id: string;
+  direction: "inbound" | "outbound";
+  preview: string;
+  status: string;
+  messageType?: string;
+  deliveryStatus?: string;
+  error?: string;
+  createdAt: string;
+}
+
+export interface UnlinkedThread {
+  waId: string;
+  profileName: string | null;
+  window: { open: boolean; closesAt: string | null; lastInboundAt: string | null; optedOut: boolean };
+  messages: UnlinkedMessage[];
+}
+
+export const fetchUnlinkedChats = async (): Promise<UnlinkedChat[]> => {
+  const res = await api.get("/enquiries/whatsapp-unlinked");
+  return res.data.data.chats;
+};
+
+export const fetchUnlinkedThread = async (waId: string): Promise<UnlinkedThread> => {
+  const res = await api.get(`/enquiries/whatsapp-unlinked/${encodeURIComponent(waId)}`);
+  return res.data.data;
+};
+
+export const replyToUnlinked = async (waId: string, text: string): Promise<void> => {
+  await api.post(`/enquiries/whatsapp-unlinked/${encodeURIComponent(waId)}/reply`, { text });
+};
