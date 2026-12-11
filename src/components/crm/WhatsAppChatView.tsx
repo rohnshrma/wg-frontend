@@ -47,6 +47,7 @@ import {
 } from "@/lib/whatsapp";
 import { ATTACHMENT_ACCEPT, type AttachmentKind, formatFileSize, normaliseLink, prepareAttachment } from "@/lib/whatsappAttachment";
 import PushNotificationsToggle from "./PushNotificationsToggle";
+import { UnlinkedChatList, UnlinkedThreadPane } from "./UnlinkedChats";
 
 const LIST_POLL_MS = 20000;
 const THREAD_POLL_MS = 10000;
@@ -100,6 +101,7 @@ function ChatList({
   onUnreadOnly,
   loading,
   error,
+  extra,
 }: {
   chats: WhatsAppChatSummary[];
   selectedId: string | null;
@@ -110,6 +112,7 @@ function ChatList({
   onUnreadOnly: (v: boolean) => void;
   loading: boolean;
   error: string | null;
+  extra?: React.ReactNode;
 }) {
   return (
     <div className="flex flex-col min-h-0 h-full">
@@ -214,6 +217,7 @@ function ChatList({
             );
           })}
         </ul>
+        {extra}
       </div>
     </div>
   );
@@ -935,6 +939,8 @@ export default function WhatsAppChatView() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const selectedId = searchParams.get("id");
+  // ?wa=<number>: a chat from a number that isn't in the CRM.
+  const selectedWa = selectedId ? null : searchParams.get("wa");
 
   const [chats, setChats] = useState<WhatsAppChatSummary[]>([]);
   const [search, setSearch] = useState("");
@@ -966,8 +972,9 @@ export default function WhatsAppChatView() {
   }, [loadList, search]);
 
   const select = (id: string) => router.push(`${pathname}?id=${id}`);
+  const selectWa = (waId: string) => router.push(`${pathname}?wa=${waId}`);
   const back = () => router.push(pathname);
-  const selected = selectedId;
+  const selected = selectedId || selectedWa;
 
   return (
     <div className="-m-4 lg:m-0 bg-white lg:rounded-2xl lg:border lg:border-border overflow-hidden h-[calc(100svh-4rem)] lg:h-[calc(100svh-7rem)] grid lg:grid-cols-[340px_1fr]">
@@ -982,11 +989,14 @@ export default function WhatsAppChatView() {
           onUnreadOnly={setUnreadOnly}
           loading={loading}
           error={error}
+          extra={unreadOnly || search.trim() ? null : <UnlinkedChatList selectedWa={selectedWa} onSelect={selectWa} />}
         />
       </div>
       <div className={cn("min-h-0 flex flex-col", selected ? "flex" : "hidden lg:flex")}>
-        {selected ? (
-          <ThreadPane key={selected} enquiryId={selected} onBack={back} onChanged={loadList} />
+        {selectedId ? (
+          <ThreadPane key={selectedId} enquiryId={selectedId} onBack={back} onChanged={loadList} />
+        ) : selectedWa ? (
+          <UnlinkedThreadPane key={selectedWa} waId={selectedWa} onBack={back} />
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center text-text-muted text-sm gap-2">
             <MessageCircle className="w-10 h-10 opacity-30" />
