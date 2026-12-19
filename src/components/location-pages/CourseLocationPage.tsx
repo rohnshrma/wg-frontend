@@ -143,6 +143,66 @@ export default async function CourseLocationPage({ content }: { content: Locatio
         </div>
       </section>
 
+      {/* Full syllabus, projects and careers — opt-in per page via
+          content.showSyllabus, so pages that don't set it render exactly as
+          before. Plain server-rendered markup (no accordion) so crawlers and
+          AI assistants read every module and topic. */}
+      {content.showSyllabus && course && course.curriculum.length > 0 && (
+        <section className="section-padding border-t border-border">
+          <div className="container-custom max-w-3xl">
+            <h2 className="heading-section text-text-primary mb-3">
+              {course.title} Syllabus — {course.curriculum.length} Modules
+            </h2>
+            <p className="text-text-secondary mb-8">
+              The same syllabus is taught at the Sector-14, Gurugram campus and in the online batches.
+            </p>
+            <ol className="space-y-4">
+              {course.curriculum.map((mod) => (
+                <li key={mod.moduleTitle} className="bg-white rounded-xl border border-border p-5">
+                  <h3 className="font-bold text-text-primary mb-3">{mod.moduleTitle}</h3>
+                  <ul className="list-disc pl-5 space-y-1 text-sm text-text-secondary">
+                    {mod.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+
+            {course.projects.length > 0 && (
+              <>
+                <h2 className="heading-section text-text-primary mt-14 mb-6">
+                  Projects You Build
+                </h2>
+                <div className="grid sm:grid-cols-2 gap-4">
+                  {course.projects.map((project) => (
+                    <div key={project.title} className="bg-white rounded-xl border border-border p-5">
+                      <h3 className="font-bold text-text-primary mb-2">{project.title}</h3>
+                      <p className="text-sm text-text-secondary leading-relaxed">{project.description}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {course.careerOpportunities.length > 0 && (
+              <>
+                <h2 className="heading-section text-text-primary mt-14 mb-6">
+                  Career Options After the Course
+                </h2>
+                <ul className="flex flex-wrap gap-2">
+                  {course.careerOpportunities.map((role) => (
+                    <li key={role} className="px-4 py-2 rounded-full bg-white border border-border text-sm text-text-primary">
+                      {role}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
       {/* Testimonials, if any real ones exist for this course */}
       {ratings.length > 0 && (
         <section className="section-padding bg-gray-50">

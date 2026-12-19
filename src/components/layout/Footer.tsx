@@ -32,7 +32,7 @@ const quickLinks = [
 // reliably follow site-wide to the course catalogue.
 const fallbackCourses = [
   { title: "Data Science", slug: "data-science" },
-  { title: "Data Analytics", slug: "data-analytics" },
+  { title: "Data Analytics", slug: "data-analytics-with-python" },
   { title: "Artificial Intelligence", slug: "artificial-intelligence" },
   { title: "MERN Stack", slug: "mern-stack-development" },
   { title: "Python Programming", slug: "python-programming" },

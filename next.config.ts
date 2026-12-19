@@ -54,6 +54,15 @@ const nextConfig: NextConfig = {
         destination: "https://webigeeks.com/:path*",
         permanent: true,
       },
+      // The Data Analytics course was renamed from /courses/data-analytics to
+      // /courses/data-analytics-with-python. Google still lists the old URL
+      // for "data analytics course in gurgaon" searches, and it was serving a
+      // "Page Not Found" screen, so send it (and its ranking) to the live page.
+      {
+        source: "/courses/data-analytics",
+        destination: "/courses/data-analytics-with-python",
+        permanent: true,
+      },
     ];
   },
 };

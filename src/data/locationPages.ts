@@ -21,6 +21,11 @@ export interface LocationPageContent {
   heroPitch: string;
   whyChooseUs: string[];
   localFaqs: { question: string; answer: string }[];
+  // Opt-in: render the course's full module-by-module syllabus, projects and
+  // career outcomes on the landing page itself (server-rendered, so search
+  // engines and AI assistants can read it) instead of only linking to the
+  // course page. Off by default so existing location pages are unchanged.
+  showSyllabus?: boolean;
 }
 
 export const locationPages: LocationPageContent[] = [
@@ -83,20 +88,28 @@ export const locationPages: LocationPageContent[] = [
     ],
   },
   {
-    courseSlug: "data-analytics",
+    // Must match the live course slug. The course was renamed from
+    // "data-analytics" to "data-analytics-with-python"; with the old slug the
+    // course lookup returned nothing, so this page silently lost its Course
+    // schema, quick facts, syllabus link and student reviews, and the course
+    // page lost its link back here.
+    courseSlug: "data-analytics-with-python",
     path: "/data-analytics-course-gurugram",
-    metaTitle: "Data Analytics Course in Gurugram | Excel to Power BI",
+    metaTitle: "Data Analytics Course in Gurugram | Excel, SQL, Python, Power BI",
     metaDescription:
-      "Data Analytics training at our Sector-14, Gurugram campus — Excel, SQL, Python, Power BI & Tableau. 6-7 months, offline or online, real business projects.",
+      "Data Analytics course at WebiGeeks, Sector-14, Gurugram: Excel, SQL, Python, Power BI & Tableau. 6-7 months, offline or online, 10 modules, 5 real projects. Free demo.",
     breadcrumbLabel: "Data Analytics Course in Gurugram",
     h1: "Data Analytics Course in Gurugram",
     heroPitch:
-      "A 6-7 month Data Analytics programme run from our Sector-14 campus that starts at Excel fundamentals and builds up through SQL, Python, Power BI, and Tableau — for people moving into data roles from a non-programming background as much as for career switchers who already code.",
+      "WebiGeeks runs a 6-7 month Data Analytics course from its Sector-14, Gurugram campus and online. You start at Excel fundamentals and build up through SQL, Python (Pandas, NumPy, Matplotlib, Seaborn), statistics, Power BI and Tableau, finishing with five portfolio projects. It suits people moving into data roles from a non-programming background as much as career switchers who already code.",
     whyChooseUs: [
       "Starts from Excel, not Python — built for people whose background is business, finance, or operations, not computer science, and who need the full analytics stack, not just one tool.",
       "Covers Power BI and Tableau inside the same programme, so you graduate able to actually build the dashboards analytics roles are hired to produce, not just describe them.",
-      "Offline at our Sector-14 campus or fully online, with the same instructors and real business case studies (retail, finance, healthcare, e-commerce) either way.",
-      "100% job assistance on top of the technical training: mock interviews, plus help with your LinkedIn and GitHub profiles.",
+      "SQL is taught properly, from table design and JOINs through subqueries, CTEs and window functions like ROW_NUMBER, RANK, LAG and LEAD — the queries data analyst interviews actually test.",
+      "Statistics is taught inside the course, not assumed: descriptive statistics, distributions, hypothesis testing, t-tests, chi-square and ANOVA with Python and SciPy.",
+      "Five portfolio projects, including retail, finance, healthcare and e-commerce case studies, published to GitHub with documented notebooks and dashboards.",
+      "Batches capped at 15 students, offline at our Sector-14 campus or fully online, with the same instructor and the same real business case studies either way.",
+      "100% job assistance on top of the technical training: mock interviews, plus help with your LinkedIn and GitHub profiles. It is assistance, not a job guarantee.",
     ],
     localFaqs: [
       {
@@ -109,7 +122,48 @@ export const locationPages: LocationPageContent[] = [
         answer:
           "Data Analytics focuses on extracting and communicating insight from existing data — Excel, SQL, Power BI, Tableau — and is a beginner-level course. Data Science goes further into building predictive models with Python, machine learning, and deep learning, and assumes some existing programming comfort.",
       },
+      {
+        question: "In what order are the tools taught?",
+        answer:
+          "Excel first, then SQL, then core Python, Pandas, exploratory analysis with Matplotlib, and NumPy, Seaborn and statistics. After a real-world projects module come Power BI, Tableau and finally MongoDB for NoSQL data. Each module builds on the one before it.",
+      },
+      {
+        question: "Do I need to be good at maths to learn data analytics?",
+        answer:
+          "No advanced maths is assumed. The statistics a data analyst uses — averages and spread, distributions, hypothesis tests and correlation — is taught inside the course, with Python doing the calculations.",
+      },
+      {
+        question: "Will I learn both Power BI and Tableau?",
+        answer:
+          "Yes. Power BI covers Power Query, star-schema data models, DAX measures and published dashboards, including AI visuals like Decomposition Tree and Key Influencers. Tableau covers multi-sheet dashboards, actions, parameters, LOD expressions and Story Points.",
+      },
+      {
+        question: "What projects will I build?",
+        answer:
+          "An end-to-end data analysis with an executive-ready report, business case studies in retail, finance, healthcare and e-commerce using SQL, Python and BI tools, a Power BI dashboard with DAX, a Tableau story, and a published GitHub portfolio of documented notebooks and dashboards.",
+      },
+      {
+        question: "Which jobs can I apply for after the course?",
+        answer:
+          "Typical roles are Data Analyst, Business Analyst, BI Developer, Analytics Consultant and Junior Data Scientist. We help with your resume, LinkedIn and GitHub profiles and run mock interviews, but we do not promise or guarantee a job.",
+      },
+      {
+        question: "Can working professionals join the Data Analytics course?",
+        answer:
+          "Yes. Batches run in the morning, afternoon and at weekends, and you can attend at the Sector-14 campus or fully online, so you can fit it around a job.",
+      },
+      {
+        question: "Can I do this Data Analytics course online from outside Gurugram?",
+        answer:
+          "Yes. The online batches follow the same curriculum with the same instructor, with recorded backups, so students across Delhi NCR, Haryana and the rest of India can join.",
+      },
+      {
+        question: "How do I get the fee details?",
+        answer:
+          "Our counsellor confirms the fee for your batch and mode. Book a free demo class, held on Saturdays and Sundays, and they will explain everything.",
+      },
     ],
+    showSyllabus: true,
   },
   {
     courseSlug: "power-bi",
