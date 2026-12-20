@@ -10,7 +10,7 @@ import { API_BASE_URL } from "@/lib/apiBaseUrl";
 
 // Routes that bring their own conversion UI and don't want the global
 // bottom-centre pill competing with it.
-const HIDDEN_ON: string[] = ["/mern-course-gurugram"];
+const HIDDEN_ON: string[] = ["/mern-course-gurugram", "/data-analytics-course-gurugram"];
 
 export default function StickyCallbackCTA() {
   const pathname = usePathname();

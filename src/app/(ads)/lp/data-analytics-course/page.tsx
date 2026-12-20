@@ -9,8 +9,11 @@ import { faqs } from "./faqs";
 // declared the original. webigeeks.in is the domain the ads point at.
 const CANONICAL_URL = "https://webigeeks.in";
 
-// Ad-traffic landing page for webigeeks.in — indexed (index/follow) so it
-// can also surface in organic search, not just paid clicks.
+// Ad-traffic landing page for webigeeks.in. Kept for future Google Ads only and
+// noindexed (2026-12-20): the indexable Data Analytics page is now
+// https://webigeeks.com/data-analytics-course-gurugram. Ads still work on a
+// noindex page. next.config.ts also sends X-Robots-Tag: noindex for every
+// webigeeks.in URL.
 export const metadata: Metadata = {
   // Overrides the root layout's `metadataBase` of webigeeks.com so relative
   // metadata URLs — the generated OG image in particular — resolve against
@@ -24,10 +27,11 @@ export const metadata: Metadata = {
   title: { absolute: "Data Analytics Course in Gurgaon — Free Demo | WebiGeeks" },
   description:
     "Master Data Analytics in 6-7 months — Excel, SQL, Python, Power BI & Tableau. Mentor-led training in Gurgaon or live online. Book a free demo.",
-  robots: { index: true, follow: true },
+  // Renders <meta name="robots" content="noindex">.
+  robots: "noindex",
   // Without this the page inherited the root layout's hardcoded
   // `canonical: "https://webigeeks.com"` and told Google it was a duplicate of
-  // the homepage — which quietly cancels the index/follow above.
+  // the homepage.
   alternates: { canonical: CANONICAL_URL },
   // Same inheritance problem: Next does not derive og:* from `title`, so this
   // page was sharing as "WebiGeeks — Coding Institute in Gurugram" with the

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { coursePath } from "@/lib/coursePath";
 import {
   Clock,
   MapPin,
@@ -134,7 +135,7 @@ export default async function CourseLocationPage({ content }: { content: Locatio
           {course && (
             <p className="text-text-secondary mt-8">
               Want the full syllabus — every module, project, and career outcome? See the complete{" "}
-              <Link href={`/courses/${course.slug}`} className="text-primary font-semibold hover:underline">
+              <Link href={coursePath(course.slug)} className="text-primary font-semibold hover:underline">
                 {course.title} course page
               </Link>
               .

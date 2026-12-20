@@ -24,6 +24,7 @@ const sourceLabels: Record<string, string> = {
   exit_intent: "Exit Intent",
   course_page: "Course Page",
   sticky_cta: "Sticky CTA",
+  data_analytics_page: "Data Analytics Page",
 };
 
 const statusBadgeClass: Record<Lead["status"], string> = {

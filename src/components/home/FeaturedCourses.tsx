@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { coursePath } from "@/lib/coursePath";
 import {
   Clock,
   ArrowRight,
@@ -102,7 +103,7 @@ export default function FeaturedCourses({ courses }: { courses: Course[] }) {
                 {/* Actions */}
                 <div className="flex items-center gap-3">
                   <Link
-                    href={`/courses/${course.slug}`}
+                    href={coursePath(course.slug)}
                     className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-lg border border-primary/20 text-primary text-sm font-semibold hover:bg-primary-50 transition-colors"
                   >
                     <BookOpen className="w-4 h-4" />

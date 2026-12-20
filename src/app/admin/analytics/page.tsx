@@ -33,6 +33,7 @@ const sourceLabels: Record<string, string> = {
   course_page: "Course Page",
   book_demo: "Book Demo",
   sticky_cta: "Sticky CTA",
+  data_analytics_page: "Data Analytics Page",
 };
 
 const statusColors: Record<string, string> = {

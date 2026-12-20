@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { coursePath } from "@/lib/coursePath";
 import Image from "next/image";
 import {
   Phone,
@@ -148,7 +149,7 @@ export default function Footer({
               {courses.map((course) => (
                 <li key={course.slug}>
                   <Link
-                    href={`/courses/${course.slug}`}
+                    href={coursePath(course.slug)}
                     className="text-sm text-white/50 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"
                   >
                     <ArrowRight className="w-3 h-3" />
