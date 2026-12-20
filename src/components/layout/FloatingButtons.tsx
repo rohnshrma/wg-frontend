@@ -3,9 +3,16 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, Phone, X, ChevronUp } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 
+// Routes with their own floating WhatsApp button and sticky CTA (the Data
+// Analytics page, copied from the webigeeks.in landing page). Showing these
+// too would stack two WhatsApp buttons and cover the page's sticky pill.
+const HIDDEN_ON: string[] = ["/data-analytics-course-gurugram"];
+
 export default function FloatingButtons() {
+  const pathname = usePathname();
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
@@ -26,6 +33,8 @@ export default function FloatingButtons() {
   )}?text=${encodeURIComponent(
     "Hi! I'm interested in your courses. Please share more details."
   )}`;
+
+  if (HIDDEN_ON.includes(pathname)) return null;
 
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col-reverse items-center gap-4">

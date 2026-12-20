@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { coursePath } from "@/lib/coursePath";
 import {
   Clock,
   ArrowRight,
@@ -176,7 +177,7 @@ export default function CoursesContent({ courses }: { courses: Course[] }) {
                         </p>
                       </div>
                       <Link
-                        href={`/courses/${course.slug}`}
+                        href={coursePath(course.slug)}
                         className="px-4 py-2.5 rounded-lg gradient-primary text-white text-sm font-semibold shadow-sm hover:shadow-glow transition-shadow flex items-center gap-1.5"
                       >
                         Details

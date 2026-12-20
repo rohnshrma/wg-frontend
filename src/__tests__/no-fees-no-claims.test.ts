@@ -8,6 +8,13 @@ import { join } from "node:path";
 const ROOTS = ["src/app/(public)", "src/app/(ads)", "src/components/home", "src/components/layout", "src/components/popups", "src/components/location-pages", "src/data", "src/config"];
 const BANNED = /₹\s?\d|\bLPA\b|\bEMI\b|100% (placement|practical)|placement (assistance|support)|guaranteed placement|limited (seats|time)|seats (remaining|available)|internship/i;
 
+// The one exception (owner, 2026-12-20): the Data Analytics page on webigeeks.com
+// shows its fee, ₹21,000 one-time or ₹23,000 in installments. Only those two
+// amounts, only in that page's folder. Any other fee anywhere still fails.
+const FEE_PAGE = join("src", "app", "(public)", "data-analytics-course-gurugram");
+const APPROVED_FEES = /₹\s?2[13],000/g;
+const allowed = (file: string, line: string) => (file.startsWith(FEE_PAGE) ? line.replace(APPROVED_FEES, "") : line);
+
 const walk = (dir: string): string[] =>
   readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
     e.isDirectory() ? walk(join(dir, e.name)) : /\.tsx?$/.test(e.name) ? [join(dir, e.name)] : []
@@ -18,7 +25,7 @@ describe("public pages", () => {
     const hits = ROOTS.flatMap(walk).flatMap((file) =>
       readFileSync(file, "utf8")
         .split("\n")
-        .flatMap((line, i) => (BANNED.test(line) && !/^\s*(\/\/|\*|\/\*)/.test(line) ? [`${file}:${i + 1} ${line.trim().slice(0, 120)}`] : []))
+        .flatMap((line, i) => (BANNED.test(allowed(file, line)) && !/^\s*(\/\/|\*|\/\*)/.test(line) ? [`${file}:${i + 1} ${line.trim().slice(0, 120)}`] : []))
     );
     expect(hits).toEqual([]);
   });

@@ -4,6 +4,7 @@ import { useState } from "react";
 import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { coursePath } from "@/lib/coursePath";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
 import {
   Clock,
@@ -337,7 +338,7 @@ export default function CourseDetailContent({
               {relatedCourses.map((rc) => (
                 <Link
                   key={rc.slug}
-                  href={`/courses/${rc.slug}`}
+                  href={coursePath(rc.slug)}
                   className="group p-5 rounded-xl border border-border bg-white card-hover"
                 >
                   <div className={`w-10 h-10 rounded-lg bg-gradient-to-r ${courseGradient(rc.slug)} flex items-center justify-center mb-3`}>

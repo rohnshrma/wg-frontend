@@ -3,6 +3,7 @@ import { getCourses } from "@/lib/courses";
 import { getBlogs } from "@/lib/blog";
 import { siteConfig } from "@/config/site";
 import { locationPages } from "@/data/locationPages";
+import { isDataAnalyticsSlug } from "@/lib/coursePath";
 
 const staticRoutes = [
   "",
@@ -37,7 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // DB-backed routes — use the real updatedAt so crawlers can trust this
   // field instead of every URL claiming to have changed on every build.
-  const courseEntries: MetadataRoute.Sitemap = courses.map((course) => ({
+  // Data Analytics is left out: its /courses URL 301s to
+  // /data-analytics-course-gurugram, which locationEntries above already lists.
+  const courseEntries: MetadataRoute.Sitemap = courses.filter((course) => !isDataAnalyticsSlug(course.slug)).map((course) => ({
     url: `${siteConfig.url}/courses/${course.slug}`,
     lastModified: course.updatedAt ? new Date(course.updatedAt) : new Date(),
     changeFrequency: "weekly",

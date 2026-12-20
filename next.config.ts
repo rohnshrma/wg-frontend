@@ -52,17 +52,44 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         has: [{ type: "host", value: "www.webigeeks.com" }],
         destination: "https://webigeeks.com/:path*",
-        permanent: true,
+        // 301 rather than Next's default 308 for `permanent: true`; both are
+        // permanent, 301 is the code SEO tools expect to see.
+        statusCode: 301,
       },
-      // The Data Analytics course was renamed from /courses/data-analytics to
-      // /courses/data-analytics-with-python. Google still lists the old URL
-      // for "data analytics course in gurgaon" searches, and it was serving a
-      // "Page Not Found" screen, so send it (and its ranking) to the live page.
+      // http:// -> https:// needs no rule here: Vercel redirects it at the
+      // edge (308) before this app runs (checked live, 2026-12-20).
+      //
+      // The Data Analytics course now lives at /data-analytics-course-gurugram
+      // (the page moved over from webigeeks.in). Both old course URLs go
+      // straight there in one hop: /courses/data-analytics (the original slug,
+      // still listed by Google) and /courses/data-analytics-with-python (its
+      // later rename). Internal links use coursePath() in src/lib/courses.ts.
       {
         source: "/courses/data-analytics",
-        destination: "/courses/data-analytics-with-python",
-        permanent: true,
+        destination: "/data-analytics-course-gurugram",
+        statusCode: 301,
       },
+      {
+        source: "/courses/data-analytics-with-python",
+        destination: "/data-analytics-course-gurugram",
+        statusCode: 301,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      // webigeeks.in is kept only for future Google Ads, so search engines must
+      // not index anything on it. Every URL on that host (its root shows the
+      // Data Analytics ad page; any other path would show a webigeeks.com page)
+      // gets X-Robots-Tag: noindex, which Google treats exactly like a
+      // <meta name="robots" content="noindex"> tag. The ad page itself also
+      // carries the meta tag (src/app/(ads)/lp/data-analytics-course/page.tsx).
+      // webigeeks.com is not matched.
+      ...["webigeeks.in", "www.webigeeks.in"].map((host) => ({
+        source: "/:path*",
+        has: [{ type: "host" as const, value: host }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
     ];
   },
 };
