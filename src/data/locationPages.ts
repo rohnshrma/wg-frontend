@@ -26,6 +26,10 @@ export interface LocationPageContent {
   // engines and AI assistants can read it) instead of only linking to the
   // course page. Off by default so existing location pages are unchanged.
   showSyllabus?: boolean;
+  // Optional in-body link to a broader programme page, so single-tool pages
+  // (Power BI, Excel, SQL...) pass relevance to the main page for that topic
+  // with a descriptive anchor, instead of only through the footer.
+  relatedProgramme?: { href: string; lead: string; anchor: string };
 }
 
 export const locationPages: LocationPageContent[] = [
@@ -61,6 +65,11 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "python-programming",
     path: "/python-course-gurugram",
+    relatedProgramme: {
+      href: "/data-analytics-course-gurugram",
+      lead: "Want to use Python for data analysis, alongside Excel, SQL and Power BI? See our",
+      anchor: "Data Analytics course in Gurugram",
+    },
     metaTitle: "Python Course in Gurugram | Beginner to Advanced Training",
     metaDescription:
       "Python course at our Sector-14, Gurugram campus — offline or online, 2-3 months, basics to OOP, web scraping and automation. Near Sikanderpur & HUDA City Centre metro.",
@@ -168,6 +177,11 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "power-bi",
     path: "/power-bi-training-gurugram",
+    relatedProgramme: {
+      href: "/data-analytics-course-gurugram",
+      lead: "Want Power BI as part of a complete analyst skill set, with Excel, SQL, Python and Tableau? See our full",
+      anchor: "Data Analytics course in Gurugram",
+    },
     metaTitle: "Power BI Training in Gurugram | Dashboards & DAX",
     metaDescription:
       "Power BI training at our Sector-14, Gurugram campus — DAX, data modeling, real dashboards, certification. 2 months, offline or online.",
@@ -197,6 +211,11 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "data-science",
     path: "/data-science-course-gurugram",
+    relatedProgramme: {
+      href: "/data-analytics-course-gurugram",
+      lead: "New to data and want a beginner-friendly start before Machine Learning? See our",
+      anchor: "Data Analytics course in Gurugram",
+    },
     metaTitle: "Data Science Course in Gurugram | ML & Deep Learning",
     metaDescription:
       "Data Science course at our Sector-14, Gurugram campus — Python, ML, Deep Learning, NLP, GenAI. 4 months, offline or online, production model deployment.",
@@ -255,6 +274,11 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "sql",
     path: "/sql-course-gurugram",
+    relatedProgramme: {
+      href: "/data-analytics-course-gurugram",
+      lead: "Want SQL as part of a complete analyst skill set, with Excel, Python, Power BI and Tableau? See our full",
+      anchor: "Data Analytics course in Gurugram",
+    },
     metaTitle: "SQL Course in Gurugram | Joins to Window Functions",
     metaDescription:
       "SQL training at our Sector-14, Gurugram campus — joins, subqueries, window functions, CTEs. 6 weeks, offline or online, 100+ practice problems.",
@@ -342,6 +366,11 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "ms-excel",
     path: "/ms-excel-course-gurugram",
+    relatedProgramme: {
+      href: "/data-analytics-course-gurugram",
+      lead: "Ready to go beyond Excel into SQL, Python, Power BI and Tableau? See our full",
+      anchor: "Data Analytics course in Gurugram",
+    },
     metaTitle: "MS Excel Course in Gurugram | Business Analysis",
     metaDescription:
       "MS Excel training in Gurugram or online — formulas, PivotTables, Power Query, DAX and dashboards, basic to advanced. 2 months.",

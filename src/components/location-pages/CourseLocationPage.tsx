@@ -141,6 +141,16 @@ export default async function CourseLocationPage({ content }: { content: Locatio
               .
             </p>
           )}
+
+          {content.relatedProgramme && (
+            <p className="text-text-secondary mt-4">
+              {content.relatedProgramme.lead}{" "}
+              <Link href={content.relatedProgramme.href} className="text-primary font-semibold hover:underline">
+                {content.relatedProgramme.anchor}
+              </Link>
+              .
+            </p>
+          )}
         </div>
       </section>
 

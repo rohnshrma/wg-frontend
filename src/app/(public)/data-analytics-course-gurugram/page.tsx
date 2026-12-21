@@ -63,6 +63,14 @@ function structuredData() {
         })),
       },
       {
+        "@type": "BreadcrumbList",
+        "@id": `${CANONICAL_URL}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://webigeeks.com/" },
+          { "@type": "ListItem", position: 2, name: "Data Analytics Course in Gurugram", item: CANONICAL_URL },
+        ],
+      },
+      {
         "@type": "Course",
         "@id": `${CANONICAL_URL}#course`,
         name: "Data Analytics Course in Gurugram",
