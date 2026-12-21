@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Save } from "lucide-react";
+import { AlertCircle, ListChecks, Save } from "lucide-react";
 import api from "@/lib/api";
 import DocumentUploadField from "@/components/forms/DocumentUploadField";
 import type { Course } from "@/types/course";
+import { formatOutline, parseOutline } from "@/lib/curriculumOutline";
 
 type CourseFormValues = {
   title: string;
@@ -20,6 +21,7 @@ type CourseFormValues = {
   isFeatured: boolean;
   isActive: boolean;
   displayOrder: string;
+  curriculum: string;
 };
 
 const toFormValues = (course?: Course | null): CourseFormValues => ({
@@ -35,6 +37,7 @@ const toFormValues = (course?: Course | null): CourseFormValues => ({
   isFeatured: course?.isFeatured ?? false,
   isActive: course?.isActive ?? true,
   displayOrder: course?.displayOrder?.toString() || "0",
+  curriculum: formatOutline(course?.curriculum),
 });
 
 export default function CourseForm({ course }: { course?: Course | null }) {
@@ -46,6 +49,9 @@ export default function CourseForm({ course }: { course?: Course | null }) {
   const update = <K extends keyof CourseFormValues>(key: K, value: CourseFormValues[K]) => {
     setValues((current) => ({ ...current, [key]: value }));
   };
+
+  const parsedCurriculum = parseOutline(values.curriculum);
+  const subtopicCount = parsedCurriculum.reduce((n, m) => n + m.topics.length, 0);
 
   const inputClass = "w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary";
 
@@ -67,6 +73,7 @@ export default function CourseForm({ course }: { course?: Course | null }) {
       isFeatured: values.isFeatured,
       isActive: values.isActive,
       displayOrder: Number(values.displayOrder) || 0,
+      curriculum: parsedCurriculum,
     };
 
     try {
@@ -160,8 +167,36 @@ export default function CourseForm({ course }: { course?: Course | null }) {
         </div>
       </div>
 
+      <div className="bg-white rounded-xl border border-border p-6 space-y-3">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-bold text-text-primary flex items-center gap-2">
+              <ListChecks className="w-4 h-4 text-primary" /> Curriculum
+            </h3>
+            <p className="text-xs text-text-muted mt-1">
+              Shown on the course page, and as the topic checklist in each enrolled student&apos;s dashboard.
+            </p>
+          </div>
+          <p className="text-xs font-semibold text-text-secondary whitespace-nowrap">
+            {parsedCurriculum.length} topics · {subtopicCount} subtopics
+          </p>
+        </div>
+        <textarea
+          rows={14}
+          value={values.curriculum}
+          onChange={(e) => update("curriculum", e.target.value)}
+          className={`${inputClass} font-mono text-[13px] leading-relaxed`}
+          placeholder={"Excel for Analysis\n- Formulas and functions\n- Pivot tables\n\nSQL\n- SELECT, WHERE, ORDER BY\n- Joins"}
+          spellCheck={false}
+        />
+        <p className="text-xs text-text-muted">
+          One topic per line. Put its subtopics under it, each starting with a dash (-). Leave a blank line between topics.
+          Renaming a subtopic clears that one tick for students who had already marked it done.
+        </p>
+      </div>
+
       <p className="text-xs text-text-muted">
-        Curriculum modules, projects, career opportunities, and FAQs aren&apos;t editable from this form yet — they can be updated directly via the seed script or a future dedicated editor.
+        Projects, career opportunities and FAQs aren&apos;t editable from this form yet.
       </p>
 
       <button type="submit" disabled={isSaving} className="px-6 py-3 rounded-xl gradient-primary text-white font-bold shadow-md hover:shadow-glow transition-all disabled:opacity-50 flex items-center gap-2">

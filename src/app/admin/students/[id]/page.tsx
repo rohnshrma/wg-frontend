@@ -37,6 +37,7 @@ import PauseAccountModal from "@/components/admin/PauseAccountModal";
 import ResumeAccountModal from "@/components/admin/ResumeAccountModal";
 import CancelAdmissionModal from "@/components/admin/CancelAdmissionModal";
 import StudentCommunications from "@/components/admin/StudentCommunications";
+import TopicChecklist from "@/components/dashboard/TopicChecklist";
 import type { Student } from "@/types/student";
 
 const statusClass: Record<Student["status"], string> = {
@@ -445,6 +446,8 @@ export default function AdminStudentDetailPage() {
           </div>
         </div>
       </div>
+
+      {student.courseId && <TopicChecklist studentId={student._id} />}
 
       <StudentCommunications key={student.updatedAt} studentId={student._id} />
 
