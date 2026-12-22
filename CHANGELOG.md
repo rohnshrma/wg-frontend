@@ -2,9 +2,38 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
-## Unreleased (2026-12-09) — phone notifications for new WhatsApp messages
+## 2026-12-22 — Student topic checklist
 
-Pending PR #8 (`feat/push-notifications`, `b135282`), open. Needs backend PR #9 merged first.
+Merged and live 2026-12-22: PR #11 (`feat/topic-checklist`, `main` `9411680`, Vercel production OK). Backend PR #12 (`main` `a69a936`) was deployed first.
+
+- **New**: Dashboard > My Course shows approved students their course curriculum as a checklist, with overall and per-topic progress. Ticks save straight away.
+- **New**: Admin > Students > a student shows the same checklist, read-only.
+- **New**: Admin > Courses > edit has a Curriculum box: paste the syllabus as topic lines with "- " subtopic lines. It also updates the curriculum on the public course page.
+- Tests: `curriculum-outline` (4) and `topic-checklist` (4).
+
+## 2026-12-20 — Data Analytics page moves from webigeeks.in to webigeeks.com
+
+Merged and live 2026-12-20: PR #10 (`seo/da-page-from-in`, `main` `1fe664c`, Vercel production OK, checked live). Backend PR #11 deployed first.
+
+- **Changed**: `/data-analytics-course-gurugram` is now the full webigeeks.in Data Analytics page (inside the site header and footer), replacing the shared location template. H1 "Data Analytics Course in Gurugram (Sector 14)", metro line "Near HUDA City Centre & Sikanderpur metro".
+- **New**: a fees card on that page: ₹21,000 one-time or ₹23,000 in installments. Owner-approved; the only page allowed to show fees.
+- **Changed**: forms on that page send leads to the CRM with course "Data Analytics" and source "Data Analytics Page" (shown under that name in admin leads and analytics).
+- **Changed**: `/courses/data-analytics` and `/courses/data-analytics-with-python` now 301 to the new page; course cards, footer, breadcrumbs and related links point straight at it; the sitemap drops the old URL. The www redirect is now a 301.
+- **Changed**: webigeeks.in is now hidden from Google (noindex tag on the ad page and a noindex header on every webigeeks.in URL), so only the .com page competes in search.
+- **Changed**: the floating WhatsApp/call buttons and the callback pill are hidden on the Data Analytics page (it has its own).
+- Tests: `no-fees-no-claims` allows only ₹21,000 and ₹23,000, only in the Data Analytics page folder. 84/84; build passes.
+
+## 2026-12-19 — Data Analytics Gurugram page fixed and expanded (`4431fd7`, live)
+- The /data-analytics-course-gurugram location page now points at the live course (`data-analytics-with-python`). The old slug found no course, so the page had lost its Course schema, quick facts, syllabus link and reviews.
+- Location pages can now show the full syllabus, projects and career options (opt-in per page; other pages unchanged).
+- Data Analytics FAQs and selling points written from the real syllabus.
+- 301 from the old /courses/data-analytics URL, which Google still listed and which showed "Page Not Found".
+- Footer fallback link fixed to the same course.
+- Superseded on 2026-12-20: the route now shows the page moved over from webigeeks.in, and both old course URLs 301 straight to it. The opt-in syllabus sections in CourseLocationPage stay available for other location pages.
+
+## 2026-12-09 — phone notifications for new WhatsApp messages
+
+Merged and live 2026-12-09 (PR #8, `feat/push-notifications`, `main` `caa7d99`).
 
 - **New**: "Get notified of new messages" in the WhatsApp inbox header. After allowing notifications, staff get a phone or browser alert for every new message or reply; tapping it opens that chat. "Send a test" and "Turn off" buttons.
 - **New**: the CRM desk can be added to the Home screen. iPhone needs this for notifications (iOS 16.4 or later); the button explains it, and explains what to do if notifications are blocked.
