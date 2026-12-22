@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { BookOpen, Clock, Monitor, GraduationCap, Info } from "lucide-react";
 import api from "@/lib/api";
 import { formatCurrency } from "@/lib/utils";
+import TopicChecklist from "@/components/dashboard/TopicChecklist";
 
 type EnrolledCourse = {
   title: string;
@@ -109,6 +110,9 @@ export default function CoursePage() {
           </div>
         )}
       </div>
+
+      {/* The checklist opens once the admission is approved (the API enforces this too). */}
+      {course && isApproved && <TopicChecklist />}
     </motion.div>
   );
 }
