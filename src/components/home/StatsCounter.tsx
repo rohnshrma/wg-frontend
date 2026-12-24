@@ -4,12 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { GraduationCap, BookOpen, Award } from "lucide-react";
 import { siteConfig } from "@/config/site";
-
-const stats = [
-  { icon: GraduationCap, value: siteConfig.stats.batchesCompleted, suffix: "+", label: "Batches Completed" },
-  { icon: BookOpen, value: siteConfig.stats.courses, suffix: "+", label: "Courses Offered" },
-  { icon: Award, value: siteConfig.stats.yearsExperience, suffix: "+", label: "Years Experience" },
-];
+import { useActiveCourseTitles } from "@/hooks/useActiveCourseTitles";
 
 function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
   const [count, setCount] = useState(0);
@@ -17,6 +12,11 @@ function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
   const hasAnimated = useRef(false);
 
   useEffect(() => {
+    // `value` can arrive late (the course count is fetched), so re-arm on
+    // every change — otherwise the counter stays stuck on the stale number.
+    hasAnimated.current = false;
+    let timer: ReturnType<typeof setInterval> | undefined;
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting && !hasAnimated.current) {
@@ -25,7 +25,7 @@ function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
           const steps = 60;
           const increment = value / steps;
           let current = 0;
-          const timer = setInterval(() => {
+          timer = setInterval(() => {
             current += increment;
             if (current >= value) {
               setCount(value);
@@ -40,7 +40,10 @@ function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
     );
 
     if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
+    };
   }, [value]);
 
   return (
@@ -52,6 +55,16 @@ function AnimatedNumber({ value, suffix }: { value: number; suffix: string }) {
 }
 
 export default function StatsCounter() {
+  // Courses Offered is derived from the real, live-fetched course count
+  // (see useActiveCourseTitles) rather than a hardcoded number that drifts
+  // as courses are added/removed via the admin CMS.
+  const courseTitles = useActiveCourseTitles();
+  const stats = [
+    { icon: GraduationCap, value: siteConfig.stats.batchesCompleted, suffix: "+", label: "Batches taught" },
+    { icon: BookOpen, value: courseTitles.length, suffix: "+", label: "Courses running" },
+    { icon: Award, value: siteConfig.stats.yearsExperience, suffix: "+", label: "Years teaching" },
+  ];
+
   return (
     <section className="py-16 gradient-primary relative overflow-hidden">
       <div className="absolute inset-0 opacity-10">

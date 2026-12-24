@@ -58,17 +58,18 @@ export default function Footer({
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
-                Ready to Book a Free Demo?
+                Sit in on a class before you pay for one.
               </h3>
               <p className="text-white/60 text-lg">
-                Book a free career counseling session with our experts.
+                The demo is free, and attending one doesn&apos;t enrol you in
+                anything.
               </p>
             </div>
             <Link
               href="/contact"
               className="group px-8 py-4 rounded-xl gradient-accent text-white font-bold text-base shadow-lg hover:shadow-glow-accent transition-all duration-300 flex items-center gap-2"
             >
-              Book Free Demo
+              Book a free demo
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>

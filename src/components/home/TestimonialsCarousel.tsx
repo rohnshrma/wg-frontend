@@ -38,14 +38,13 @@ export default function TestimonialsCarousel({ testimonials }: Props) {
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-success-light text-success text-sm font-semibold mb-4">
             <Award className="w-4 h-4" />
-            Success Stories
+            Reviews
           </span>
           <h2 className="heading-section text-text-primary mb-4">
-            What Our <span className="gradient-text">Students Say</span>
+            What our <span className="gradient-text">students say</span>
           </h2>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Real stories from real students who transformed their careers with
-            WebiGeeks.
+            Left on Google by people who finished a course here.
           </p>
         </motion.div>
 

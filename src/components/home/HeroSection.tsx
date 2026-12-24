@@ -15,8 +15,9 @@ import {
   MessageSquare,
 } from "lucide-react";
 import Link from "next/link";
-import { siteConfig } from "@/config/site";
 import dynamic from "next/dynamic";
+import { siteConfig } from "@/config/site";
+import { useActiveCourseTitles } from "@/hooks/useActiveCourseTitles";
 // three.js + @react-three/fiber are large — code-split out of the initial
 // bundle instead of a static import, since this rendered on every page.
 const Hero3DBackground = dynamic(() => import("@/components/three/Hero3DBackground"), { ssr: false });
@@ -33,6 +34,7 @@ const techBadges = [
 ];
 
 export default function HeroSection() {
+  const courseTitles = useActiveCourseTitles();
   const [formData, setFormData] = useState({
     name: "",
     phone: "",
@@ -105,22 +107,25 @@ export default function HeroSection() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-white/90 text-sm font-medium mb-6"
             >
               <Sparkles className="w-4 h-4 text-accent" />
-              <span>Your AI Skill Partner</span>
+              <span>
+                {siteConfig.stats.batchesCompleted}+ batches · Sector-14,
+                Gurugram
+              </span>
               <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
             </motion.div>
 
-            {/* Headline */}
+            {/* Headline. Outcome first, then the number that makes it
+                believable — a course-description headline ("our MERN stack
+                programme") tells the reader nothing they can't guess. */}
             <h1 className="text-4xl md:text-5xl lg:text-[56px] font-extrabold text-white leading-[1.1] mb-6">
-              Become{" "}
+              Learn to build real
+              <br />
+              software, in a class of{" "}
               <span className="relative">
                 <span className="relative z-10 bg-gradient-to-r from-accent to-accent-warm bg-clip-text text-transparent">
-                  Industry Ready
+                  fifteen
                 </span>
               </span>
-              <br />
-              With AI Integrated
-              <br />
-              Courses
             </h1>
 
             {/* Direct-answer sentence — plain-language entity statement for AI
@@ -134,10 +139,12 @@ export default function HeroSection() {
               professionals and career switchers.
             </p>
 
-            {/* Subheading */}
+            {/* Subheading: the sub-line's job is to name the reader, say where
+                this happens, and answer the first objection. */}
             <p className="text-lg text-white/60 mb-8 max-w-lg leading-relaxed">
-              100% practical training with real-world projects, internship
-              assistance, and dedicated career guidance.
+              Classes run at our Gurugram campus or online, with the same
+              trainers either way. We cap every batch at fifteen, so you can
+              stop the trainer mid-sentence and get an answer.
             </p>
 
             {/* Tech badges */}
@@ -161,7 +168,7 @@ export default function HeroSection() {
                 href="/contact"
                 className="group px-7 py-3.5 rounded-xl gradient-accent text-white font-bold text-base shadow-lg hover:shadow-glow-accent transition-all duration-300 flex items-center gap-2"
               >
-                Book Free Demo
+                Book a free demo
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
@@ -169,15 +176,18 @@ export default function HeroSection() {
                 className="group px-7 py-3.5 rounded-xl glass text-white font-semibold text-base hover:bg-white/15 transition-all flex items-center gap-2"
               >
                 <BookOpen className="w-5 h-5" />
-                Explore Courses
+                See the courses
               </Link>
             </div>
 
             {/* Trust indicators */}
             <div className="flex items-center gap-6 mt-10 pt-8 border-t border-white/10">
               {[
-                { value: "100+", label: "Batches Completed" },
-                { value: "4.8", label: "Student Rating" },
+                // "100+ batches" is already in the badge above and again in
+                // the stats band directly below the fold — three times on one
+                // screen read as padding.
+                { value: "4.8", label: "Student rating" },
+                { value: "15", label: "Students per batch" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="text-2xl font-bold text-white">{stat.value}</p>
@@ -206,10 +216,10 @@ export default function HeroSection() {
                   </div>
                   <div>
                     <h2 className="text-lg font-bold text-text-primary">
-                      Get Free Career Counseling
+                      Not sure which course fits?
                     </h2>
                     <p className="text-sm text-text-muted">
-                      We&apos;ll call you back within 30 minutes
+                      Leave your number. We call back within 30 minutes.
                     </p>
                   </div>
                 </div>
@@ -224,11 +234,11 @@ export default function HeroSection() {
                       <CheckCircle2 className="w-8 h-8 text-success" />
                     </div>
                     <h3 className="text-xl font-bold text-text-primary mb-2">
-                      Thank You! 🎉
+                      Got it.
                     </h3>
                     <p className="text-text-secondary">
-                      We&apos;ve received your inquiry. Our team will contact
-                      you shortly.
+                      We&apos;ll call you on the number you left, within 30
+                      minutes.
                     </p>
                   </motion.div>
                 ) : (
@@ -295,7 +305,7 @@ export default function HeroSection() {
                       className="w-full px-4 py-3 rounded-lg border border-border bg-background text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all appearance-none cursor-pointer"
                     >
                       <option value="">Select Course</option>
-                      {siteConfig.courses.map((course) => (
+                      {courseTitles.map((course) => (
                         <option key={course} value={course}>
                           {course}
                         </option>

@@ -1,8 +1,11 @@
 import HeroSection from "@/components/home/HeroSection";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
 import StatsCounter from "@/components/home/StatsCounter";
+import WhoItsFor from "@/components/home/WhoItsFor";
 import FeaturedCourses from "@/components/home/FeaturedCourses";
+import HowItWorks from "@/components/home/HowItWorks";
+import WhyChooseUs from "@/components/home/WhyChooseUs";
 import TestimonialsCarousel from "@/components/home/TestimonialsCarousel";
+import NextSteps from "@/components/home/NextSteps";
 import HomeFAQ from "@/components/home/HomeFAQ";
 import InquiryPopup from "@/components/popups/InquiryPopup";
 import ExitIntentPopup from "@/components/popups/ExitIntentPopup";
@@ -26,10 +29,20 @@ export default async function HomePage() {
   return (
     <>
       <HeroSection />
-      <WhyChooseUs />
+      {/* Section order follows the sequence a prospective student actually
+          decides in: is this relevant to me, is it real, what will I learn,
+          how are the hours spent, why here, who says so, what happens if I
+          fill the form in. Social proof appears twice (the stats band under
+          the hero, testimonials before the close) because drop-off happens
+          at each decision point, not just the first. The page closes on the
+          Footer's own CTA banner rather than a homepage-specific one. */}
       <StatsCounter />
+      <WhoItsFor />
       <FeaturedCourses courses={featuredCourses} />
+      <HowItWorks />
+      <WhyChooseUs />
       <TestimonialsCarousel testimonials={testimonials} />
+      <NextSteps />
       <HomeFAQ />
       <InquiryPopup />
       <ExitIntentPopup />

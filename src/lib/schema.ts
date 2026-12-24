@@ -20,6 +20,10 @@ export const organizationSchema = {
   logo: `${siteConfig.url}/images/logo.png`,
   image: `${siteConfig.url}/opengraph-image`,
   description: siteConfig.description,
+  // Matches the founding date already published twice on /about
+  // ("Founded in 2023 in Sector-14, Gurugram") — mirrored here, not a new
+  // claim being introduced via schema.
+  foundingDate: "2023",
   telephone: siteConfig.contact.phone.replace(/\s+/g, ""),
   email: siteConfig.contact.email,
   address: {
@@ -41,6 +45,21 @@ export const organizationSchema = {
     siteConfig.social.linkedin,
     siteConfig.social.youtube,
   ],
+} as const;
+
+// A distinct entity from Organization: WebSite describes the site itself
+// (its own @id, url, name), referencing Organization as its publisher
+// rather than duplicating the org's fields. No SearchAction — the site has
+// no working search feature, and adding one just to claim the property
+// would be exactly the "schema that doesn't match visible content" pattern
+// to avoid.
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  url: siteConfig.url,
+  name: siteConfig.name,
+  publisher: { "@id": `${siteConfig.url}/#organization` },
 } as const;
 
 // Course schema for a course detail page. Reused as-is by future location

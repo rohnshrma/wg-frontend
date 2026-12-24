@@ -14,8 +14,10 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
+import { useActiveCourseTitles } from "@/hooks/useActiveCourseTitles";
 
 export default function InquiryPopup() {
+  const courseTitles = useActiveCourseTitles();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -118,10 +120,10 @@ export default function InquiryPopup() {
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-white">
-                        Free Career Counseling
+                        Which course, though?
                       </h3>
                       <p className="text-white/70 text-sm">
-                        Get expert guidance — 100% Free
+                        Leave your number and we&apos;ll talk it through.
                       </p>
                     </div>
                   </div>
@@ -133,10 +135,10 @@ export default function InquiryPopup() {
                     <div className="text-center py-6">
                       <CheckCircle2 className="w-14 h-14 text-success mx-auto mb-3" />
                       <h4 className="text-lg font-bold text-text-primary mb-1">
-                        Thank You! 🎉
+                        Got it.
                       </h4>
                       <p className="text-text-secondary text-sm">
-                        Our team will call you within 30 minutes.
+                        We&apos;ll call you within 30 minutes.
                       </p>
                     </div>
                   ) : (
@@ -196,7 +198,7 @@ export default function InquiryPopup() {
                         className="w-full px-4 py-2.5 rounded-lg border border-border text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary appearance-none"
                       >
                         <option value="">Select Course</option>
-                        {siteConfig.courses.map((c) => (
+                        {courseTitles.map((c) => (
                           <option key={c} value={c}>
                             {c}
                           </option>
@@ -217,7 +219,7 @@ export default function InquiryPopup() {
                         ) : (
                           <>
                             <Send className="w-4 h-4" />
-                            Get Free Counseling
+                            Call me back
                           </>
                         )}
                       </button>

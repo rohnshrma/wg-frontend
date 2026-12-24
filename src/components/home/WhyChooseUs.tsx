@@ -1,65 +1,49 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Award,
-  Code2,
-  Brain,
-  Briefcase,
-  Building2,
-  Monitor,
-  Clock,
-  Target,
-} from "lucide-react";
+import { Award, Monitor, Clock, Target, Users } from "lucide-react";
 
+// Five, not eight. The earlier grid repeated itself (career guidance and
+// internship assistance listed the same three services; "practical training",
+// "industry projects" and "AI curriculum" all said the course is hands-on),
+// and a padded list reads as padding. What a batch actually involves now
+// lives in HowItWorks; these are the things a visitor can't get elsewhere in
+// Gurugram at the same price.
 const features = [
   {
-    icon: Award,
-    title: "Personal Mentorship",
-    description: "Direct access to your trainer for personalised feedback and career guidance — not a call centre.",
+    icon: Users,
+    title: "Fifteen to a batch",
+    description:
+      "Small enough that the trainer knows where you are stuck before you put your hand up. We run more batches rather than bigger ones.",
     color: "from-primary to-primary-dark",
   },
   {
-    icon: Code2,
-    title: "100% Practical Training",
-    description: "Hands-on projects and real-world scenarios — no theory-only lectures.",
-    color: "from-secondary to-secondary-dark",
-  },
-  {
-    icon: Brain,
-    title: "AI Integrated Curriculum",
-    description: "AI tools are part of the coursework itself — not a bolted-on extra module.",
+    icon: Award,
+    title: "One trainer, reachable",
+    description:
+      "You get your trainer's number, and they are the person who answers. Nobody routes you to a support queue.",
     color: "from-accent to-accent-warm",
   },
   {
-    icon: Briefcase,
-    title: "Industry Projects",
-    description: "Work on live projects that build your portfolio and impress employers.",
-    color: "from-success to-emerald-600",
-  },
-  {
-    icon: Building2,
-    title: "Internship Assistance",
-    description: "Resume building, mock interviews, and direct introductions through our hiring network.",
-    color: "from-violet-500 to-purple-700",
-  },
-  {
     icon: Monitor,
-    title: "Online + Offline Classes",
-    description: "Choose your preferred mode — attend from anywhere or visit our campus.",
+    title: "Online or at the campus",
+    description:
+      "Same trainers, same curriculum, same recordings. Switch between the two mid-course if your schedule changes.",
     color: "from-sky-500 to-blue-600",
   },
   {
     icon: Clock,
-    title: "Flexible Timings",
-    description: "Morning, afternoon, and weekend batches to fit your schedule.",
-    color: "from-rose-500 to-pink-600",
+    title: "Batches that fit a working week",
+    description:
+      "Morning, afternoon and weekend slots. Tell us your hours on the demo call and we will tell you which batches are open.",
+    color: "from-secondary to-secondary-dark",
   },
   {
     icon: Target,
-    title: "Career Guidance",
-    description: "Resume building, mock interviews, and job-search strategy sessions.",
-    color: "from-amber-500 to-orange-600",
+    title: "Help with the job hunt",
+    description:
+      "Resume review, mock interviews, LinkedIn, and introductions to the companies we already know. We do not promise a placement.",
+    color: "from-success to-emerald-600",
   },
 ];
 
@@ -97,16 +81,12 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary-50 text-primary text-sm font-semibold mb-4">
-            <Award className="w-4 h-4" />
-            Why Choose Us
-          </span>
           <h2 className="heading-section text-text-primary mb-4">
-            What Makes WebiGeeks{" "}
-            <span className="gradient-text">Different?</span>
+            Why students pick{" "}
+            <span className="gradient-text">WebiGeeks</span>
           </h2>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            Here&apos;s what actually makes the difference for our students.
+            Five things we get asked about on almost every demo call.
           </p>
         </motion.div>
 
@@ -116,7 +96,7 @@ export default function WhyChooseUs() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
         >
           {features.map((feature) => (
             <motion.div

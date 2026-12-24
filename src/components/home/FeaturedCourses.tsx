@@ -36,18 +36,22 @@ export default function FeaturedCourses({ courses }: { courses: Course[] }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
+          // Without an explicit transition this header stayed at opacity 0 —
+          // the heading never appeared on the page at all. Every other
+          // section header on the homepage passes one.
+          transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-light text-accent text-sm font-semibold mb-4">
             <Sparkles className="w-4 h-4" />
-            Industry-Ready Courses
+            What we teach
           </span>
           <h2 className="heading-section text-text-primary mb-4">
-            Our <span className="gradient-text">Featured Courses</span>
+            Courses running <span className="gradient-text">right now</span>
           </h2>
           <p className="text-text-secondary text-lg max-w-2xl mx-auto">
-            AI-integrated curriculum designed with industry experts. Each course
-            includes real-world projects and career support.
+            Every course is built around projects you finish and keep. AI tools
+            are part of the coursework, not a module bolted on at the end.
           </p>
         </motion.div>
 
