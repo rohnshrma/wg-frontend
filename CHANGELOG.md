@@ -2,12 +2,21 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## 2026-12-22 — Topic checklist: the admin ticks topics, students see progress
+
+Not live: committed locally on `feat/admin-marks-checklist` (`6d3b350`), awaiting Rohan's OK. Needs the backend change (`8363d17`) live first.
+
+- **Changed**: Admin > Students > a student now has checkboxes; the admin ticks each subtopic as the student completes it.
+- **Changed**: Dashboard > My Course shows "Your progress" with check marks only, no checkboxes, and says "Your trainer ticks each topic off as you complete it."
+- **Changed**: the course editor's Curriculum help text matches the new model.
+- Tests: vitest 92/92.
+
 ## 2026-12-22 — Student topic checklist
 
-Merged and live 2026-12-22: PR #11 (`feat/topic-checklist`, `main` `9411680`, Vercel production OK). Backend PR #12 (`main` `a69a936`) was deployed first.
+Merged and live 2026-12-22: PR #11 (`feat/topic-checklist`, `main` `9411680`, Vercel production OK). Backend PR #12 (`main` `a69a936`) was deployed first. Changed the same day so the admin ticks instead (entry above).
 
-- **New**: Dashboard > My Course shows approved students their course curriculum as a checklist, with overall and per-topic progress. Ticks save straight away.
-- **New**: Admin > Students > a student shows the same checklist, read-only.
+- **New**: Dashboard > My Course shows approved students their course curriculum as a checklist, with overall and per-topic progress. As shipped, students ticked; after `6d3b350` it is read-only for students.
+- **New**: Admin > Students > a student shows the same checklist (read-only as shipped; the admin ticks after `6d3b350`).
 - **New**: Admin > Courses > edit has a Curriculum box: paste the syllabus as topic lines with "- " subtopic lines. It also updates the curriculum on the public course page.
 - Tests: `curriculum-outline` (4) and `topic-checklist` (4).
 
