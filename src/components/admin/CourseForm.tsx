@@ -174,7 +174,7 @@ export default function CourseForm({ course }: { course?: Course | null }) {
               <ListChecks className="w-4 h-4 text-primary" /> Curriculum
             </h3>
             <p className="text-xs text-text-muted mt-1">
-              Shown on the course page, and as the topic checklist in each enrolled student&apos;s dashboard.
+              Shown on the course page, and as the topic list you tick off for each student (Admin &gt; Students).
             </p>
           </div>
           <p className="text-xs font-semibold text-text-secondary whitespace-nowrap">

@@ -111,7 +111,7 @@ export default function CoursePage() {
         )}
       </div>
 
-      {/* The checklist opens once the admission is approved (the API enforces this too). */}
+      {/* Read-only progress, ticked off by the admin. Shows once the admission is approved (the API enforces this too). */}
       {course && isApproved && <TopicChecklist />}
     </motion.div>
   );
