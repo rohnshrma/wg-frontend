@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, ListChecks, Save } from "lucide-react";
+import { AlertCircle, FileUp, ListChecks, Save, Undo2 } from "lucide-react";
 import api from "@/lib/api";
 import DocumentUploadField from "@/components/forms/DocumentUploadField";
 import type { Course } from "@/types/course";
@@ -45,9 +45,54 @@ export default function CourseForm({ course }: { course?: Course | null }) {
   const [values, setValues] = useState<CourseFormValues>(toFormValues(course));
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+  // Curriculum PDF import: read in the browser, shown in the box for checking before Save.
+  const pdfInput = useRef<HTMLInputElement>(null);
+  const [isReadingPdf, setIsReadingPdf] = useState(false);
+  const [pdfNote, setPdfNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const [curriculumBeforePdf, setCurriculumBeforePdf] = useState<string | null>(null);
 
   const update = <K extends keyof CourseFormValues>(key: K, value: CourseFormValues[K]) => {
     setValues((current) => ({ ...current, [key]: value }));
+  };
+
+  const readCurriculumPdf = async (file: File) => {
+    setPdfNote(null);
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      setPdfNote({ ok: false, text: "That isn't a PDF. Choose the curriculum PDF file." });
+      return;
+    }
+    setIsReadingPdf(true);
+    try {
+      // Loaded only when used, so the PDF reader isn't part of every admin page.
+      const { extractCurriculumFromPdf } = await import("@/lib/curriculumPdf");
+      const modules = await extractCurriculumFromPdf(file);
+      const subtopics = modules.reduce((n, m) => n + m.topics.length, 0);
+      if (modules.length === 0 || subtopics === 0) {
+        setPdfNote({
+          ok: false,
+          text: "Couldn't find topics in that PDF. If it's a scanned image there's no text to read; type or paste the topics instead.",
+        });
+        return;
+      }
+      setCurriculumBeforePdf(values.curriculum);
+      update("curriculum", formatOutline(modules));
+      setPdfNote({
+        ok: true,
+        text: `Read ${modules.length} topics and ${subtopics} subtopics from ${file.name}. Check them below, fix anything that's off, then save the course.`,
+      });
+    } catch {
+      setPdfNote({ ok: false, text: "Couldn't read that PDF. It may be damaged or password-protected." });
+    } finally {
+      setIsReadingPdf(false);
+      if (pdfInput.current) pdfInput.current.value = "";
+    }
+  };
+
+  const undoPdf = () => {
+    if (curriculumBeforePdf === null) return;
+    update("curriculum", curriculumBeforePdf);
+    setCurriculumBeforePdf(null);
+    setPdfNote(null);
   };
 
   const parsedCurriculum = parseOutline(values.curriculum);
@@ -177,10 +222,47 @@ export default function CourseForm({ course }: { course?: Course | null }) {
               Shown on the course page, and as the topic list you tick off for each student (Admin &gt; Students).
             </p>
           </div>
-          <p className="text-xs font-semibold text-text-secondary whitespace-nowrap">
-            {parsedCurriculum.length} topics · {subtopicCount} subtopics
-          </p>
+          <div className="flex flex-col items-end gap-2 shrink-0">
+            <input
+              ref={pdfInput}
+              type="file"
+              accept="application/pdf,.pdf"
+              className="hidden"
+              onChange={(e) => e.target.files?.[0] && readCurriculumPdf(e.target.files[0])}
+            />
+            <button
+              type="button"
+              onClick={() => pdfInput.current?.click()}
+              disabled={isReadingPdf}
+              className="px-3 py-2 rounded-lg border border-primary/30 text-primary text-xs font-semibold hover:bg-primary-50 transition-colors disabled:opacity-50 flex items-center gap-1.5"
+            >
+              {isReadingPdf ? (
+                <span className="w-3.5 h-3.5 border-2 border-primary/30 border-t-primary rounded-full animate-spin" />
+              ) : (
+                <FileUp className="w-3.5 h-3.5" />
+              )}
+              {isReadingPdf ? "Reading PDF..." : "Read from PDF"}
+            </button>
+            <p className="text-xs font-semibold text-text-secondary whitespace-nowrap">
+              {parsedCurriculum.length} topics · {subtopicCount} subtopics
+            </p>
+          </div>
         </div>
+        {pdfNote && (
+          <div
+            role="status"
+            className={`flex items-start justify-between gap-3 px-3 py-2.5 rounded-lg text-xs ${
+              pdfNote.ok ? "bg-primary-50 text-text-secondary" : "bg-destructive-light text-destructive"
+            }`}
+          >
+            <span>{pdfNote.text}</span>
+            {pdfNote.ok && curriculumBeforePdf !== null && (
+              <button type="button" onClick={undoPdf} className="font-semibold text-primary hover:underline flex items-center gap-1 shrink-0">
+                <Undo2 className="w-3.5 h-3.5" /> Undo
+              </button>
+            )}
+          </div>
+        )}
         <textarea
           rows={14}
           value={values.curriculum}
@@ -190,7 +272,7 @@ export default function CourseForm({ course }: { course?: Course | null }) {
           spellCheck={false}
         />
         <p className="text-xs text-text-muted">
-          One topic per line. Put its subtopics under it, each starting with a dash (-). Leave a blank line between topics.
+          Upload the curriculum PDF with &quot;Read from PDF&quot;, or type the topics: one topic per line, its subtopics under it each starting with a dash (-), and a blank line between topics.
           Renaming a subtopic clears that one tick for students who had already marked it done.
         </p>
       </div>
