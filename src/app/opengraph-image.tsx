@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 // next/og (Satori + resvg, bundled with Next.js) — no external image asset
 // or sharp dependency needed, which fixes the previously-broken reference to
 // a /images/og-image.jpg file that never existed in the repo.
-export const alt = "WebiGeeks — Coding Institute in Gurugram";
+export const alt = "WebiGeeks — MERN Full Stack & Data Analytics Institute in Gurugram";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -49,17 +49,17 @@ export default async function Image() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
-              fontSize: 66,
+              fontSize: 58,
               fontWeight: 800,
               color: "#ffffff",
               lineHeight: 1.08,
               maxWidth: 900,
             }}
           >
-            Coding Institute in Gurugram
+            MERN Full Stack &amp; Data Analytics Institute in Gurugram
           </div>
           <div style={{ fontSize: 28, color: "rgba(255,255,255,0.82)", maxWidth: 820 }}>
-            MERN Stack · Python · Data Analytics · Power BI — offline &amp; online, 100% job assistance
+            Excel · SQL · Python · Power BI · React · Node — offline &amp; online, 100% job assistance
           </div>
         </div>
 

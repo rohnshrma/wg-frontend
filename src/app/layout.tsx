@@ -15,12 +15,14 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://webigeeks.com"),
   title: {
-    default: "WebiGeeks — Coding Institute in Gurugram | MERN & Python",
+    default: "WebiGeeks: MERN Full Stack & Data Analytics Institute, Gurugram",
     template: "%s | WebiGeeks Gurugram",
   },
   description:
-    "AI-integrated coding classes in Sector-14, Gurugram — MERN, Python, Data Analytics & Power BI. Offline and online batches, 100% job assistance.",
+    "MERN Full Stack and Data Analytics (Excel, SQL, Python, Power BI) courses in Sector-14, Gurugram. Offline and online batches, free demo, 100% job assistance.",
   keywords: [
+    "MERN full stack course Gurugram",
+    "data analytics institute Gurugram",
     "coding institute Gurgaon",
     "MERN course Gurugram",
     "python course Gurgaon",
@@ -39,18 +41,18 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://webigeeks.com",
-    siteName: "WebiGeeks — Coding Institute in Gurugram",
-    title: "WebiGeeks — Coding Institute in Gurugram",
+    siteName: "WebiGeeks",
+    title: "WebiGeeks: MERN Full Stack & Data Analytics Institute, Gurugram",
     description:
-      "Practical MERN, Python & Data Analytics training in Sector-14, Gurugram. Offline and online batches, with 100% job assistance.",
+      "MERN Full Stack and Data Analytics (Excel, SQL, Python, Power BI) courses in Sector-14, Gurugram. Offline and online batches, free demo, 100% job assistance.",
     // No `images` array here — the app/opengraph-image.tsx file convention
     // (next/og) auto-generates and wires this up; setting it manually here
     // too would create a conflicting/duplicate og:image tag.
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebiGeeks — Coding Institute in Gurugram",
-    description: "AI-Integrated MERN, Python & Data Analytics Courses in Sector-14, Gurugram",
+    title: "WebiGeeks: MERN Full Stack & Data Analytics Institute, Gurugram",
+    description: "MERN Full Stack and Data Analytics courses in Sector-14, Gurugram. Offline and online, free demo.",
   },
   robots: {
     index: true,
