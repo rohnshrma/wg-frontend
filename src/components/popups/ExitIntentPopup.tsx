@@ -5,6 +5,7 @@ import ContinueOnWhatsApp from "@/components/shared/ContinueOnWhatsApp";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Gift, ArrowRight, Phone, User } from "lucide-react";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
+import { trackLead } from "@/lib/analytics";
 
 export default function ExitIntentPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +32,7 @@ export default function ExitIntentPopup() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await fetch(
+      const res = await fetch(
         `${API_BASE_URL}/leads`,
         {
           method: "POST",
@@ -44,6 +45,7 @@ export default function ExitIntentPopup() {
           }),
         }
       );
+      if (res.ok) trackLead("exit_intent", "Free Career Counseling");
       setIsSubmitted(true);
       setTimeout(() => setIsOpen(false), 3000);
     } catch {

@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { trackLead } from "@/lib/analytics";
 
 declare global {
   interface Window {
@@ -65,6 +66,7 @@ export async function submitLead(payload: {
       };
     }
     reportContactConversion();
+    trackLead("ad_landing_page", "Data Analytics");
     return { ok: true };
   } catch {
     return { ok: false, error: `Network error — check your connection, or call us on ${CONTACT_PHONE}.` };

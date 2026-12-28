@@ -18,6 +18,7 @@ import {
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import dynamic from "next/dynamic";
+import { trackLead } from "@/lib/analytics";
 // three.js + @react-three/fiber are large — code-split out of the initial
 // bundle instead of a static import, since this rendered on every page.
 const Hero3DBackground = dynamic(() => import("@/components/three/Hero3DBackground"), { ssr: false });
@@ -59,6 +60,7 @@ export default function HeroSection() {
       );
 
       if (res.ok) {
+        trackLead("hero_form", formData.courseInterested);
         setIsSubmitted(true);
         setFormData({
           name: "",

@@ -28,6 +28,7 @@ import dynamic from "next/dynamic";
 import type { Course } from "@/types/course";
 import Breadcrumbs from "@/components/shared/Breadcrumbs";
 import { getLocationPageContent } from "@/data/locationPages";
+import { trackLead } from "@/lib/analytics";
 
 const Hero3DBackground = dynamic(() => import("@/components/three/Hero3DBackground"), { ssr: false });
 
@@ -75,6 +76,8 @@ export default function CourseDetailContent({
         );
         return;
       }
+      // The MERN course page is left untouched on purpose (owner's request).
+      if (!course.slug.includes("mern")) trackLead("course_page", course.title);
       setIsSubmitted(true);
     } catch {
       setError(`Network error — check your connection, or call us on ${siteConfig.contact.phone}.`);

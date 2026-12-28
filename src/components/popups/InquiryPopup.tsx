@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
+import { trackLead } from "@/lib/analytics";
 
 export default function InquiryPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,6 +71,7 @@ export default function InquiryPopup() {
         );
         return;
       }
+      trackLead("popup", formData.courseInterested);
       setIsSubmitted(true);
       setTimeout(() => {
         setIsOpen(false);

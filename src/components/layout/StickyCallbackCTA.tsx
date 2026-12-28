@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Phone, X, Send, User, Mail, CheckCircle2 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { API_BASE_URL } from "@/lib/apiBaseUrl";
+import { trackLead } from "@/lib/analytics";
 
 // Routes that bring their own conversion UI and don't want the global
 // bottom-centre pill competing with it.
@@ -50,6 +51,7 @@ export default function StickyCallbackCTA() {
         );
         return;
       }
+      trackLead("sticky_cta", formData.courseInterested);
       setIsSubmitted(true);
       setTimeout(() => {
         setIsOpen(false);

@@ -61,7 +61,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "python-programming",
     path: "/python-course-gurugram",
-    metaTitle: "Python Course in Gurugram | Beginner to Advanced Training",
+    metaTitle: "Python Course in Gurgaon (Gurugram) | Beginner to Advanced",
     metaDescription:
       "Python course at our Sector-14, Gurugram campus — offline or online, 2-3 months, basics to OOP, web scraping and automation. Near Sikanderpur & HUDA City Centre metro.",
     breadcrumbLabel: "Python Course in Gurugram",
@@ -95,7 +95,7 @@ export const locationPages: LocationPageContent[] = [
     // page lost its link back here.
     courseSlug: "data-analytics-with-python",
     path: "/data-analytics-course-gurugram",
-    metaTitle: "Data Analytics Course in Gurugram | Excel, SQL, Python, Power BI",
+    metaTitle: "Data Analytics Course in Gurgaon (Gurugram) | Excel, SQL, Python, Power BI",
     metaDescription:
       "Data Analytics course at WebiGeeks, Sector-14, Gurugram: Excel, SQL, Python, Power BI & Tableau. 6-7 months, offline or online, 10 modules, 5 real projects. Free demo.",
     breadcrumbLabel: "Data Analytics Course in Gurugram",
@@ -168,7 +168,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "power-bi",
     path: "/power-bi-training-gurugram",
-    metaTitle: "Power BI Training in Gurugram | Dashboards & DAX",
+    metaTitle: "Power BI Training in Gurgaon (Gurugram) | Dashboards & DAX",
     metaDescription:
       "Power BI training at our Sector-14, Gurugram campus — DAX, data modeling, real dashboards, certification. 2 months, offline or online.",
     breadcrumbLabel: "Power BI Training in Gurugram",
@@ -197,7 +197,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "data-science",
     path: "/data-science-course-gurugram",
-    metaTitle: "Data Science Course in Gurugram | ML & Deep Learning",
+    metaTitle: "Data Science Course in Gurgaon (Gurugram) | ML & Deep Learning",
     metaDescription:
       "Data Science course at our Sector-14, Gurugram campus — Python, ML, Deep Learning, NLP, GenAI. 4 months, offline or online, production model deployment.",
     breadcrumbLabel: "Data Science Course in Gurugram",
@@ -226,7 +226,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "artificial-intelligence",
     path: "/ai-course-gurugram",
-    metaTitle: "AI Course in Gurugram | Neural Networks to GenAI",
+    metaTitle: "AI Course in Gurgaon (Gurugram) | Neural Networks to GenAI",
     metaDescription:
       "Advanced Artificial Intelligence training at our Sector-14, Gurugram campus — Computer Vision, NLP, Transformers, Generative AI. 5 months, hybrid.",
     breadcrumbLabel: "AI Course in Gurugram",
@@ -255,7 +255,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "sql",
     path: "/sql-course-gurugram",
-    metaTitle: "SQL Course in Gurugram | Joins to Window Functions",
+    metaTitle: "SQL Course in Gurgaon (Gurugram) | Joins to Window Functions",
     metaDescription:
       "SQL training at our Sector-14, Gurugram campus — joins, subqueries, window functions, CTEs. 6 weeks, offline or online, 100+ practice problems.",
     breadcrumbLabel: "SQL Course in Gurugram",
@@ -284,7 +284,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "java-programming",
     path: "/java-course-gurugram",
-    metaTitle: "Java Course in Gurugram | Core to Advanced",
+    metaTitle: "Java Course in Gurgaon (Gurugram) | Core to Advanced",
     metaDescription:
       "Java programming course at our Sector-14, Gurugram campus or online — OOP, Collections, JDBC and Swing, with two projects. 3 months.",
     breadcrumbLabel: "Java Course in Gurugram",
@@ -313,7 +313,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "c-cpp-programming",
     path: "/c-cpp-course-gurugram",
-    metaTitle: "C / C++ Course in Gurugram | DSA Foundations",
+    metaTitle: "C / C++ Course in Gurgaon (Gurugram) | DSA Foundations",
     metaDescription:
       "C/C++ programming classes at our Sector-14, Gurugram campus or online — pointers, memory management, OOP and STL. 2 months.",
     breadcrumbLabel: "C / C++ Course in Gurugram",
@@ -342,7 +342,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "ms-excel",
     path: "/ms-excel-course-gurugram",
-    metaTitle: "MS Excel Course in Gurugram | Business Analysis",
+    metaTitle: "MS Excel Course in Gurgaon (Gurugram) | Business Analysis",
     metaDescription:
       "MS Excel training in Gurugram or online — formulas, PivotTables, Power Query, DAX and dashboards, basic to advanced. 2 months.",
     breadcrumbLabel: "MS Excel Course in Gurugram",
@@ -371,7 +371,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "react-js",
     path: "/react-course-gurugram",
-    metaTitle: "React JS Course in Gurugram | Modern Frontend",
+    metaTitle: "React JS Course in Gurgaon (Gurugram) | Modern Frontend",
     metaDescription:
       "React.js training at our Sector-14, Gurugram campus — hooks, Redux Toolkit, routing, real project builds. 6 weeks, offline or online.",
     breadcrumbLabel: "React JS Course in Gurugram",
@@ -400,7 +400,7 @@ export const locationPages: LocationPageContent[] = [
   {
     courseSlug: "typescript",
     path: "/typescript-course-gurugram",
-    metaTitle: "TypeScript Course in Gurugram | Type-Safe JavaScript",
+    metaTitle: "TypeScript Course in Gurgaon (Gurugram) | Type-Safe JavaScript",
     metaDescription:
       "TypeScript training at our Sector-14, Gurugram campus for JS developers — generics, interfaces, React & Node integration. 4 weeks, offline or online.",
     breadcrumbLabel: "TypeScript Course in Gurugram",
