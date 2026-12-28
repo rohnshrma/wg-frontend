@@ -76,8 +76,7 @@ export default function CourseDetailContent({
         );
         return;
       }
-      // The MERN course page is left untouched on purpose (owner's request).
-      if (!course.slug.includes("mern")) trackLead("course_page", course.title);
+      trackLead("course_page", course.title);
       setIsSubmitted(true);
     } catch {
       setError(`Network error — check your connection, or call us on ${siteConfig.contact.phone}.`);

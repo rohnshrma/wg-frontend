@@ -1,3 +1,5 @@
+import { trackLead } from "@/lib/analytics";
+
 declare global {
   interface Window {
     gtag?: (...args: unknown[]) => void;
@@ -38,6 +40,7 @@ export async function submitLead(payload: {
       return { ok: false, error: data?.message || "Something went wrong. Please try again." };
     }
     reportContactConversion();
+    trackLead("mern_page", payload.courseInterested || "MERN Stack");
     return { ok: true };
   } catch {
     return { ok: false, error: "Network error. Please check your connection and try again." };
