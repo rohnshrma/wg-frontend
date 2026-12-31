@@ -38,6 +38,7 @@ import ResumeAccountModal from "@/components/admin/ResumeAccountModal";
 import CancelAdmissionModal from "@/components/admin/CancelAdmissionModal";
 import StudentCommunications from "@/components/admin/StudentCommunications";
 import TopicChecklist from "@/components/dashboard/TopicChecklist";
+import EditableDate from "@/components/admin/EditableDate";
 import type { Student } from "@/types/student";
 
 const statusClass: Record<Student["status"], string> = {
@@ -127,6 +128,17 @@ export default function AdminStudentDetailPage() {
       setError(err.response?.data?.message || "Could not reinstate admission");
     } finally {
       setIsActing(false);
+    }
+  };
+
+  const saveJoiningDate = async (joiningDate: string) => {
+    setError("");
+    try {
+      await api.put(`/students/${params.id}`, { joiningDate });
+      await load();
+    } catch (err) {
+      setError((err as { response?: { data?: { message?: string } } }).response?.data?.message || "Could not update the joining date");
+      throw err;
     }
   };
 
@@ -370,7 +382,10 @@ export default function AdminStudentDetailPage() {
       <Section title="Education & Course" icon={GraduationCap}>
         <Field label="Qualification" value={student.qualification} />
         <Field label="Course" value={student.courseId?.title || "Not assigned"} />
-        <Field label="Joining Date" value={formatDate(student.joiningDate)} />
+        <div>
+          <p className="text-xs text-text-muted mb-1">Joining Date</p>
+          <EditableDate value={student.joiningDate} name="joining date" onSave={saveJoiningDate} />
+        </div>
         <Field label="Payment Mode" value={student.paymentMode} capitalize />
       </Section>
 
