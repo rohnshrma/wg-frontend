@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import dynamic from "next/dynamic";
+import { trackLead } from "@/lib/analytics";
 const Hero3DBackground = dynamic(() => import("@/components/three/Hero3DBackground"), { ssr: false });
 
 const contactInfo = [
@@ -73,7 +74,7 @@ export default function ContactContent() {
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      await fetch(
+      const res = await fetch(
         `${API_BASE_URL}/leads`,
         {
           method: "POST",
@@ -81,6 +82,7 @@ export default function ContactContent() {
           body: JSON.stringify({ ...formData, source: "contact_page" }),
         }
       );
+      if (res.ok) trackLead("contact_page", formData.courseInterested);
       setIsSubmitted(true);
       setFormData({ name: "", phone: "", email: "", courseInterested: "", message: "" });
     } catch {

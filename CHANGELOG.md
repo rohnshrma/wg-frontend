@@ -2,17 +2,25 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
-## Unreleased (2026-12-31) — Edit joining dates and instalment due dates
+## 2026-12-31 — Edit joining dates and instalment due dates
 
-Not live: committed locally on `feat/edit-dates` (`d05377d`), awaiting Rohan's OK. Needs the backend change (`0e76e85`) live first.
+Frontend PR #15 (`feat/edit-dates`). Needs backend PR #15 (`a2ef379`, merged 2026-12-31) live first.
 
 - **New**: Admin > Students > a student: the Joining Date has a pencil button to change it.
 - **New**: in the Installments window, each unpaid instalment's due date can be changed the same way; paid instalments stay fixed.
 - Tests: `edit-dates` (5). vitest 97/97.
 
+## 2026-12-31 — Read a course curriculum from a PDF
+
+Merged 2026-12-31: frontend PR #14 (`5c595a7`). No backend change.
+
+- **New**: Admin > Courses > edit, the Curriculum box has a "Read from PDF" button. The PDF is read in the browser (nothing is uploaded) and its topics and subtopics fill the box for review. Undo puts the previous text back; Save works as before.
+- **New**: a scanned PDF with no text shows a clear message instead of an empty outline.
+- New dependency `pdfjs-dist` 4.10.38. Tests: `curriculum-pdf` (real Data Analytics and MERN PDFs: 10 topics / 69 subtopics, 13 topics) and `course-form-pdf` (3); vitest 99/99, tsc clean.
+
 ## 2026-12-22 — Topic checklist: the admin ticks topics, students see progress
 
-Not live: committed locally on `feat/admin-marks-checklist` (`6d3b350`), awaiting Rohan's OK. Needs the backend change (`8363d17`) live first.
+Merged 2026-12-26: PR #13 (`feat/admin-marks-checklist`, `main` `e8e28a2`), after backend PR #14 (`main` `f179ed2`).
 
 - **Changed**: Admin > Students > a student now has checkboxes; the admin ticks each subtopic as the student completes it.
 - **Changed**: Dashboard > My Course shows "Your progress" with check marks only, no checkboxes, and says "Your trainer ticks each topic off as you complete it."
