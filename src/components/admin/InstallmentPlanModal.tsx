@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AlertCircle, CalendarClock, CheckCircle2, Copy, Smartphone, X } from "lucide-react";
 import api from "@/lib/api";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import EditableDate from "@/components/admin/EditableDate";
 
 type Installment = {
   _id: string;
@@ -132,6 +133,17 @@ export default function InstallmentPlanModal({
       setError(err.response?.data?.message || "Could not mark installment paid");
     } finally {
       setPayingId("");
+    }
+  };
+
+  const handleDueDateChange = async (installmentId: string, dueDate: string) => {
+    setError("");
+    try {
+      await api.patch(`/payments/installments/${installmentId}/due-date`, { dueDate });
+      await load();
+    } catch (err) {
+      setError((err as { response?: { data?: { message?: string } } }).response?.data?.message || "Could not change the due date");
+      throw err;
     }
   };
 
@@ -376,7 +388,17 @@ export default function InstallmentPlanModal({
                         <span className="ml-1.5 text-[10px] font-semibold uppercase text-secondary">AutoPay</span>
                       )}
                     </p>
-                    <p className="text-xs text-text-muted">Due {formatDate(inst.dueDate)}</p>
+                    {inst.status === "paid" ? (
+                      <p className="text-xs text-text-muted">Due {formatDate(inst.dueDate)}</p>
+                    ) : (
+                      <EditableDate
+                        value={inst.dueDate}
+                        prefix="Due "
+                        name={`due date for installment ${inst.installmentNumber}`}
+                        onSave={(date) => handleDueDateChange(inst._id, date)}
+                        textClassName="text-xs text-text-muted"
+                      />
+                    )}
                     {inst.autoDebitFailureReason && inst.status !== "paid" && (
                       <p className="text-xs text-destructive mt-0.5">Last debit attempt failed: {inst.autoDebitFailureReason}</p>
                     )}

@@ -2,9 +2,17 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
-## 2026-12-26 — Unreleased: read a course curriculum from a PDF
+## 2026-12-31 — Edit joining dates and instalment due dates
 
-Not live: committed locally on `feat/curriculum-pdf-import` (`e414a8d`); not pushed, no PR, awaiting Rohan's OK. No backend change.
+Frontend PR #15 (`feat/edit-dates`). Needs backend PR #15 (`a2ef379`, merged 2026-12-31) live first.
+
+- **New**: Admin > Students > a student: the Joining Date has a pencil button to change it.
+- **New**: in the Installments window, each unpaid instalment's due date can be changed the same way; paid instalments stay fixed.
+- Tests: `edit-dates` (5). vitest 97/97.
+
+## 2026-12-31 — Read a course curriculum from a PDF
+
+Merged 2026-12-31: frontend PR #14 (`5c595a7`). No backend change.
 
 - **New**: Admin > Courses > edit, the Curriculum box has a "Read from PDF" button. The PDF is read in the browser (nothing is uploaded) and its topics and subtopics fill the box for review. Undo puts the previous text back; Save works as before.
 - **New**: a scanned PDF with no text shows a clear message instead of an empty outline.
