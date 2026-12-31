@@ -2,6 +2,14 @@
 
 Notable changes to the frontend. Full context and rationale for each entry lives in the backend's `ROADMAP.md` (shared source of truth across both repos); this file is a scannable index.
 
+## Unreleased (2026-12-31) — Edit joining dates and instalment due dates
+
+Not live: committed locally on `feat/edit-dates` (`d05377d`), awaiting Rohan's OK. Needs the backend change (`0e76e85`) live first.
+
+- **New**: Admin > Students > a student: the Joining Date has a pencil button to change it.
+- **New**: in the Installments window, each unpaid instalment's due date can be changed the same way; paid instalments stay fixed.
+- Tests: `edit-dates` (5). vitest 97/97.
+
 ## 2026-12-22 — Topic checklist: the admin ticks topics, students see progress
 
 Not live: committed locally on `feat/admin-marks-checklist` (`6d3b350`), awaiting Rohan's OK. Needs the backend change (`8363d17`) live first.
