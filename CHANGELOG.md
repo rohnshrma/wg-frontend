@@ -4,15 +4,15 @@ Notable changes to the frontend. Full context and rationale for each entry lives
 
 ## 2026-12-31 — Edit joining dates and instalment due dates
 
-Frontend PR #15 (`feat/edit-dates`). Needs backend PR #15 (`a2ef379`, merged 2026-12-31) live first.
+Merged and live 2026-12-31: PR #15 (`feat/edit-dates`, `main` `b90a02b`, Vercel production OK), after backend PR #15 (`a2ef379`, Render live).
 
 - **New**: Admin > Students > a student: the Joining Date has a pencil button to change it.
 - **New**: in the Installments window, each unpaid instalment's due date can be changed the same way; paid instalments stay fixed.
-- Tests: `edit-dates` (5). vitest 97/97.
+- Tests: `edit-dates` (5). vitest 104/104 run serially on the merged code.
 
 ## 2026-12-31 — Read a course curriculum from a PDF
 
-Merged 2026-12-31: frontend PR #14 (`5c595a7`). No backend change.
+Merged and live 2026-12-31: PR #14 (`feat/curriculum-pdf-import`, `main` `5c595a7`), in the same Vercel production deploy as `b90a02b`. No backend change.
 
 - **New**: Admin > Courses > edit, the Curriculum box has a "Read from PDF" button. The PDF is read in the browser (nothing is uploaded) and its topics and subtopics fill the box for review. Undo puts the previous text back; Save works as before.
 - **New**: a scanned PDF with no text shows a clear message instead of an empty outline.
